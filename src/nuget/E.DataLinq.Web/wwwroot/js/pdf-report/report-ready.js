@@ -72,7 +72,7 @@ function capSettleWait(promise, what) {
     return new Promise(resolve => {
         const timer = setTimeout(() => {
             reportWarning(`${typeof what === 'function' ? what() : what} still pending after ${REPORT_SETTLE_WAIT_MS}ms`);
-            resolve();
+            resolve(true);
         }, REPORT_SETTLE_WAIT_MS);
         promise.then(() => { clearTimeout(timer); resolve(); }, () => { clearTimeout(timer); resolve(); });
     });
@@ -111,6 +111,29 @@ function waitForReportImages() {
             img.addEventListener('load', resolve, { once: true });
             img.addEventListener('error', resolve, { once: true });
         })));
+}
+
+let reportFontsAbandoned = false;
+let reportImagesAbandoned = false;
+
+/**
+ * Waits (each wait capped) for web fonts and images of the pages, so the pipeline measures
+ * final heights. Lazy images are made eager first: below the fold they would never load.
+ * @returns {Promise<void>}
+ */
+function waitForReportAssets() {
+    document.querySelectorAll('.pages-container img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+    // layout first: fonts only start loading when text using them is laid out
+    void document.body.offsetHeight;
+    const safe = (fn) => { try { return Promise.resolve(fn()).catch(() => { }); } catch { return Promise.resolve(); } };
+    return capSettleWait(safe(() => document.fonts && document.fonts.ready), 'fonts')
+        .then(timedOut => { reportFontsAbandoned = !!timedOut; })
+        .then(() => capSettleWait(safe(waitForReportImages), reportPendingImagesText))
+        .then(timedOut => { reportImagesAbandoned = !!timedOut; });
+}
+
+function reportPendingImagesText() {
+    return `images (${[...document.querySelectorAll('.pages-container img')].filter(i => !i.complete).length})`;
 }
 
 /**
@@ -189,9 +212,9 @@ function signalReportReady(pendingWork) {
 
         // layout first: fonts only start loading when text using them is laid out
         void document.body.offsetHeight;
-        return capSettleWait(safe(() => document.fonts && document.fonts.ready), 'fonts')
-            .then(() => capSettleWait(safe(waitForReportImages),
-                () => `images (${[...document.querySelectorAll('.pages-container img')].filter(i => !i.complete).length})`))
+        // waits already abandoned before the pipeline (see waitForReportAssets) are not repeated
+        return (reportFontsAbandoned ? Promise.resolve() : capSettleWait(safe(() => document.fonts && document.fonts.ready), 'fonts'))
+            .then(() => reportImagesAbandoned ? Promise.resolve() : capSettleWait(safe(waitForReportImages), reportPendingImagesText))
             .then(() => capSettleWait(safe(waitForReportCharts), 'charts'))
             .then(() => capSettleWait(safe(waitForReportFrames), 'animation frames'))
             .then(markReportReady);

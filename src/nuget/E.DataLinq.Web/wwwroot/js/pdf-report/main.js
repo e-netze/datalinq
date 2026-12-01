@@ -13,7 +13,7 @@
 // pages created by splitting are not re-calculated.
 let pdfReportPipelineDone = false;
 
-dataLinq.events.on('onpageloaded', function () {
+dataLinq.events.on('onpageloaded', async function () {
     if (pdfReportPipelineDone) return;
     pdfReportPipelineDone = true;
 
@@ -25,6 +25,8 @@ dataLinq.events.on('onpageloaded', function () {
 
     let templatesLoaded = Promise.resolve();
     try {
+        // Measuring needs final heights: wait (capped) for web fonts and images first.
+        await waitForReportAssets();
         // Pagination pipeline (order matters): flatten finished includes, split
         // overflowing content across pages, load per-page templates, then number pages.
         resolveDraggableWidths();
@@ -46,6 +48,8 @@ dataLinq.events.on('onpageloaded', function () {
         console.error('PDF report pipeline failed:', error);
         reportError('pipeline exception: ' + (error && error.message || error));
     } finally {
+        // add-elements.js (editing mode) decorates the finished pages
+        document.dispatchEvent(new CustomEvent('datalinq-pdf:pipeline-done'));
         signalReportReady([templatesLoaded]);
     }
 });
