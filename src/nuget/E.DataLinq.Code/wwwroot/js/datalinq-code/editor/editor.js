@@ -330,7 +330,8 @@
                                 $tab.remove();
 
                                 dataLinqCode.events.fire('tab-removed', { id: id, selected: selected });
-                            }
+                            },
+                            { danger: true }
                         )
                     });
             }

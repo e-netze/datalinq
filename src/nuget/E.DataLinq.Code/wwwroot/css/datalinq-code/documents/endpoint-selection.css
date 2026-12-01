@@ -1,152 +1,77 @@
-/* DataLinq Code - Open tabs, app prefixes, endpoint selection */
+/* DataLinq Code - Open tabs list and endpoint/folder selection dialog */
 
-.datalinq-code-open-tabs,
-.datalinq-code-app-prefixes {
+.datalinq-code-open-tabs {
     list-style: none;
+    margin: 0;
     padding: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
-    .datalinq-code-open-tabs .datalinq-code-tab,
-    .datalinq-code-app-prefixes .datalinq-code-app-prefix {
-        height: 45px;
+    .datalinq-code-open-tabs .datalinq-code-tab {
+        min-height: 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         cursor: pointer;
-        color: #eee;
-        border-bottom: 1px solid #777;
-        background-position: 4px center;
-        background-repeat: no-repeat;
-        background-size: 16px 16px;
-        padding: 4px 36px 4px 30px;
+        color: #e4e4e4;
+        background-color: #38383d;
+        border: 0;
+        border-radius: 8px;
+        padding: 4px 36px 4px 40px;
         box-sizing: border-box;
         position: relative;
     }
 
-        .datalinq-code-open-tabs .datalinq-code-tab:hover,
-        .datalinq-code-app-prefixes .datalinq-code-app-prefix:hover {
-            background-color: #777;
+        .datalinq-code-open-tabs .datalinq-code-tab::before {
+            content: "";
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            margin-top: -8px;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 16px 16px;
         }
 
-        .datalinq-code-open-tabs .datalinq-code-tab.start {
+        .datalinq-code-open-tabs .datalinq-code-tab:hover {
+            background-color: #44444a;
+        }
+
+        .datalinq-code-open-tabs .datalinq-code-tab.selected {
+            box-shadow: inset 3px 0 0 #5badff;
+        }
+
+        .datalinq-code-open-tabs .datalinq-code-tab.start::before {
             background-image: url(../../img/home_16@1.png);
         }
 
-        .datalinq-code-open-tabs .datalinq-code-tab.endpoint {
+        .datalinq-code-open-tabs .datalinq-code-tab.endpoint::before {
             background-image: url(../../img/endpoint_16@1.png);
         }
 
-    .datalinq-code-app-prefixes .datalinq-code-app-prefix {
-        background-image: url(../../img/endpoint_16@2.png);
-        background-size: auto;
-        padding: 4px 36px 4px 36px;
-    }
-        .datalinq-code-app-prefixes .datalinq-code-app-prefix.checked {
-            background-color:#333;
-        }
-
-.datalinq-code-modal-input.datalinq-code-endpoint-select-filter {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    margin: 0 0 8px 0;
-}
-
-    .datalinq-code-modal-input.datalinq-code-endpoint-select-filter::placeholder {
-        color: #ddd;
-        opacity: 1;
-    }
-
-.datalinq-code-modal.colorscheme-light .datalinq-code-modal-input.datalinq-code-endpoint-select-filter::placeholder {
-    color: #888;
-}
-
-.datalinq-code-endpoint-select .datalinq-code-app-prefix {
-    background-image: none;
-    padding-left: 30px;
-}
-
-.datalinq-code-endpoint-select .datalinq-code-app-prefix.endpoint {
-    height: 32px;
-}
-
-.datalinq-code-endpoint-select .datalinq-code-app-prefix.folder {
-    font-weight: bold;
-    padding-left: 48px;
-}
-
-.datalinq-code-endpoint-select .datalinq-code-app-prefix .icon {
-    position: absolute;
-    left: 8px;
-    top: 8px;
-    width: 14px;
-    height: 14px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 14px 14px;
-}
-
-.datalinq-code-endpoint-select .datalinq-code-app-prefix.endpoint .icon {
-    background-image: url(../../img/endpoint_16@1.png);
-}
-
-.datalinq-code-endpoint-select .datalinq-code-app-prefix.folder .icon {
-    left: 28px;
-    background-image: url(../../img/folder-icon.svg);
-    filter: brightness(0) invert(1);
-}
-
-.datalinq-code-endpoint-select .datalinq-code-app-prefix.folder .expander {
-    position: absolute;
-    left: 4px;
-    top: 4px;
-    width: 20px;
-    height: 22px;
-    line-height: 22px;
-    font-size: 18px;
-    text-align: center;
-    color: #ccc;
-}
-
-    .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder .expander::before {
-        content: '\25BE';
-    }
-
-    .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder.collapsed .expander::before {
-        content: '\25B8';
-    }
-
-.datalinq-code-modal.colorscheme-light .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder .icon {
-    filter: none;
-}
-
-.datalinq-code-endpoint-select .datalinq-code-app-prefix.partial .checkbox {
-    opacity: .6;
-    background-image: url(../../img/checkbox-checked_16@1.png);
-}
-
-.datalinq-code-endpoint-select-children {
-    list-style: none;
-    padding: 0 0 0 20px;
-}
-
-        .datalinq-code-open-tabs .datalinq-code-tab.query {
+        .datalinq-code-open-tabs .datalinq-code-tab.query::before {
             background-image: url(../../img/query_16@1.png);
         }
 
-        .datalinq-code-open-tabs .datalinq-code-tab.view {
+        .datalinq-code-open-tabs .datalinq-code-tab.view::before {
             background-image: url(../../img/code-markup_16@1.png);
         }
 
-        .datalinq-code-open-tabs .datalinq-code-tab .text,
-        .datalinq-code-app-prefixes .datalinq-code-app-prefix .text {
-            font-size: 12.5px;
-        }
-        .datalinq-code-open-tabs .datalinq-code-tab .subtext,
-        .datalinq-code-app-prefixes .datalinq-code-app-prefix .subtext{
-            font-size: 10.5px;
-            color: #ccc;
+        .datalinq-code-open-tabs .datalinq-code-tab .text {
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        .datalinq-code-open-tabs .datalinq-code-tab .checkbox,
-        .datalinq-code-app-prefixes .datalinq-code-app-prefix .checkbox {
+        .datalinq-code-open-tabs .datalinq-code-tab .subtext {
+            font-size: 11px;
+            color: #9aa0a6;
+        }
+
+        .datalinq-code-open-tabs .datalinq-code-tab .checkbox {
             position: absolute;
             right: 4px;
             top: 4px;
@@ -158,17 +83,17 @@
             background-image: url(../../img/checkbox-unchecked_16@1.png);
         }
 
-            .datalinq-code-open-tabs .datalinq-code-tab .checkbox.checked,
-            .datalinq-code-app-prefixes .datalinq-code-app-prefix.checked .checkbox {
+            .datalinq-code-open-tabs .datalinq-code-tab .checkbox.checked {
                 background-image: url(../../img/checkbox-checked_16@1.png);
             }
+
             .datalinq-code-open-tabs .datalinq-code-tab.dirty .checkbox {
                 background-image: url(../../img/dot-red_16@1.png);
             }
+
             .datalinq-code-open-tabs .datalinq-code-tab.errors .checkbox {
                 background-image: url(../../img/warning_red_16@1.png);
             }
-
 
         .datalinq-code-open-tabs .datalinq-code-tab .datalinq-code-button {
             padding: 4px 10px;
@@ -196,19 +121,19 @@
         background-image: url(../../img/triangle-down_26@2.png);
     }
 
-    .datalinq-code-open-tabs .datalinq-code-tab.start {
+    .datalinq-code-open-tabs .datalinq-code-tab.start::before {
         background-image: url(../../img/home_16@2.png);
     }
 
-    .datalinq-code-open-tabs .datalinq-code-tab.endpoint {
+    .datalinq-code-open-tabs .datalinq-code-tab.endpoint::before {
         background-image: url(../../img/endpoint_16@2.png);
     }
 
-    .datalinq-code-open-tabs .datalinq-code-tab.query {
+    .datalinq-code-open-tabs .datalinq-code-tab.query::before {
         background-image: url(../../img/query_16@2.png);
     }
 
-    .datalinq-code-open-tabs .datalinq-code-tab.view {
+    .datalinq-code-open-tabs .datalinq-code-tab.view::before {
         background-image: url(../../img/code-markup_16@2.png);
     }
 
@@ -239,3 +164,224 @@
                     background-repeat: no-repeat;
                     background-position: center;
                 }
+
+/* ---- endpoint / folder selection dialog ---- */
+.datalinq-code-modal-content.datalinq-code-endpoint-select-surface {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+}
+
+/* filter with search icon */
+.datalinq-code-modal-input.datalinq-code-endpoint-select-filter {
+    flex: none;
+    padding-left: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.5' stroke='%239aa0a6' stroke-width='1.5' fill='none'/%3E%3Cpath d='M10.5 10.5l3.5 3.5' stroke='%239aa0a6' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 11px center;
+    background-size: 16px 16px;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-input.datalinq-code-endpoint-select-filter {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.5' stroke='%23656d76' stroke-width='1.5' fill='none'/%3E%3Cpath d='M10.5 10.5l3.5 3.5' stroke='%23656d76' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* list scrolls, footer stays fixed */
+.datalinq-code-modal .datalinq-code-endpoint-select {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 2px 0;
+    overflow: auto;
+    list-style: none;
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select-children {
+    margin: 0;
+    padding: 0 0 0 24px;
+    list-style: none;
+}
+
+/* 36px pill rows */
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    margin: 1px 0;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #e4e4e4;
+    cursor: pointer;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-endpoint-select .datalinq-code-app-prefix {
+    color: #1f2328;
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select > .datalinq-code-app-prefix.endpoint {
+    padding-left: 34px;
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix:hover {
+    background-color: rgba(91, 173, 255, .12);
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.checked {
+    background-color: rgba(91, 173, 255, .16);
+}
+
+    .datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.checked:hover {
+        background-color: rgba(91, 173, 255, .22);
+    }
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-endpoint-select .datalinq-code-app-prefix.checked {
+    background-color: #e3f1ff;
+}
+
+    .datalinq-code-modal.colorscheme-light .datalinq-code-endpoint-select .datalinq-code-app-prefix.checked:hover {
+        background-color: #d3e9ff;
+    }
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix .text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    color: inherit;
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder .text {
+    font-weight: 600;
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix .subtext {
+    flex: none;
+    font-size: 11px;
+    color: #9aa0a6;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-endpoint-select .datalinq-code-app-prefix .subtext {
+    color: #656d76;
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix .icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.endpoint .icon {
+    background-image: url(../../img/endpoint_16@1.png);
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-endpoint-select .datalinq-code-app-prefix.endpoint .icon {
+    background-image: url(../../img/endpoint_16@1_light.png);
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder .icon {
+    background-image: url(../../img/folder-icon.svg);
+    filter: brightness(0) invert(1);
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder .icon {
+    filter: none;
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder {
+    padding-left: 10px;
+}
+
+    .datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder .expander {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        line-height: 16px;
+        font-size: 12px;
+        text-align: center;
+        color: #9aa0a6;
+    }
+
+        .datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder .expander::before {
+            content: '\25BE';
+        }
+
+    .datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.folder.collapsed .expander::before {
+        content: '\25B8';
+    }
+
+/* toggle checkbox (checked / partial / unchecked) */
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix .checkbox {
+    box-sizing: border-box;
+    position: relative;
+    flex: none;
+    width: 28px;
+    height: 16px;
+    border: 1px solid #777;
+    border-radius: 8px;
+    background: #3a3a3f;
+}
+
+    .datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix .checkbox::after {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #9aa0a6;
+        transition: transform .15s ease;
+    }
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-endpoint-select .datalinq-code-app-prefix .checkbox {
+    border-color: #bbb;
+    background: #e6e8eb;
+}
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.checked .checkbox {
+    border-color: #5badff;
+    background: #5badff;
+}
+
+    .datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.checked .checkbox::after {
+        background: #fff;
+        transform: translateX(12px);
+    }
+
+.datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.partial .checkbox {
+    border-color: #5badff;
+    background: rgba(91, 173, 255, .45);
+}
+
+    .datalinq-code-modal .datalinq-code-endpoint-select .datalinq-code-app-prefix.partial .checkbox::after {
+        background: #fff;
+        transform: translateX(6px);
+    }
+
+/* fixed footer */
+.datalinq-code-endpoint-select-surface .datalinq-code-buttons-bar-right {
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0 -16px -14px -16px;
+    padding: 12px 16px;
+    background-color: #333337;
+    border-top: 1px solid #3f3f46;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-endpoint-select-surface .datalinq-code-buttons-bar-right {
+    background-color: #f6f8fa;
+    border-top-color: #d8dee4;
+}

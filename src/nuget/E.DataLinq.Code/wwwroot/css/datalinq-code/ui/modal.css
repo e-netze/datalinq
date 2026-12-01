@@ -1,19 +1,12 @@
-/* DataLinq Code - Modal dialogs and message boxes */
+/* DataLinq Code - Modal dialogs and message boxes
+   Card with accent: 10px radius, 3px accent strip, elevated header/footer, pill rows, toggles,
+   filled primary + ghost secondary buttons. Dark by default, light via .colorscheme-light. */
 
 /******* Modal Dialog **************/
 .datalinq-code-modal {
-    font-family: Verdana,Tahoma,Arial,sans-serif;
-    font-family: Verdana,Tahoma,Arial,sans-serif;
-    font-size: .73em;
-    background-color: #ffffff;
+    font-family: "Segoe UI", "Open Sans", "Helvetica Neue", sans-serif;
+    font-size: 13px;
     margin: 0px;
-    scrollbar-base-color: #ffffff;
-    scrollbar-shadow-color: #ffffff;
-    scrollbar-track-color: #ffffff;
-    scrollbar-arrow-color: #000000;
-    scrollbar-face-color: #bcbbbb;
-    scrollbar-highlight-color: #ffffff;
-    scrollbar-darkshadow-color: #ffffff;
 }
 
     .datalinq-code-modal h1,
@@ -22,7 +15,7 @@
     .datalinq-code-modal h4,
     .datalinq-code-modal h5,
     .datalinq-code-modal h6 {
-        font-family: Verdana,Tahoma,Arial,sans-serif;
+        font-family: "Segoe UI", "Open Sans", "Helvetica Neue", sans-serif;
     }
 
     .datalinq-code-modal,
@@ -32,100 +25,51 @@
         box-sizing: content-box;
     }
 
-.datalinq-code-modal-title {
-    color: #fff;
-    background-color: #5badff;
-    border-bottom: 1px solid #777;
-    font-size: 16px;
-    /*font-weight: bold;*/
-    padding: 12px;
-    position: absolute;
-    left: 0px;
-    top: 0px;
-    right: 0px;
-    height: 20px;
-    white-space: nowrap;
-    overflow: hidden;
-    border-radius: 5px 5px 0px 0px;
-    text-overflow: ellipsis;
-    padding-right: 32px;
-}
-
-.datalinq-code-modal-input {
-    border: 1px solid #000;
-    border-radius: 4px;
-    background: #777;
-    color: #eee;
-    font-size: 1em;
-    margin: 2px 0 16px 0px;
-    padding: 5px;
-    width: 400px;
-    max-width: 100%;
+.datalinq-code-modal-body,
+.datalinq-code-modal-header,
+.datalinq-code-modal-close,
+.datalinq-code-modal-resize,
+.datalinq-code-modal-input,
+.datalinq-code-messagebox-content .datalinq-code-prompt-input,
+.datalinq-code-messagebox-content .datalinq-code-prompt-select,
+.datalinq-code-messagebox-content .button-bar {
     box-sizing: border-box;
 }
 
-.datalinq-code-modal-commit-form {
-    justify-self: center;
-}
-
+/* ---- shell ---- */
 .datalinq-code-modal-body {
-    box-shadow: 0 1px 5px rgba(0,0,0,0.65);
-    border-radius: 5px;
+    background: #2d2d30;
+    color: #e4e4e4;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .5);
+    overflow: hidden;
 }
 
-    .datalinq-code-modal-body.enlargeable .datalinq-code-modal-title {
-        cursor: pointer;
-        background-image: url('../../../img/next-26.png');
-        background-repeat: no-repeat;
-        background-position: right 8px center;
+    .datalinq-code-modal-body::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 3px;
+        background: #5badff;
+        z-index: 5;
     }
 
-    .datalinq-code-modal-body.enlargeable.modal-large .datalinq-code-modal-title {
-        background-image: url('../../../img/back-26.png');
+    .datalinq-code-modal-body.animate {
+        transition: opacity .3s ease-in, height .3s ease-in, width .3s ease-in, left .3s ease-in, top .3s ease-in
     }
 
-    .datalinq-code-modal-body.enlargeable .datalinq-code-modal-title.has-closebutton {
-        background-position: right 40px center;
+    .datalinq-code-modal-body.maximized {
+        margin: 8px;
     }
 
-.datalinq-code-modal-content {
-    z-index: 1;
-    position: absolute;
-    overflow: auto;
-    left: 0px;
-    top: 38px;
-    right: 0px;
-    bottom: 0px;
-    padding: 0px 10px;
-}
-
-    .datalinq-code-modal-content .datalinq-code-modal-content-fill {
-        margin: 0px -10px;
-    }
-
-.datalinq-code-modal-body.center .datalinq-code-modal-content {
-    padding: 10px 15px;
-}
-
-    .datalinq-code-modal-body.center .datalinq-code-modal-content .datalinq-code-modal-content-fill {
-        padding: -10px -15px;
-    }
-
-
-.datalinq-code-modal-resize {
-    cursor: pointer;
-    background: url(../../../img/maximize-dialog-26.png) no-repeat center;
-    position: absolute;
-    top: 0px;
-    right: 44px;
-    width: 44px;
-    height: 44px;
-    margin: 0px;
-    padding: 0px;
-}
-
-.datalinq-code-modal-body.maximized {
-    margin: 8px;
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-body {
+    background: #f3f4f6;
+    color: #1f2328;
+    border-color: #d8dee4;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .16);
 }
 
 @media (max-width: 600px) {
@@ -134,72 +78,338 @@
     }
 }
 
-.datalinq-code-modal-body.maximized .datalinq-code-modal-resize {
-    background: url(../../../img/minimize-dialog-26.png) no-repeat center;
+/* ---- header ---- */
+.datalinq-code-modal-header {
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    height: 52px;
+    background-color: #333337;
+    border-bottom: 1px solid #3f3f46;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-header {
+    background-color: #f6f8fa;
+    border-bottom-color: #d8dee4;
+}
+
+.datalinq-code-modal-title {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    height: 51px;
+    padding: 3px 80px 0 18px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: #e4e4e4;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 48px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-title {
+    color: #1f2328;
+}
+
+.datalinq-code-modal-body.enlargeable .datalinq-code-modal-title {
+    cursor: pointer;
+    background-image: url('../../../img/next-26.png');
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+}
+
+.datalinq-code-modal-body.enlargeable.modal-large .datalinq-code-modal-title {
+    background-image: url('../../../img/back-26.png');
+}
+
+.datalinq-code-modal-body.enlargeable .datalinq-code-modal-title.has-closebutton {
+    background-position: right 40px center;
+}
+
+.datalinq-code-modal-close,
+.datalinq-code-modal-resize {
+    position: absolute;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    margin: 0px;
+    padding: 0px;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
 }
 
 .datalinq-code-modal-close {
-    cursor: pointer;
+    right: 12px;
+}
+
+.datalinq-code-modal-resize {
+    right: 42px;
+}
+
+    .datalinq-code-modal-close:hover,
+    .datalinq-code-modal-resize:hover {
+        background-color: rgba(255, 255, 255, .08);
+    }
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-close:hover,
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-resize:hover {
+    background-color: rgba(0, 0, 0, .06);
+}
+
+/* icons: inline-SVG masks so they follow the theme colour */
+.datalinq-code-modal-close::before,
+.datalinq-code-modal-resize::before {
+    content: "";
     position: absolute;
-    top: 0px;
+    inset: 6px;
+    background-color: #9aa0a6;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-close::before,
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-resize::before {
+    background-color: #656d76;
+}
+
+.datalinq-code-modal-close:hover::before,
+.datalinq-code-modal-resize:hover::before {
+    background-color: #e4e4e4;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-close:hover::before,
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-resize:hover::before {
+    background-color: #1f2328;
+}
+
+.datalinq-code-modal-close::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9m0-9l-9 9' stroke='black' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9m0-9l-9 9' stroke='black' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+
+.datalinq-code-modal-resize::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='1.5' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='1.5' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+
+/* maximized: restore icon (two stacked squares) */
+.datalinq-code-modal-body.maximized .datalinq-code-modal-resize::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.5' y='5.5' width='8' height='8' rx='1.5' stroke='black' stroke-width='1.5' fill='none'/%3E%3Cpath d='M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.5' y='5.5' width='8' height='8' rx='1.5' stroke='black' stroke-width='1.5' fill='none'/%3E%3Cpath d='M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+
+/* ---- content ---- */
+.datalinq-code-modal-content {
+    z-index: 1;
+    position: absolute;
+    overflow: auto;
+    left: 0px;
+    top: 52px;
     right: 0px;
-    width: 44px;
-    height: 44px;
-    background-image: url(../../img/close_26@1.png);
-    background-repeat: no-repeat;
-    background-position: center center;
-    /*background-color: rgba(226,226,226,.7);*/
+    bottom: 0px;
+    padding: 14px 16px;
+    font-size: 13px;
 }
 
-    .datalinq-code-modal-close:hover {
-        background-color: #ff0101;
+    .datalinq-code-modal-content .datalinq-code-modal-content-fill {
+        margin: -14px -16px;
     }
 
-.datalinq-code-modal-body.animate {
-    transition: opacity .3s ease-in, height .3s ease-in, width .3s ease-in, left .3s ease-in, top .3s ease-in
+.datalinq-code-modal-commit-form {
+    justify-self: center;
 }
 
-.datalinq-code-messagebox-content {
-    color: #fff;
-    font-size: 14px;
-    position: relative;
+/* ---- inputs ---- */
+.datalinq-code-modal-input,
+.datalinq-code-messagebox-content .datalinq-code-prompt-input,
+.datalinq-code-messagebox-content .datalinq-code-prompt-select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 34px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    background-color: #252526;
+    color: #e4e4e4;
+    font: inherit;
+    outline: none;
 }
 
-    .datalinq-code-messagebox-content .button-bar {
-        position: absolute;
-        left: 0px;
-        right: 0px;
-        height: 60px;
-        bottom: 0px;
-        box-sizing: border-box;
-        padding: 5px 20px;
-        text-align: right;
+    .datalinq-code-modal-input:focus,
+    .datalinq-code-messagebox-content .datalinq-code-prompt-input:focus,
+    .datalinq-code-messagebox-content .datalinq-code-prompt-select:focus {
+        border-color: #5badff;
+        box-shadow: 0 0 0 3px rgba(91, 173, 255, .2);
     }
 
-    .datalinq-code-messagebox-content .datalinq-code-prompt-input {
-        box-sizing: border-box;
-        width: 100%;
-        margin-top: 8px;
-        padding: 6px 8px;
-        background-color: #333;
-        color: #eee;
-        border: 1px solid #555;
-        font-size: 14px;
+    .datalinq-code-modal-input::placeholder {
+        color: #9aa0a6;
+        opacity: 1;
     }
 
-    .datalinq-code-messagebox-content .datalinq-code-prompt-error {
-        color: #ff6b6b;
-        font-size: 12px;
-        min-height: 16px;
-        margin-top: 6px;
-    }
-
-.datalinq-code-modal.colorscheme-light .datalinq-code-messagebox-content .datalinq-code-prompt-input {
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-input,
+.datalinq-code-modal.colorscheme-light .datalinq-code-messagebox-content .datalinq-code-prompt-input,
+.datalinq-code-modal.colorscheme-light .datalinq-code-messagebox-content .datalinq-code-prompt-select {
+    border-color: #d8dee4;
     background-color: #fff;
-    color: #222;
-    border: 1px solid #bbb;
+    color: #1f2328;
 }
+
+    .datalinq-code-modal.colorscheme-light .datalinq-code-modal-input:focus,
+    .datalinq-code-modal.colorscheme-light .datalinq-code-messagebox-content .datalinq-code-prompt-input:focus,
+    .datalinq-code-modal.colorscheme-light .datalinq-code-messagebox-content .datalinq-code-prompt-select:focus {
+        border-color: #5badff;
+    }
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-input::placeholder {
+    color: #656d76;
+}
+
+.datalinq-code-messagebox-content .datalinq-code-prompt-select {
+    appearance: none;
+    padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%239aa0a6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px 14px;
+}
+
+/* ---- message box / form ---- */
+.datalinq-code-messagebox-content {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #e4e4e4;
+    font-size: 13px;
+    padding-bottom: 76px;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-messagebox-content {
+    color: #1f2328;
+}
+
+.datalinq-code-messagebox-content p {
+    margin: 0;
+    line-height: 1.55;
+}
+
+.datalinq-code-messagebox-content .datalinq-code-prompt-error {
+    color: #ff6b6b;
+    font-size: 12px;
+    margin: 0;
+    min-height: 0;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-messagebox-content .datalinq-code-prompt-error {
+    color: #cf222e;
+}
+
+.datalinq-code-messagebox-content .button-bar {
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    padding: 12px 16px;
+    text-align: right;
+    background-color: #333337;
+    border-top: 1px solid #3f3f46;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-messagebox-content .button-bar {
+    background-color: #f6f8fa;
+    border-top-color: #d8dee4;
+}
+
+/* ---- buttons: filled primary, ghost secondary, red danger ---- */
+.datalinq-code-modal .datalinq-code-button {
+    min-width: 0;
+    margin: 0;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+    .datalinq-code-modal .datalinq-code-button.cancel {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px #5a5a63;
+        color: #e4e4e4;
+    }
+
+        .datalinq-code-modal .datalinq-code-button.cancel:hover {
+            filter: none;
+            background-color: rgba(255, 255, 255, .06);
+        }
+
+    .datalinq-code-modal .datalinq-code-button.danger {
+        background-color: #e0533d;
+        color: #fff;
+    }
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-button.cancel {
+    box-shadow: inset 0 0 0 1px #c3c9d0;
+    color: #1f2328;
+}
+
+    .datalinq-code-modal.colorscheme-light .datalinq-code-button.cancel:hover {
+        background-color: rgba(0, 0, 0, .05);
+    }
 
 .datalinq-code-buttons-bar-right {
     text-align: right;
 }
+
+/* ---- header "Fullscreen" action ---- */
+.datalinq-code-modal-fullscreen {
+    position: absolute;
+    top: 12px;
+    right: 76px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: #9aa0a6;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+    .datalinq-code-modal-fullscreen:hover {
+        background-color: rgba(255, 255, 255, .08);
+        color: #e4e4e4;
+    }
+
+.datalinq-code-modal-fullscreen-icon {
+    width: 14px;
+    height: 14px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+
+.datalinq-code-modal.colorscheme-light .datalinq-code-modal-fullscreen {
+    color: #656d76;
+}
+
+    .datalinq-code-modal.colorscheme-light .datalinq-code-modal-fullscreen:hover {
+        background-color: rgba(0, 0, 0, .06);
+        color: #1f2328;
+    }

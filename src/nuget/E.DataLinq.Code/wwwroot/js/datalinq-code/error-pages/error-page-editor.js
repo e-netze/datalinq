@@ -128,7 +128,8 @@
                             dataLinqCode.ui.confirm(
                                 "Unsaved changes",
                                 "You have unsaved changes. Are you sure you want to continue without saving?",
-                                onContinue);
+                                onContinue,
+                                { danger: true });
                         } else {
                             onContinue();
                         }
@@ -203,7 +204,7 @@
                                             "The error page could not be deleted.", function () { });
                                     }
                                 });
-                            });
+                            }, { danger: true });
                     });
 
                     refreshNames(globalName);

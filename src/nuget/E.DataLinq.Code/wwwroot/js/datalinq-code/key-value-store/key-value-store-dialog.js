@@ -137,7 +137,7 @@
                                                     options.deleteValue(key, function () {
                                                         reload();
                                                     }, selectedEnvironment);
-                                                });
+                                                }, { danger: true });
                                         });
                                 });
                             }, selectedEnvironment);

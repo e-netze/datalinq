@@ -155,26 +155,12 @@
         var blockerPosition = 'fixed';
 
         const theme = sessionStorage.getItem('editorTheme');
-        var schema = ''
+        var schema = theme === 'vs' ? 'colorscheme-light' : '';
 
-        if (theme === 'vs') {
-            schema = 'colorscheme-light';
-            var $blocker = $("<div id='" + dialogId(options) + "' style='z-index:9999;position:" + blockerPosition + ";left:0px;right:0px;top:0px;bottom:0px;background:rgba(0,0,0," + options.blocker_alpha + ");' class='datalinq-code-modal " + schema + "'></div>");
-            var $frame = $("<div id='" + (options.hasBlocker === true ? '' : dialogId(options)) + "' style='z-index:1000;position:absolute;" + framePos + "background:white;opacity:0;" + (useMobile === true ? "" : "display:none;") + "' class='datalinq-code-modal-body " + options.dock + "'></div>").appendTo($blocker);
-        } else {
-            schema = '';
-            var $blocker = $("<div id='" + dialogId(options) + "' style='z-index:9999;position:" + blockerPosition + ";left:0px;right:0px;top:0px;bottom:0px;background:rgba(0,0,0," + options.blocker_alpha + ");' class='datalinq-code-modal " + schema + "'></div>");
-            var $frame = $("<div id='" + (options.hasBlocker === true ? '' : dialogId(options)) + "' style='z-index:1000;position:absolute;" + framePos + "background:#555;opacity:0;" + (useMobile === true ? "" : "display:none;") + "' class='datalinq-code-modal-body " + options.dock + "'></div>").appendTo($blocker);
-        }
+        var $blocker = $("<div id='" + dialogId(options) + "' style='z-index:9999;position:" + blockerPosition + ";left:0px;right:0px;top:0px;bottom:0px;background:rgba(0,0,0," + options.blocker_alpha + ");' class='datalinq-code-modal " + schema + "'></div>");
+        var $frame = $("<div id='" + (options.hasBlocker === true ? '' : dialogId(options)) + "' style='z-index:1000;position:absolute;" + framePos + "opacity:0;" + (useMobile === true ? "" : "display:none;") + "' class='datalinq-code-modal-body " + options.dock + "'></div>").appendTo($blocker);
 
-        var pPos, mPos;
-        if (useMobile === true) {
-            pPos = "left:0px;top:44px;right:0px;bottom:0px";
-        }
-        else {
-            pPos = "left:0px;top:44px;right:0px;bottom:0px";
-        }
-        var $content = $("<div id='datalinq-code-modal-content' class='datalinq-code-modal-content' style='z-index:1;position:absolute;overflow:auto;" + pPos + "'></div>");
+        var $content = $("<div id='datalinq-code-modal-content' class='datalinq-code-modal-content'></div>");
         if (options.content) {
             $content.html(options.content);
         }
@@ -253,7 +239,7 @@
 
         //console.log("width: " + $frame.width());
 
-        var $title = $("<div style='position:absolute;left:0px;right:0px;top:0px;height:35px'><div class='datalinq-code-modal-title'>" + (options.title ? options.title : '') + "</div></div>"),
+        var $title = $("<div class='datalinq-code-modal-header'><div class='datalinq-code-modal-title'>" + (options.title ? options.title : '') + "</div></div>"),
             $close = null;
         $title.appendTo($frame);
         if (options.closebutton) {
@@ -328,7 +314,7 @@
                 });
         }
         if (useMobile === false && (options.onmaximize || options.allowfullscreen === true)) {
-            var $max = $("<table style='cursor:pointer;color:black;font-size:14px;font-weight:bold;position:absolute;top:2px;right:72px;margin:4px'><tr><td>Fullscreen</td><td><div class='i8-button-26 i8-maximize-26-w'></div></td></tr></table>");
+            var $max = $("<div class='datalinq-code-modal-fullscreen'><span class='datalinq-code-modal-fullscreen-icon'></span>Fullscreen</div>");
             $max.appendTo($title);
             if (options.onmaximize) {
                 $max.get(0).onmaximize = options.onmaximize;

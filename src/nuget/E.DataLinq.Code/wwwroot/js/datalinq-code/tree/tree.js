@@ -299,7 +299,7 @@
             dataLinqCode.ui.confirm('Delete folder', 'Delete folder "' + folderName + '"? Its endpoints will be moved to the root.', function () {
                 delete _folderStructure[folderName];
                 saveFolders(function () { refreshSilent($parent); });
-            });
+            }, { danger: true });
         },
 
         newEndpoint: function ($parent, folderName) {
@@ -1081,6 +1081,8 @@ var attachFolderEventHandlers = function ($folder) {
     var renderEndpointSelectionTree = function ($parent, $content, endPoints, folderStructure) {
         var currentSelection = dataLinqCode.getEndpointSelection();
 
+        $content.addClass('datalinq-code-endpoint-select-surface');
+
         var $filter = $("<input>")
             .addClass('datalinq-code-modal-input datalinq-code-endpoint-select-filter')
             .attr('placeholder', 'Search for folders, endpoints...')
@@ -1207,7 +1209,7 @@ var attachFolderEventHandlers = function ($folder) {
             .appendTo($content);
 
         $("<button>")
-            .addClass('datalinq-code-button')
+            .addClass('datalinq-code-button cancel')
             .text('Open all')
             .appendTo($buttons)
             .click(function () {
@@ -1217,7 +1219,7 @@ var attachFolderEventHandlers = function ($folder) {
             });
 
         $("<button>")
-            .addClass('datalinq-code-button cancel')
+            .addClass('datalinq-code-button')
             .text('Open selected')
             .appendTo($buttons)
             .click(function () {

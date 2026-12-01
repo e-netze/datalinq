@@ -50,7 +50,7 @@ dataLinqCode.features.register('documents', function (state) {
                         dataLinqCode.api.deleteEndPoint(ids[0], function (result) {
                             fireDeleted(result, args);
                         });
-                    });
+                    }, { danger: true });
             }
             else if (ids.length === 2) {
                 dataLinqCode.ui.confirm('Delete query', 'Delete query ' + args.id + ' permanently?',
@@ -58,7 +58,7 @@ dataLinqCode.features.register('documents', function (state) {
                         dataLinqCode.api.deleteQuery(ids[0], ids[1], function (result) {
                             fireDeleted(result, args);
                         });
-                    });
+                    }, { danger: true });
             }
             else if (ids.length === 3) {
                 dataLinqCode.ui.confirm('Delete view', 'Delete view ' + args.id + ' permanently?',
@@ -66,7 +66,7 @@ dataLinqCode.features.register('documents', function (state) {
                         dataLinqCode.api.deleteView(ids[0], ids[1], ids[2], function (result) {
                             fireDeleted(result, args);
                         });
-                    });
+                    }, { danger: true });
             }
         });
 

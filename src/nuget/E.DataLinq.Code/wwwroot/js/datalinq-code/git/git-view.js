@@ -372,7 +372,7 @@ dataLinqCode.features.register('git', function (state) {
                 'Discard the changes of ' + (ids.length === 1 ? ids[0] : ids.length + ' items') + '? The last committed version is restored in DataLinq. This can not be undone.',
                 function () {
                     run('discard', { ids: ids }, 'Discarding...');
-                });
+                }, { danger: true });
         });
     };
 
@@ -451,7 +451,7 @@ dataLinqCode.features.register('git', function (state) {
     var abortMerge = function () {
         dataLinqCode.ui.confirm('Abort merge', 'Abort the merge? The working copy is reset to the state before the merge.', function () {
             run('abort-merge', {}, 'Aborting merge...');
-        });
+        }, { danger: true });
     };
 
     var checkout = function (name) {
@@ -469,7 +469,7 @@ dataLinqCode.features.register('git', function (state) {
     var deleteBranch = function (name) {
         dataLinqCode.ui.confirm('Delete branch', "Delete branch '" + name + "' locally and on the remote repository?", function () {
             run('delete-branch', { name: name }, "Deleting '" + name + "'...");
-        });
+        }, { danger: true });
     };
 
     var mergeIntoMain = function () {
@@ -501,7 +501,7 @@ dataLinqCode.features.register('git', function (state) {
             'Remove the local working copy of the repository? DataLinq content and the remote repository are not changed. Uncommitted and unpushed changes are lost for version control.',
             function () {
                 run('disconnect', {}, 'Disconnecting...');
-            });
+            }, { danger: true });
     };
 
     var showMoreMenu = function ($tool) {
@@ -617,7 +617,7 @@ dataLinqCode.features.register('git', function (state) {
                         if (connectMode === 'import') {
                             dataLinqCode.ui.confirm('Import repository',
                                 'Endpoints, queries and views of this DataLinq instance that are not in the repository will be deleted. Continue?',
-                                function () { connect('import'); });
+                                function () { connect('import'); }, { danger: true });
                         } else {
                             connect(connectMode);
                         }

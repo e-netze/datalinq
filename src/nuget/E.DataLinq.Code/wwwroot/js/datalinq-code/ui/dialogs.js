@@ -9,7 +9,7 @@
         this.alert = function (title, message) {
             $('body').dataLinq_code_modal({
                 title: title,
-                height: '200px',
+                height: '220px',
                 width: '640px',
                 id: 'datalinq-code-alert',
                 onload: function ($content) {
@@ -30,10 +30,12 @@
             });
         };
 
-        this.confirm = function (title, message, onConfirm) {
-            dataLinqCode.ui.confirmIf(true, title, message, onConfirm);
+        // options.danger: renders the confirm button red for destructive actions (delete, discard, reset, ...)
+        this.confirm = function (title, message, onConfirm, options) {
+            dataLinqCode.ui.confirmIf(true, title, message, onConfirm, options);
         }
-        this.confirmIf = function (contition, title, message, onConfirm) {
+        this.confirmIf = function (contition, title, message, onConfirm, options) {
+            options = options || {};
             if (contition === false) {
                 if (onConfirm) {
                     onConfirm();
@@ -43,7 +45,7 @@
 
             $('body').dataLinq_code_modal({
                 title: title,
-                height: '200px',
+                height: '220px',
                 width: '640px',
                 id: 'datalinq-code-alert',
                 onload: function ($content) {
@@ -62,7 +64,7 @@
                         });
 
                     $("<button>")
-                        .addClass("datalinq-code-button")
+                        .addClass("datalinq-code-button" + (options.danger === true ? " danger" : ""))
                         .text("Yes")
                         .appendTo($buttonbar)
                         .click(function () {
@@ -81,7 +83,7 @@
 
             $('body').dataLinq_code_modal({
                 title: title,
-                height: options.select ? (options.noInput === true ? '260px' : '340px') : '220px',
+                height: options.select ? (options.noInput === true ? '260px' : '340px') : '250px',
                 width: '640px',
                 id: 'datalinq-code-prompt',
                 onload: function ($content) {
@@ -173,7 +175,7 @@
         this.Accept = function (title, message) {
             $('body').dataLinq_code_modal({
                 title: title,
-                height: '200px',
+                height: '220px',
                 width: '640px',
                 id: 'datalinq-code-alert',
                 onload: function ($content) {
@@ -195,10 +197,11 @@
         }
 
 
-        this.confirmPromised = function (title, message, onConfirm, onDecline) {
+        this.confirmPromised = function (title, message, onConfirm, onDecline, options) {
+            options = options || {};
             $('body').dataLinq_code_modal({
                 title: title,
-                height: '200px',
+                height: '220px',
                 width: '640px',
                 id: 'datalinq-code-alert',
                 onload: function ($content) {
@@ -221,7 +224,7 @@
                         });
 
                     $("<button>")
-                        .addClass("datalinq-code-button")
+                        .addClass("datalinq-code-button" + (options.danger === true ? " danger" : ""))
                         .text("Yes")
                         .appendTo($buttonbar)
                         .click(function () {
