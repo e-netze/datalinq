@@ -157,6 +157,7 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
         return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
     }
 
+    const lastKeptBottom = dataRows[rowsInCurrentPage - 1].getBoundingClientRect().bottom;
     const overflowRows = dataRows.slice(rowsInCurrentPage);
     overflowRows.forEach(row => row.remove());
 
@@ -176,6 +177,9 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
     }
 
     insertPageAfter(currentWrapper, nextWrapper, pagesContainer);
+
+    const headerRows = (headerRow && !thead && repeatHeader) ? 1 : 0;
+    rebalanceSplitTable(pageChild, table, continuationTable, headerRows, page, bottomMargin, rowGap, lastKeptBottom, dataRows[rowsInCurrentPage - 1]);
     return nextWrapper;
 }
 

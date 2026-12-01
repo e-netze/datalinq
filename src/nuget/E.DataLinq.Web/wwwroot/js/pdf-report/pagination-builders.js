@@ -207,6 +207,66 @@ function countRowsThatFit(rows, startIndex, availableHeight, rowGap, minRows = 1
 }
 
 /**
+ * Re-measures a freshly split page: after the split both tables re-lay out (e.g. auto column
+ * widths depend on the remaining rows), so row heights may differ from the measured ones.
+ * Pushes rows to the continuation while the page still overflows, otherwise pulls rows back
+ * while the page still fits. Bounded; a pull that overflows is reverted and ends the loop.
+ * The continuation always keeps at least one data row and the page at least one.
+ * @param {HTMLElement} pageChild Element of the page holding the table (table or draggable).
+ * @param {HTMLTableElement} table Table on the current page.
+ * @param {HTMLTableElement} continuationTable Continuation table (already in the DOM).
+ * @param {number} headerRows Number of repeated header rows in the continuation tbody.
+ * @param {HTMLElement} page The current page.
+ * @param {number} bottomMargin Bottom margin in px that is not usable.
+ * @param {number} rowGap Vertical gap between rows in px.
+ * @param {number} lastKeptBottom Bottom edge of the last kept row measured before the split.
+ * @param {HTMLElement} lastKeptRow That row; if it did not move, nothing re-laid out and the split stands.
+ * @returns {void}
+ */
+function rebalanceSplitTable(pageChild, table, continuationTable, headerRows, page, bottomMargin, rowGap, lastKeptBottom, lastKeptRow) {
+    if (Math.abs(lastKeptRow.getBoundingClientRect().bottom - lastKeptBottom) < 0.5) return;
+
+    const tbody = table.querySelector('tbody');
+    const contBody = continuationTable.querySelector('tbody');
+    if (!tbody || !contBody) return;
+
+    const maxBottomOf = () => {
+        const pageRect = page.getBoundingClientRect();
+        return pageRect.top + pageRect.height - bottomMargin + 0.5;
+    };
+    const contRows = () => Array.from(contBody.querySelectorAll('tr')).slice(headerRows);
+    const insertAtStart = rows => {
+        const ref = contBody.querySelectorAll('tr')[headerRows] || null;
+        rows.forEach(row => contBody.insertBefore(row, ref));
+    };
+
+    for (let i = 0; i < 6; i++) {
+        const maxBottom = maxBottomOf();
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+
+        if (pageChild.getBoundingClientRect().bottom > maxBottom) {
+            let keep = rows.findIndex(row => row.getBoundingClientRect().bottom > maxBottom);
+            keep = Math.max(keep < 0 ? rows.length - 1 : keep, 1);
+            if (keep >= rows.length) return;
+            insertAtStart(rows.slice(keep));
+            continue;
+        }
+
+        const room = maxBottom - pageChild.getBoundingClientRect().bottom;
+        const cont = contRows();
+        const pull = Math.min(countRowsThatFit(cont, 0, room, rowGap, 0), cont.length - 1);
+        if (pull <= 0) return;
+
+        const pulled = cont.slice(0, pull);
+        pulled.forEach(row => tbody.appendChild(row));
+        if (pageChild.getBoundingClientRect().bottom > maxBottomOf()) {
+            insertAtStart(pulled);
+            return;
+        }
+    }
+}
+
+/**
  * Returns the rendered height of a row including its vertical margins.
  * @param {HTMLElement} row The row.
  * @returns {number} Height in px.
