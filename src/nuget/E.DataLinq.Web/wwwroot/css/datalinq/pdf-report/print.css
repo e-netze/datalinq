@@ -127,4 +127,13 @@ body.pdf-grayscale .page {
     #downloadBtn, #datalinq-header, .pdf-page-navigator, .datalinq-button-pdf {
         display: none !important;
     }
+
+    /*
+     * Everything outside the pages (report option divs, download button container,
+     * view content before @PDF.BeginReport(), ...) would otherwise land on a default
+     * (A4) page in front of the first report page. Keep only the pages and their ancestors.
+     */
+    body *:not(.pages-container):not(.pages-container *):not(:has(.pages-container)) {
+        display: none !important;
+    }
 }
