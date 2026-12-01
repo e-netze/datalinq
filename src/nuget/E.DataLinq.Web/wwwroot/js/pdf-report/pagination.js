@@ -20,16 +20,24 @@ function splitAllTables() {
 
 /**
  * Repeatedly splits a dynamic page while its content overflows, chaining onto each
- * newly created continuation page until nothing overflows (bounded by MAX_PAGINATION_ITERATIONS).
+ * newly created continuation page until nothing overflows (each step must move content; bounded by MAX_PAGINATION_PAGES as a last resort).
  * @param {HTMLElement} startWrapper The `.page-wrapper` to paginate.
  * @param {HTMLElement} pagesContainer The `#pagesContainer` element.
  * @returns {void}
  */
 function paginateDynamicPage(startWrapper, pagesContainer) {
     let currentWrapper = startWrapper;
-    let guard = 0;
+    let pagesAdded = 0;
 
-    while (currentWrapper && guard++ < MAX_PAGINATION_ITERATIONS) {
+    while (currentWrapper) {
+        if (pagesAdded >= MAX_PAGINATION_PAGES) {
+            // remaining content would be lost, so the PDF would be wrong
+            const message = `pagination stopped after ${MAX_PAGINATION_PAGES} continuation pages, remaining content was not placed`;
+            console.error(message);
+            reportError(message);
+            return;
+        }
+
         const page = currentWrapper.querySelector('.page');
         if (!page) return;
 
@@ -60,9 +68,13 @@ function paginateDynamicPage(startWrapper, pagesContainer) {
         }
 
         if (!nextWrapper || nextWrapper === currentWrapper) {
+            // no progress (e.g. a single row taller than the page): keep the content as is
+            console.warn('pagination: overflowing content could not be moved to a new page');
+            reportWarning('overflowing content could not be moved to a new page');
             return;
         }
 
+        pagesAdded++;
         currentWrapper = nextWrapper;
     }
 }

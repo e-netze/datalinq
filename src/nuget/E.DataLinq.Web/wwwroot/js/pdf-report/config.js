@@ -56,7 +56,7 @@ const PDF_DEFAULT_PAPER_SIZE = 'A4';
 
 // Pagination defaults and safety limits.
 const PDF_DEFAULT_MARGIN = 10;              // px, used when a dynamic page defines no margins
-const MAX_PAGINATION_ITERATIONS = 100;      // guards against infinite pagination loops
+const MAX_PAGINATION_PAGES = 10000;           // last-resort safety cap of continuation pages per dynamic page
 
 // Auto-download timing (milliseconds).
 const AUTO_DOWNLOAD_CLOSE_DELAY = 100;      // wait before showing the "you can close" message

@@ -41,10 +41,10 @@ function applyManualPageBreaks() {
     const pagesContainer = document.getElementById('pagesContainer');
     if (!pagesContainer) return;
 
-    let guard = 0;
     let pageBreak = pagesContainer.querySelector('.page-break');
 
-    while (pageBreak && guard++ < MAX_PAGINATION_ITERATIONS) {
+    // every iteration removes its marker, so the loop ends after at most one pass per break
+    while (pageBreak) {
         const page = pageBreak.closest('.page');
         const wrapper = pageBreak.closest('.page-wrapper');
 
