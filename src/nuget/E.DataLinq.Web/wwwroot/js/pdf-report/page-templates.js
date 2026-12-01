@@ -35,6 +35,8 @@ function initializeTemplateLoader() {
  */
 function makeTemplateRequest(pagesArray, templateName) {
     return dataLinq.getTemplate(templateName).then(function (data) {
+            // getTemplate yields undefined when the response contains no .page (e.g. select error)
+            if (data === undefined) throw new Error('template response contains no page');
         pagesArray.forEach(function (page) {
             const $content = typeof data === 'string' ? $($.parseHTML(data, document, true)) : $(data);
             $(page).append($content);
@@ -48,5 +50,6 @@ function makeTemplateRequest(pagesArray, templateName) {
         });
     }).catch(function (error) {
         console.error(`Error loading template "${templateName}":`, error);
+        reportError(`template "${templateName}" failed: ${error && error.message || error}`);
     });
 }

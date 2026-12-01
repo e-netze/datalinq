@@ -33,6 +33,9 @@ dataLinq.events.on('onpageloaded', function () {
         addPageNumbers();
         addDateTime();
         initializePageNavigator();
+    } catch (error) {
+        console.error('PDF report pipeline failed:', error);
+        reportError('pipeline exception: ' + (error && error.message || error));
     } finally {
         signalReportReady([templatesLoaded]);
     }

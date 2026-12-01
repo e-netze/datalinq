@@ -6,10 +6,41 @@
  * loaded (or failed). Automation (e.g. Playwright page.pdf()) waits for it:
  *   await page.waitForSelector('html[data-dl-report-ready]');
  * The signal is always set, at the latest after REPORT_READY_TIMEOUT_MS.
+ *
+ * Values of the attribute:
+ *   "true"  - the report was rendered successfully (also used after the timeout cap).
+ *   "error" - the report failed (include select error / HTTP error, pipeline exception,
+ *             page template could not be loaded). Set immediately when the error occurs;
+ *             data-dl-report-error holds a short reason.
+ * window.dataLinqReport mirrors the state:
+ *   { status: 'loading'|'ready'|'error'|'timeout', errors: string[], pageCount, readyAt }
  */
 
 const REPORT_READY_TIMEOUT_MS = 30000;
 const REPORT_READY_ATTRIBUTE = 'data-dl-report-ready';
+const REPORT_ERROR_ATTRIBUTE = 'data-dl-report-error';
+
+window.dataLinqReport = { status: 'loading', errors: [], pageCount: 0, readyAt: null };
+
+/**
+ * Marks the report as failed and sets the ready attribute to "error" immediately.
+ * @param {string} reason Short description of the failure.
+ */
+function reportError(reason) {
+    const state = window.dataLinqReport;
+    state.errors.push(String(reason));
+    state.status = 'error';
+    state.pageCount = document.querySelectorAll('.page').length;
+    state.readyAt = state.readyAt || Date.now();
+    document.documentElement.setAttribute(REPORT_ERROR_ATTRIBUTE, state.errors.join('; ').slice(0, 300));
+    document.documentElement.setAttribute(REPORT_READY_ATTRIBUTE, 'error');
+}
+
+if (window.dataLinq && dataLinq.events) {
+    dataLinq.events.on('onincludeerror', function (channel, sender, args) {
+        reportError('include failed: ' + ((args && args.message) || 'unknown error'));
+    });
+}
 
 /**
  * Resolves when every <img> inside the pages is loaded or has failed.
@@ -52,8 +83,12 @@ function waitForReportFrames() {
 }
 
 /** Sets the ready attribute (idempotent). */
-function markReportReady() {
+function markReportReady(timedOut) {
     if (document.documentElement.hasAttribute(REPORT_READY_ATTRIBUTE)) return;
+    const state = window.dataLinqReport;
+    state.status = timedOut === true ? 'timeout' : 'ready';
+    state.pageCount = document.querySelectorAll('.page').length;
+    state.readyAt = Date.now();
     document.documentElement.setAttribute(REPORT_READY_ATTRIBUTE, 'true');
 }
 
@@ -72,11 +107,11 @@ function signalReportReady(pendingWork) {
         .then(() => safe(waitForReportCharts))
         .then(() => safe(waitForReportFrames));
 
-    const timeout = new Promise(resolve => setTimeout(resolve, REPORT_READY_TIMEOUT_MS));
+    const timeout = new Promise(resolve => setTimeout(() => resolve(true), REPORT_READY_TIMEOUT_MS));
 
-    return Promise.race([work, timeout]).then(markReportReady, markReportReady);
+    return Promise.race([work.then(() => false), timeout]).then(markReportReady, markReportReady);
 }
 
 // Fallback: onpageloaded is not fired when an include fails; still signal (after the cap)
 // so automation does not hang forever.
-window.addEventListener('load', () => setTimeout(markReportReady, REPORT_READY_TIMEOUT_MS));
+window.addEventListener('load', () => setTimeout(() => markReportReady(true), REPORT_READY_TIMEOUT_MS));

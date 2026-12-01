@@ -314,8 +314,13 @@ var dataLinq = new function () {
                     $e.removeAttr("data-scroll-position");
                 }
                 dataLinq.events.fire('onupdated', dataLinq, { element: $e });
+                if (!result.success)
+                    dataLinq.events.fire('onincludeerror', dataLinq, { element: $e, url: url, message: result.exception || result.errorMessage || 'select failed' });
                 if ($('.datalinq-include').length === $('.datalinq-include.finished').length)
                     dataLinq.events.fire('onpageloaded', dataLinq);
+            },
+            error: function (xhr, textStatus, errorThrown) {
+                dataLinq.events.fire('onincludeerror', dataLinq, { element: $e, url: url, message: 'HTTP ' + (xhr && xhr.status) + ' ' + (errorThrown || textStatus) });
             }
         });
     };
