@@ -48,6 +48,11 @@ const REPORT_READY_TIMEOUT_MS = readReportTimeoutMs(
 const REPORT_SETTLE_WAIT_MS = readReportTimeoutMs(null, window.DATALINQ_REPORT_SETTLE_TIMEOUT_MS, 10000);
 
 window.dataLinqReport = { status: 'loading', errors: [], warnings: [], pageCount: 0, readyAt: null };
+
+/** Tells listeners (auto-download.js) that the status changed to a final state. */
+function notifyReportFinal() {
+    window.dispatchEvent(new CustomEvent('datalinq-report-final'));
+}
 let reportPipelineStarted = false;
 
 /** Records a non-fatal problem (abandoned settle wait). */
@@ -85,6 +90,7 @@ function reportError(reason) {
     state.readyAt = state.readyAt || Date.now();
     document.documentElement.setAttribute(REPORT_ERROR_ATTRIBUTE, state.errors.join('; ').slice(0, 300));
     document.documentElement.setAttribute(REPORT_READY_ATTRIBUTE, 'error');
+    notifyReportFinal();
 }
 
 if (window.dataLinq && dataLinq.events) {
@@ -142,6 +148,7 @@ function markReportReady() {
     state.pageCount = document.querySelectorAll('.page').length;
     state.readyAt = Date.now();
     document.documentElement.setAttribute(REPORT_READY_ATTRIBUTE, 'true');
+    notifyReportFinal();
 }
 
 /**
@@ -157,6 +164,7 @@ function markReportTimeout(pending) {
     state.readyAt = Date.now();
     document.documentElement.setAttribute(REPORT_ERROR_ATTRIBUTE, state.errors.join('; ').slice(0, 300));
     document.documentElement.setAttribute(REPORT_READY_ATTRIBUTE, 'timeout');
+    notifyReportFinal();
 }
 
 /**

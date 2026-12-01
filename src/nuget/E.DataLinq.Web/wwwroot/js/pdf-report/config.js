@@ -59,7 +59,6 @@ const PDF_DEFAULT_MARGIN = 10;              // px, used when a dynamic page defi
 const MAX_PAGINATION_ITERATIONS = 100;      // guards against infinite pagination loops
 
 // Auto-download timing (milliseconds).
-const AUTO_DOWNLOAD_START_DELAY = 1000;     // wait before the automatic download starts
 const AUTO_DOWNLOAD_CLOSE_DELAY = 100;      // wait before showing the "you can close" message
 
 // Label of the download button (icon + text).
