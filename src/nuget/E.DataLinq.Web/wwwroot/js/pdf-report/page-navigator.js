@@ -19,6 +19,9 @@ const PAGE_NAVIGATOR_HTML =
     '<button type="button" class="pdf-zoom-in" title="Zoom in">+</button>' +
     '</div>';
 
+// Per report (route without parameters) and tab, like the view state
+const GRAYSCALE_STORAGE_KEY = 'datalinq-pdf-grayscale:' + window.location.pathname;
+
 /**
  * Creates a toolbar button styled like the other PDF buttons.
  * @param {string} id Element id of the button.
@@ -60,10 +63,13 @@ function initializePageNavigator() {
         colorBtn.innerHTML = COLOR_ICON + '<span>' + (on ? 'Black &amp; white' : 'Color') + '</span>';
         colorBtn.title = on ? 'Black and white (click for color)' : 'Color (click for black and white)';
         colorBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        try { localStorage.setItem('pdf-report-grayscale', on ? '1' : '0'); } catch { }
+        try { sessionStorage.setItem(GRAYSCALE_STORAGE_KEY, on ? '1' : '0'); } catch { }
     };
+    // ?_grayscale=true|false wins over the stored state; the stored state is per report and tab
+    const grayscaleParam = urlParams.get('_grayscale');
     let grayscale = false;
-    try { grayscale = localStorage.getItem('pdf-report-grayscale') === '1'; } catch { }
+    if (grayscaleParam === 'true' || grayscaleParam === 'false') grayscale = grayscaleParam === 'true';
+    else { try { grayscale = sessionStorage.getItem(GRAYSCALE_STORAGE_KEY) === '1'; } catch { } }
     setGrayscale(grayscale);
     nav.appendChild(colorBtn);
 
