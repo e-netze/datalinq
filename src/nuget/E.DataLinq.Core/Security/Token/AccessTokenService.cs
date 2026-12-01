@@ -11,10 +11,21 @@ public class AccessTokenService
 {
     private readonly CryptoServiceOptions _options;
 
+    private byte[] _signingKey;
+
     public AccessTokenService(IOptionsMonitor<CryptoServiceOptions> optionsMonitor)
     {
         _options = optionsMonitor.CurrentValue;
     }
+
+    // purpose-bound key: the default password is also used for AES encryption,
+    // so never use it directly as the token signing key
+    private byte[] SigningKey => _signingKey ??= HKDF.DeriveKey(
+        HashAlgorithmName.SHA512,
+        Encoding.UTF8.GetBytes(_options.DefaultPassword ?? throw new InvalidOperationException("DataLinq crypto DefaultPassword is not configured")),
+        64,
+        salt: null,
+        info: Encoding.UTF8.GetBytes("E.DataLinq.CodeAccessToken.v1"));
 
     #region Properties
 
@@ -39,7 +50,7 @@ public class AccessTokenService
 
     internal byte[] CalcSignuature(string headerBase64, string payloadBase64)
     {
-        using (var hmacSha512 = new HMACSHA512(Encoding.UTF8.GetBytes(_options.DefaultPassword)))
+        using (var hmacSha512 = new HMACSHA512(SigningKey))
         {
             return hmacSha512.ComputeHash(Combine(Convert.FromBase64String(headerBase64), Convert.FromBase64String(payloadBase64)));
         }

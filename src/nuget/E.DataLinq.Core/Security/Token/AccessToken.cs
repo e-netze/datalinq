@@ -3,6 +3,7 @@ using E.DataLinq.Core.Security.Token.Models;
 using Newtonsoft.Json;
 using System;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace E.DataLinq.Core.Security.Token;
@@ -78,12 +79,27 @@ public class AccessToken
             throw new InvalidTokenException("Invalid token Payload");
         }
 
-        var signatureBytes = Convert.FromBase64String(parts[2]);
-        var calcedSignitureBytes = _service.CalcSignuature(parts[0], parts[1]);
-
-        if (!signatureBytes.SequenceEqual(calcedSignitureBytes))
+        byte[] signatureBytes;
+        try
+        {
+            signatureBytes = Convert.FromBase64String(parts[2]);
+        }
+        catch (FormatException)
         {
             throw new InvalidTokenException("corrupt signature");
+        }
+
+        var calcedSignitureBytes = _service.CalcSignuature(parts[0], parts[1]);
+
+        if (!CryptographicOperations.FixedTimeEquals(signatureBytes, calcedSignitureBytes))
+        {
+            throw new InvalidTokenException("corrupt signature");
+        }
+
+        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        if (this.Payload == null || this.Payload.exp <= 0 || now > this.Payload.exp)
+        {
+            throw new InvalidTokenException("Token expired");
         }
     }
 
