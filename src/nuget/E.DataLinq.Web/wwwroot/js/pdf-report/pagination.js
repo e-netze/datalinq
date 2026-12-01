@@ -100,12 +100,12 @@ function getFirstOverflowElement(page, bottomMargin = 0) {
 function splitOverflowingTable(table, page, currentWrapper, pagesContainer, margins, container = null) {
     const pageChild = container || table;
 
-    const tbody = table.querySelector('tbody');
-    if (!tbody) {
+    // Only the table's own tbodies/rows: rows of nested tables stay inside their cell.
+    if (table.tBodies.length === 0) {
         return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
     }
 
-    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const rows = Array.from(table.tBodies).flatMap(tb => Array.from(tb.rows));
     if (rows.length === 0) {
         return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
     }
@@ -113,7 +113,7 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
     const tableStyles = window.getComputedStyle(table);
     const bottomMargin = margins.defaultMarginBottom;
 
-    let thead = table.querySelector('thead');
+    let thead = table.tHead;
     let headerRow = null;
     let theadHeight = 0;
     let startRowIndex = 0;
@@ -122,7 +122,7 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
         theadHeight = thead.getBoundingClientRect().height;
     } else {
         const firstRow = rows[0];
-        if (firstRow && firstRow.querySelector('th')) {
+        if (firstRow && Array.from(firstRow.cells).some(cell => cell.tagName === 'TH')) {
             headerRow = firstRow;
             theadHeight = firstRow.getBoundingClientRect().height;
             startRowIndex = 1;
@@ -159,13 +159,14 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
 
     const lastKeptBottom = dataRows[rowsInCurrentPage - 1].getBoundingClientRect().bottom;
     const overflowRows = dataRows.slice(rowsInCurrentPage);
+    const rowSources = new Map(overflowRows.map(row => [row, row.parentElement]));
     overflowRows.forEach(row => row.remove());
 
     const nextWrapper = createContinuationPageWrapper(page, currentWrapper);
     const nextPage = nextWrapper.querySelector('.page');
 
     const repeatHeader = currentWrapper.getAttribute('data-dynamic-repeat-header') !== 'false';
-    const continuationTable = createContinuationTable(table, thead, headerRow, overflowRows, repeatHeader);
+    const continuationTable = createContinuationTable(table, thead, headerRow, overflowRows, repeatHeader, rowSources);
     normalizeFirstMovedElement(continuationTable);
 
     if (container) {

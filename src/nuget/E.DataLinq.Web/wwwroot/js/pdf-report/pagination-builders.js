@@ -74,7 +74,7 @@ function createContinuationPageWrapper(sourcePage, sourceWrapper) {
  * @param {boolean} [repeatHeader=true] False to omit the header on the continuation table.
  * @returns {HTMLTableElement} The continuation table.
  */
-function createContinuationTable(originalTable, thead, headerRow, rows, repeatHeader = true) {
+function createContinuationTable(originalTable, thead, headerRow, rows, repeatHeader = true, rowSources = null) {
     const newTable = document.createElement('table');
 
     Array.from(originalTable.attributes).forEach(attr => {
@@ -87,19 +87,45 @@ function createContinuationTable(originalTable, thead, headerRow, rows, repeatHe
         newTable.appendChild(thead.cloneNode(true));
     }
 
-    const newTbody = document.createElement('tbody');
+    const state = { originalTable, rowSources: rowSources || new Map(), bodies: [] };
+    continuationStates.set(newTable, state);
 
     if (headerRow && !thead && repeatHeader) {
-        newTbody.appendChild(headerRow.cloneNode(true));
+        const headerBody = getContinuationBody(newTable, originalTable.tBodies[0]);
+        headerBody.appendChild(headerRow.cloneNode(true));
     }
 
     rows.forEach(row => {
         row.classList.remove('hidden');
-        newTbody.appendChild(row);
+        getContinuationBody(newTable, state.rowSources.get(row)).appendChild(row);
     });
 
-    newTable.appendChild(newTbody);
     return newTable;
+}
+
+const continuationStates = new WeakMap();
+
+/**
+ * Returns the continuation table's tbody for a source tbody of the original table,
+ * creating it (a shallow copy keeping attributes/classes, minus id) in the original order.
+ * @param {HTMLTableElement} continuationTable The continuation table.
+ * @param {HTMLTableSectionElement} sourceBody Tbody of the original table.
+ * @returns {HTMLTableSectionElement} The matching continuation tbody.
+ */
+function getContinuationBody(continuationTable, sourceBody) {
+    const state = continuationStates.get(continuationTable);
+    const existing = state.bodies.find(entry => entry.source === sourceBody);
+    if (existing) return existing.body;
+
+    const body = sourceBody ? sourceBody.cloneNode(false) : document.createElement('tbody');
+    body.removeAttribute('id');
+
+    const order = state.originalTable.tBodies;
+    const index = source => Array.prototype.indexOf.call(order, source);
+    const next = state.bodies.find(entry => index(entry.source) > index(sourceBody));
+    continuationTable.insertBefore(body, next ? next.body : null);
+    state.bodies.push({ source: sourceBody, body });
+    return body;
 }
 
 /**
@@ -226,23 +252,41 @@ function countRowsThatFit(rows, startIndex, availableHeight, rowGap, minRows = 1
 function rebalanceSplitTable(pageChild, table, continuationTable, headerRows, page, bottomMargin, rowGap, lastKeptBottom, lastKeptRow) {
     if (Math.abs(lastKeptRow.getBoundingClientRect().bottom - lastKeptBottom) < 0.5) return;
 
-    const tbody = table.querySelector('tbody');
-    const contBody = continuationTable.querySelector('tbody');
-    if (!tbody || !contBody) return;
+    if (table.tBodies.length === 0 || continuationTable.tBodies.length === 0) return;
 
+    const state = continuationStates.get(continuationTable);
+    const allRows = t => Array.from(t.tBodies).flatMap(tb => Array.from(tb.rows));
     const maxBottomOf = () => {
         const pageRect = page.getBoundingClientRect();
         return pageRect.top + pageRect.height - bottomMargin + 0.5;
     };
-    const contRows = () => Array.from(contBody.querySelectorAll('tr')).slice(headerRows);
+    const contRows = () => allRows(continuationTable).slice(headerRows);
+    // Rows pulled back / pushed on keep their original tbody grouping.
+    const sourceOf = new Map();
+    allRows(table).forEach(row => sourceOf.set(row, row.parentElement));
+    contRows().forEach(row => sourceOf.set(row, state.rowSources.get(row) || row.parentElement));
+    const headerEl = headerRows > 0 ? allRows(continuationTable)[0] : null;
     const insertAtStart = rows => {
-        const ref = contBody.querySelectorAll('tr')[headerRows] || null;
-        rows.forEach(row => contBody.insertBefore(row, ref));
+        const first = new Map();
+        rows.forEach(row => {
+            const body = getContinuationBody(continuationTable, sourceOf.get(row));
+            if (!first.has(body)) {
+                first.set(body, Array.from(body.rows).find(r => r !== headerEl) || null);
+            }
+            body.insertBefore(row, first.get(body));
+        });
+    };
+    const removeEmptyBodies = () => {
+        state.bodies = state.bodies.filter(entry => {
+            if (entry.body.rows.length > 0) return true;
+            entry.body.remove();
+            return false;
+        });
     };
 
     for (let i = 0; i < 6; i++) {
         const maxBottom = maxBottomOf();
-        const rows = Array.from(tbody.querySelectorAll('tr'));
+        const rows = allRows(table);
 
         if (pageChild.getBoundingClientRect().bottom > maxBottom) {
             let keep = rows.findIndex(row => row.getBoundingClientRect().bottom > maxBottom);
@@ -258,11 +302,13 @@ function rebalanceSplitTable(pageChild, table, continuationTable, headerRows, pa
         if (pull <= 0) return;
 
         const pulled = cont.slice(0, pull);
-        pulled.forEach(row => tbody.appendChild(row));
+        pulled.forEach(row => sourceOf.get(row).appendChild(row));
         if (pageChild.getBoundingClientRect().bottom > maxBottomOf()) {
             insertAtStart(pulled);
+            removeEmptyBodies();
             return;
         }
+        removeEmptyBodies();
     }
 }
 
