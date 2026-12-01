@@ -59,7 +59,7 @@ var dataLinq = new function () {
 
                 for (var f in filter) {
                     var filterClause = filter[f], pos = filterClause.indexOf('=');
-                    var name = filterClause.substr(0, pos);
+                    var name = decodeURIComponent(filterClause.substr(0, pos));
                     var val = filterClause.substr(pos + 1, filterClause.length - pos - 1);
                     val = decodeURIComponent(val);
 

@@ -133,17 +133,18 @@ static class CollectionExtensions
     {
         StringBuilder sb = new StringBuilder();
 
-        //sb.Append("?");
+        // Keys/values in the collection are already decoded: encode exactly once.
+        // Repeated keys are comma-joined by ToCollection (same value /datalinq/select gets directly).
         foreach (string k in collection.Keys)
         {
-            if (sb.Length > 1)
+            if (sb.Length > 0)
             {
                 sb.Append("&");
             }
 
-            sb.Append(k);
+            sb.Append(Uri.EscapeDataString(k ?? string.Empty));
             sb.Append("=");
-            sb.Append(System.Web.HttpUtility.UrlDecode(collection[k]));
+            sb.Append(Uri.EscapeDataString(collection[k] ?? string.Empty));
         }
 
         return sb.ToString();
