@@ -7,6 +7,7 @@ using E.DataLinq.Web.Reflection;
 using E.DataLinq.Web.Services;
 using E.DataLinq.Web.Services.Abstraction;
 using E.DataLinq.Web.Services.TokenCache;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
@@ -152,7 +153,7 @@ public class DataLinqController : DataLinqBaseController
             var endPointQueryView = await _datalinq.GetReportQueryView(HttpContext, __dataLinqRoute);
             if (endPointQueryView == null)
             {
-                throw new ArgumentException($"Unknown view {__dataLinqRoute}");
+                throw new UnknownReportException($"Unknown view {__dataLinqRoute}");
             }
 
             this.Title = endPointQueryView.Name;
@@ -185,8 +186,41 @@ public class DataLinqController : DataLinqBaseController
         {
             _logger.LogError(ex, "Error in Report");
 
-            return await JsonViewSuccess(false, ex.Message);
+            int statusCode = ex switch
+            {
+                UnknownReportException => StatusCodes.Status404NotFound,
+                UnauthorizedAccessException => StatusCodes.Status403Forbidden,
+                ArgumentException => StatusCodes.Status400BadRequest,
+                _ => StatusCodes.Status500InternalServerError
+            };
+
+            return ReportErrorResult(statusCode, ex.Message);
         }
+    }
+
+    private sealed class UnknownReportException : ArgumentException
+    {
+        public UnknownReportException(string message) : base(message) { }
+    }
+
+    // Callers (e.g. Playwright) wait for html[data-dl-report-ready]; "error" lets them return immediately.
+    private ContentResult ReportErrorResult(int statusCode, string message)
+    {
+        message ??= String.Empty;
+        string html = System.Net.WebUtility.HtmlEncode(message);
+        string js = System.Text.Json.JsonSerializer.Serialize(message).Replace("<", "\\u003C");
+
+        return new ContentResult()
+        {
+            StatusCode = statusCode,
+            ContentType = "text/html; charset=utf-8",
+            Content = "<!DOCTYPE html>\n" +
+                      $"<html data-dl-report-ready=\"error\" data-dl-report-error=\"{html}\">\n" +
+                      "<head><meta charset=\"utf-8\"><title>Error</title></head>\n" +
+                      $"<body><pre>{html}</pre>\n" +
+                      $"<script>window.dataLinqReport = {{ status: 'error', errors: [{js}] }};</script>\n" +
+                      "</body></html>"
+        };
     }
 
     // PDF editing mode is only available inside the DataLinq Code live preview (iframe),
