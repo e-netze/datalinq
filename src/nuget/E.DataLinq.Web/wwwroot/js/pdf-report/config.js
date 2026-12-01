@@ -24,6 +24,7 @@
  *   pagination.js             splits overflowing content across pages
  *   pagination-builders.js    builds continuation pages/tables and measuring helpers
  *   auto-download.js          ?_autoDownload=true handling
+ *   report-ready.js           sets html[data-dl-report-ready] when the report is ready to print
  *   main.js                   entry point (runs the pipeline on 'onpageloaded')
  *
  * To add a feature: create a new file here, add it to the list in Report.cshtml

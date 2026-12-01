@@ -7,7 +7,7 @@
 /**
  * Groups pages by template name so each template is only requested once, then
  * loads and appends every template.
- * @returns {void}
+ * @returns {Promise<void[]>} Settles when all templates have been applied.
  */
 function initializeTemplateLoader() {
     const pagesByTemplate = new Map();
@@ -23,7 +23,7 @@ function initializeTemplateLoader() {
         pagesByTemplate.get(templateName).push(page);
     });
 
-    pagesByTemplate.forEach((pages, templateName) => makeTemplateRequest(pages, templateName));
+    return Promise.all([...pagesByTemplate].map(([templateName, pages]) => makeTemplateRequest(pages, templateName)));
 }
 
 /**
@@ -31,10 +31,10 @@ function initializeTemplateLoader() {
  * Template draggables are moved to the start of the page and their widths resolved.
  * @param {HTMLElement[]} pagesArray Pages that use the template.
  * @param {string} templateName Name of the template to load via dataLinq.getTemplate.
- * @returns {void}
+ * @returns {Promise<void>} Settles when the template has been applied (never rejects).
  */
 function makeTemplateRequest(pagesArray, templateName) {
-    dataLinq.getTemplate(templateName).then(function (data) {
+    return dataLinq.getTemplate(templateName).then(function (data) {
         pagesArray.forEach(function (page) {
             const $content = typeof data === 'string' ? $($.parseHTML(data, document, true)) : $(data);
             $(page).append($content);

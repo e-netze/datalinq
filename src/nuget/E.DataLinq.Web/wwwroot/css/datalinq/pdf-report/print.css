@@ -1,5 +1,17 @@
 /*
- * PDF report - Print styles (window.print()).
+ * PDF report - Print styles (window.print() / Playwright page.pdf({ preferCSSPageSize: true })).
+ *
+ * Every page is printed 1:1 on its own paper size (zero margins, no scaling) by
+ * mapping it to a named @page rule (dl-<size>-<orientation>) via the `page` property.
+ *
+ * To add a new paper size, touch ALL of these places:
+ *   1. layout.css                    `.page.size-AX { --w; --h }` (portrait size in mm)
+ *   2. print.css (this file)         two named @page rules (portrait + landscape) and the
+ *                                    two `.page.size-AX` mapping rules
+ *   3. js/pdf-report/config.js       PDF_PAPER_DIMENSIONS (client-side PDF export), the
+ *                                    page-class regexes in pagination-builders.js if needed
+ *   4. Razor/Enums.cs                PaperSize enum, and the switch in
+ *                                    Razor/DataLinqPdfHelper.cs NewPage() that adds the class
  */
 
 /* black and white mode (toggle in the page navigator): view and print */
@@ -8,76 +20,108 @@ body.pdf-grayscale .page {
 }
 
 @media print {
-    /* 1. Define the Standard A4 Page */
+    /* Default (pages without a size class are A4 portrait, like layout.css) */
     @page {
-        size: A4 portrait;
+        size: 210mm 297mm;
         margin: 0;
     }
 
-    /* 2. Define a Named Page for Landscape */
-    @page landscape-page {
-        size: A4 landscape;
-        margin: 0;
-    }
+    @page dl-a1-portrait { size: 594mm 841mm; margin: 0; }
+    @page dl-a1-landscape { size: 841mm 594mm; margin: 0; }
+    @page dl-a2-portrait { size: 420mm 594mm; margin: 0; }
+    @page dl-a2-landscape { size: 594mm 420mm; margin: 0; }
+    @page dl-a3-portrait { size: 297mm 420mm; margin: 0; }
+    @page dl-a3-landscape { size: 420mm 297mm; margin: 0; }
+    @page dl-a4-portrait { size: 210mm 297mm; margin: 0; }
+    @page dl-a4-landscape { size: 297mm 210mm; margin: 0; }
+    @page dl-a5-portrait { size: 148mm 210mm; margin: 0; }
+    @page dl-a5-landscape { size: 210mm 148mm; margin: 0; }
+    @page dl-a6-portrait { size: 105mm 148mm; margin: 0; }
+    @page dl-a6-landscape { size: 148mm 105mm; margin: 0; }
 
-    /* 3. Allow body to grow/change based on page size */
+    /* Every page gets a named page (also the default), so only real size changes force breaks. */
+    .page { page: dl-a4-portrait; }
+    .page.horizontal { page: dl-a4-landscape; }
+    .page.size-A1 { page: dl-a1-portrait; }
+    .page.size-A1.horizontal { page: dl-a1-landscape; }
+    .page.size-A2 { page: dl-a2-portrait; }
+    .page.size-A2.horizontal { page: dl-a2-landscape; }
+    .page.size-A3 { page: dl-a3-portrait; }
+    .page.size-A3.horizontal { page: dl-a3-landscape; }
+    .page.size-A4 { page: dl-a4-portrait; }
+    .page.size-A4.horizontal { page: dl-a4-landscape; }
+    .page.size-A5 { page: dl-a5-portrait; }
+    .page.size-A5.horizontal { page: dl-a5-landscape; }
+    .page.size-A6 { page: dl-a6-portrait; }
+    .page.size-A6.horizontal { page: dl-a6-landscape; }
+
+    /* No chrome, padding, gaps or viewport-based heights between the pages. */
     html, body {
-        width: 100%; /* Changed from fixed 210mm */
-        height: 100%; /* Changed from fixed 297mm */
+        width: auto;
+        height: auto;
+        min-height: 0;
         margin: 0;
         padding: 0;
         background: white;
     }
 
-    /* ... Existing cleanup styles ... */
-    .main, .pages-container {
-        padding: 0;
-        margin: 0;
+    body.modal-open {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    #datalinq-body, .main, .pages-container {
         display: block;
+        width: auto;
+        max-width: none;
+        height: auto;
         min-height: 0;
+        margin: 0;
+        padding: 0;
+        gap: 0;
         background: white;
-        zoom: 1 !important;
+        zoom: 1 !important; /* the viewer zoom is set inline */
+        transform: none !important;
     }
 
     .page-wrapper {
         display: block;
-        page-break-after: always;
-        page-break-inside: avoid;
-    }
-
-        .page-wrapper:last-child {
-            page-break-after: auto;
-        }
-
-    /* 4. Standard Portrait Page Styling */
-    .page {
-        width: 210mm !important;
-        height: 297mm !important;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        /* a trailing sub-pixel rounding overflow must never create an extra page */
         overflow: hidden;
-        margin: 0 auto !important; /* Centers it if preview area is large */
-        position: relative;
-        background: white;
-        /* box-shadow lines removed for print */
-        box-shadow: none !important;
+        break-inside: avoid;
     }
 
-        /* 5. THE MAGIC: Apply the named page and swap dimensions */
-        .page.horizontal {
-            /* Tells the browser this element belongs on a "landscape-page" paper */
-            page: landscape-page;
-            /* Swap the physical dimensions to fill the new paper size */
-            width: 297mm !important;
-            height: 210mm !important;
-        }
+    /* Page breaks only between pages: no empty first or trailing page. */
+    .page-wrapper + .page-wrapper {
+        break-before: page;
+    }
 
-    /* Hiding UI elements */
+    /* Exact size comes from layout.css (--w/--h, .horizontal); nothing is scaled. */
+    .page {
+        margin: 0 !important;
+        overflow: hidden;
+        break-inside: avoid;
+        box-shadow: none !important;
+        zoom: 1 !important;
+        transform: none !important;
+    }
+
     .element {
         border: none !important;
     }
 
+    /* Hiding UI elements */
     .copy-btn, .datalinq-splashscreen, .datalinq-splashscreen-text,
     .horizontal-middle-line, .vertical-middle-line,
-    #downloadBtn, #datalinq-header, .pdf-page-navigator {
+    .margin-guide-line, .custom-guide-line, .snap-guide-line-x, .snap-guide-line-y,
+    .pdf-margin-guides-control, .pdf-editing-toolbar, .pdf-editing-dock,
+    .pdf-mobile-toolbar, .pdf-mobile-sheet-backdrop,
+    .pdf-editing-more-rows,
+    #pdf-loading-overlay, #datalinq-body > .legend, #datalinq-modal,
+    #downloadBtn, #datalinq-header, .pdf-page-navigator, .datalinq-button-pdf {
         display: none !important;
     }
 }

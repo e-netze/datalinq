@@ -14,21 +14,26 @@ dataLinq.events.on('onpageloaded', function () {
         downloadBtn.addEventListener('click', onDownloadButtonClick);
     }
 
-    // Pagination pipeline (order matters): flatten finished includes, split
-    // overflowing content across pages, load per-page templates, then number pages.
-    resolveDraggableWidths();
-    unwrapFinishedIncludes();
-    // Manual page breaks first: draggables are positioned relative to the page they
-    // end up on after the break (that is what the editing mode shows as well).
-    applyManualPageBreaks();
-    if (isPdfReportEditingMode()) {
-        limitTableRowsForEditing();
-    } else {
-        stackDraggablesOnDynamicPages();
+    let templatesLoaded = Promise.resolve();
+    try {
+        // Pagination pipeline (order matters): flatten finished includes, split
+        // overflowing content across pages, load per-page templates, then number pages.
+        resolveDraggableWidths();
+        unwrapFinishedIncludes();
+        // Manual page breaks first: draggables are positioned relative to the page they
+        // end up on after the break (that is what the editing mode shows as well).
+        applyManualPageBreaks();
+        if (isPdfReportEditingMode()) {
+            limitTableRowsForEditing();
+        } else {
+            stackDraggablesOnDynamicPages();
+        }
+        splitAllTables();
+        templatesLoaded = initializeTemplateLoader();
+        addPageNumbers();
+        addDateTime();
+        initializePageNavigator();
+    } finally {
+        signalReportReady([templatesLoaded]);
     }
-    splitAllTables();
-    initializeTemplateLoader();
-    addPageNumbers();
-    addDateTime();
-    initializePageNavigator();
 });
