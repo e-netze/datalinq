@@ -167,7 +167,7 @@ public class DataLinqController : DataLinqBaseController
                 return ViewResult("Report", new ReportModel()
                 {
                     Id = __dataLinqRoute,
-                    QueryString = Request.Query.ToCollection().Clone(new string[] { "_orderby" }).ToFilterString(),
+                    QueryString = Request.Query.ToCollection().Clone(new string[] { "_orderby", "_readyTimeout" }).ToFilterString(),
                     OrderBy = _orderby,
                     ClientSideAuthObjectString = !String.IsNullOrEmpty(clientId) ? clientId : "null",
                     AuthIntialText = authIntialText,
