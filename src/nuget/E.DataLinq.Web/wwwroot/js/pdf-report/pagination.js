@@ -51,8 +51,10 @@ function paginateDynamicPage(startWrapper, pagesContainer) {
         } else if (draggableTable) {
             nextWrapper = splitOverflowingTable(draggableTable, page, currentWrapper, pagesContainer, margins, overflowElement);
         } else if (isFirstContent) {
-            // Moving the only/first content would just leave an empty page behind.
-            return;
+            // Moving the only/first content would just leave an empty page behind:
+            // keep it (split lists where possible) and flow the following content on.
+            nextWrapper = splitOverflowingList(overflowElement, page, currentWrapper, pagesContainer, margins)
+                || moveContentAfterToNextPage(overflowElement, page, currentWrapper, pagesContainer);
         } else {
             nextWrapper = moveOverflowingElementsToNextPage(overflowElement, page, currentWrapper, pagesContainer);
         }
@@ -149,7 +151,9 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
     }
 
     if (rowsInCurrentPage >= dataRows.length) {
-        if (isFirstContent) return currentWrapper;
+        if (isFirstContent) {
+            return moveContentAfterToNextPage(pageChild, page, currentWrapper, pagesContainer) || currentWrapper;
+        }
         return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
     }
 
@@ -202,6 +206,60 @@ function moveOverflowingElementsToNextPage(startElement, page, currentWrapper, p
     }
 
     normalizeFirstMovedElement(firstMovedElement);
+
+    insertPageAfter(currentWrapper, nextWrapper, pagesContainer);
+    return nextWrapper;
+}
+
+
+/**
+ * Keeps an unsplittable first element on its page (it is clipped there) and moves everything
+ * after it onto a new continuation page so that no following content is lost.
+ * @returns {HTMLElement|null} The new continuation `.page-wrapper`, or null when nothing follows.
+ */
+function moveContentAfterToNextPage(element, page, currentWrapper, pagesContainer) {
+    let next = element.nextElementSibling;
+    while (next && next.classList.contains('report-ignore')) {
+        next = next.nextElementSibling;
+    }
+    if (!next) return null;
+
+    return moveOverflowingElementsToNextPage(next, page, currentWrapper, pagesContainer);
+}
+
+/**
+ * Splits an overflowing first ul/ol per li (keeping ol numbering via the start attribute).
+ * @returns {HTMLElement|null} The new continuation `.page-wrapper`, or null when not splittable.
+ */
+function splitOverflowingList(list, page, currentWrapper, pagesContainer, margins) {
+    const tag = list.tagName.toLowerCase();
+    if ((tag !== 'ul' && tag !== 'ol') || list.hasAttribute('reversed')) return null;
+
+    const items = Array.from(list.children).filter(child => child.tagName.toLowerCase() === 'li');
+    if (items.length < 2 || items.length !== list.children.length) return null;
+
+    const pageRect = page.getBoundingClientRect();
+    const maxBottom = pageRect.top + pageRect.height - margins.defaultMarginBottom;
+
+    let keep = 0;
+    while (keep < items.length && items[keep].getBoundingClientRect().bottom <= maxBottom + 0.5) keep++;
+    keep = Math.max(keep, 1);
+    if (keep >= items.length) return null;
+
+    const nextWrapper = createContinuationPageWrapper(page, currentWrapper);
+    const nextPage = nextWrapper.querySelector('.page');
+
+    const continuation = list.cloneNode(false);
+    continuation.removeAttribute('id');
+    if (tag === 'ol') {
+        const start = parseInt(list.getAttribute('start'), 10);
+        continuation.setAttribute('start', String((isNaN(start) ? 1 : start) + keep));
+    }
+    items.slice(keep).forEach(item => continuation.appendChild(item));
+
+    nextPage.appendChild(continuation);
+    normalizeFirstMovedElement(continuation);
+    moveFollowingSiblings(list, nextPage, false);
 
     insertPageAfter(currentWrapper, nextWrapper, pagesContainer);
     return nextWrapper;
