@@ -96,7 +96,6 @@ function createContinuationTable(originalTable, thead, headerRow, rows, repeatHe
     }
 
     rows.forEach(row => {
-        row.classList.remove('hidden');
         getContinuationBody(newTable, state.rowSources.get(row)).appendChild(row);
     });
 
