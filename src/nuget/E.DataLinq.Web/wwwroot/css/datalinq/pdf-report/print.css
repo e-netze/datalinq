@@ -63,6 +63,9 @@ body.pdf-grayscale .page {
         margin: 0;
         padding: 0;
         background: white;
+        /* print backgrounds/colors even if "Background graphics" is off in the Ctrl+P dialog */
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
     body.modal-open {
