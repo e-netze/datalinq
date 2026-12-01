@@ -51,7 +51,7 @@ public class DataLinqAuthController : DataLinqBaseController
                 throw new Exception("Parameter redirect required.");
             }
 
-            _codeApiOptions.CheckDataLinqCodeClientUrl(redirect);
+            _codeApiOptions.CheckDataLinqCodeClientUrl(redirect, _urlHelper.HostAppRootUrl());
 
             var identity = _identityProviders
                     .Select(provider => provider.TryGetIdentity(Request.Query))
@@ -82,7 +82,7 @@ public class DataLinqAuthController : DataLinqBaseController
     {
         try
         {
-            _codeApiOptions.CheckDataLinqCodeClientUrl(model.Redirect);
+            _codeApiOptions.CheckDataLinqCodeClientUrl(model.Redirect, _urlHelper.HostAppRootUrl());
 
             var identity = _identityProviders
                 .Select(provider => provider.TryGetIdentity(model.Name, model.Password))
