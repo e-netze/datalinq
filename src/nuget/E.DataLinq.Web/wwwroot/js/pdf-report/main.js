@@ -33,7 +33,15 @@ dataLinq.events.on('onpageloaded', async function () {
         // Measuring needs final heights: wait (capped) for web fonts and images first.
         await waitForReportAssets();
         const remainingMs = Math.max(0, REPORT_READY_TIMEOUT_MS - performance.now());
-        const templates = await Promise.race([templatesLoaded, new Promise(resolve => setTimeout(() => { templatesTimedOut = true; resolve(new Map()); }, remainingMs))]);
+        let templateTimer;
+        const TEMPLATES_TIMEOUT = Symbol('templatesTimeout');
+        const result = await Promise.race([templatesLoaded, new Promise(resolve => { templateTimer = setTimeout(() => resolve(TEMPLATES_TIMEOUT), remainingMs); })]);
+        clearTimeout(templateTimer);
+        templatesTimedOut = result === TEMPLATES_TIMEOUT;
+        const templates = templatesTimedOut ? new Map() : result;
+        // Templates are in: the loading cap (see report-ready.js) must no longer end the report as "timeout"
+        // while the pipeline works on them.
+        if (!templatesTimedOut) reportPipelineStarted = true;
         // Templates still pending at the loading cap: paginate without them. The report must end as "timeout";
         // the pending request could complete during the pagination and would otherwise win the race in signalReportReady.
         await waitForTemplateImages(templates);
