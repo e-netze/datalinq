@@ -165,6 +165,22 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
         rowsInCurrentPage = dataRows.length - 1;
     }
 
+    // Only split between rowspan groups. A group starting at the first row is moved to a fresh page,
+    // and split inside (see splitRowSpansAt) only if it is already first on its page.
+    const blocked = getRowSpanBlockedRows(table);
+    let splitInsideGroup = false;
+    if (blocked.size > 0 && rowsInCurrentPage > 0 && rowsInCurrentPage < dataRows.length) {
+        let n = rowsInCurrentPage;
+        while (n > 0 && blocked.has(dataRows[n])) n--;
+        if (n > 0) {
+            rowsInCurrentPage = n;
+        } else if (isFirstContent) {
+            splitInsideGroup = true;
+        } else {
+            rowsInCurrentPage = 0;
+        }
+    }
+
     if (rowsInCurrentPage <= 0) {
         return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
     }
@@ -177,6 +193,7 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
     }
 
     const lastKeptBottom = dataRows[rowsInCurrentPage - 1].getBoundingClientRect().bottom;
+    if (splitInsideGroup) splitRowSpansAt(dataRows[rowsInCurrentPage]);
     const overflowRows = dataRows.slice(rowsInCurrentPage);
     const rowSources = new Map(overflowRows.map(row => [row, row.parentElement]));
     overflowRows.forEach(row => row.remove());
@@ -199,7 +216,9 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
     insertPageAfter(currentWrapper, nextWrapper, pagesContainer);
 
     const headerRows = (headerRow && !thead && repeatHeader) ? 1 : 0;
-    rebalanceSplitTable(pageChild, table, continuationTable, headerRows, page, bottomMargin, rowGap, lastKeptBottom, dataRows[rowsInCurrentPage - 1]);
+    if (!splitInsideGroup) {
+        rebalanceSplitTable(pageChild, table, continuationTable, headerRows, page, bottomMargin, rowGap, lastKeptBottom, dataRows[rowsInCurrentPage - 1], blocked);
+    }
     return nextWrapper;
 }
 

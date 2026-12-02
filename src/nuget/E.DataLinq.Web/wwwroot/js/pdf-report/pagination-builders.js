@@ -214,6 +214,81 @@ function insertPageAfter(currentWrapper, newPageWrapper, pagesContainer) {
 }
 
 /**
+ * Effective number of rows a cell covers inside its tbody (rowspan=0 spans to the end).
+ */
+function getEffectiveRowSpan(cell, rowsLeft) {
+    return cell.rowSpan === 0 ? rowsLeft : Math.min(Math.max(cell.rowSpan, 1), rowsLeft);
+}
+
+/**
+ * Rows of the table's own tbodies that are covered by a rowspan cell of an earlier row of the
+ * same tbody. Splitting the table in front of such a row would cut a rowspan group.
+ * @param {HTMLTableElement} table The table.
+ * @returns {Set<HTMLTableRowElement>} The rows that are not valid split points.
+ */
+function getRowSpanBlockedRows(table) {
+    const blocked = new Set();
+    Array.from(table.tBodies).forEach(body => {
+        const rows = Array.from(body.rows);
+        rows.forEach((row, j) => {
+            Array.from(row.cells).forEach(cell => {
+                const span = getEffectiveRowSpan(cell, rows.length - j);
+                for (let k = j + 1; k < j + span; k++) blocked.add(rows[k]);
+            });
+        });
+    });
+    return blocked;
+}
+
+/**
+ * Splits rowspan cells that cross the split point in front of splitRow (fallback for groups taller
+ * than a page): the cell keeps only the rows before the split and a clone (same content, repeated
+ * on the continuation page) covering the remainder is inserted at the same column of splitRow.
+ * @param {HTMLTableRowElement} splitRow First row of the continuation part.
+ * @returns {void}
+ */
+function splitRowSpansAt(splitRow) {
+    const body = splitRow.parentElement;
+    const rows = Array.from(body.rows);
+    const split = rows.indexOf(splitRow);
+
+    // Grid column of every cell (rowspans of earlier rows shift the cells of later rows).
+    const cols = new Map();
+    const occupied = rows.map(() => []);
+    rows.forEach((row, i) => {
+        let col = 0;
+        Array.from(row.cells).forEach(cell => {
+            while (occupied[i][col]) col++;
+            cols.set(cell, col);
+            const span = getEffectiveRowSpan(cell, rows.length - i);
+            for (let r = 0; r < span; r++) {
+                for (let c = 0; c < Math.max(cell.colSpan, 1); c++) occupied[i + r][col + c] = true;
+            }
+            col += Math.max(cell.colSpan, 1);
+        });
+    });
+
+    const clones = [];
+    for (let j = 0; j < split; j++) {
+        Array.from(rows[j].cells).forEach(cell => {
+            const span = getEffectiveRowSpan(cell, rows.length - j);
+            if (j + span <= split) return;
+            const clone = cell.cloneNode(true);
+            clone.removeAttribute('id');
+            clone.rowSpan = j + span - split;
+            cell.rowSpan = split - j;
+            clones.push({ clone, col: cols.get(cell) });
+        });
+    }
+
+    clones.sort((a, b) => a.col - b.col).forEach(({ clone, col }) => {
+        const next = Array.from(splitRow.cells).find(c => cols.get(c) > col);
+        splitRow.insertBefore(clone, next || null);
+        cols.set(clone, col);
+    });
+}
+
+/**
  * Counts how many consecutive rows fit within availableHeight, never returning fewer
  * than minRows so pagination always makes forward progress.
  * @param {HTMLTableRowElement[]} rows All candidate rows.
@@ -258,7 +333,7 @@ function countRowsThatFit(rows, startIndex, availableHeight, rowGap, minRows = 1
  * @param {HTMLElement} lastKeptRow That row; if it did not move, nothing re-laid out and the split stands.
  * @returns {void}
  */
-function rebalanceSplitTable(pageChild, table, continuationTable, headerRows, page, bottomMargin, rowGap, lastKeptBottom, lastKeptRow) {
+function rebalanceSplitTable(pageChild, table, continuationTable, headerRows, page, bottomMargin, rowGap, lastKeptBottom, lastKeptRow, blocked = new Set()) {
     if (Math.abs(lastKeptRow.getBoundingClientRect().bottom - lastKeptBottom) < 0.5) return;
 
     if (table.tBodies.length === 0 || continuationTable.tBodies.length === 0) return;
@@ -300,14 +375,16 @@ function rebalanceSplitTable(pageChild, table, continuationTable, headerRows, pa
         if (pageChild.getBoundingClientRect().bottom > maxBottom) {
             let keep = rows.findIndex(row => row.getBoundingClientRect().bottom > maxBottom);
             keep = Math.max(keep < 0 ? rows.length - 1 : keep, 1);
-            if (keep >= rows.length) return;
+            while (keep > 1 && blocked.has(rows[keep])) keep--;
+            if (keep >= rows.length || blocked.has(rows[keep])) return;
             insertAtStart(rows.slice(keep));
             continue;
         }
 
         const room = maxBottom - pageChild.getBoundingClientRect().bottom;
         const cont = contRows();
-        const pull = Math.min(countRowsThatFit(cont, 0, room, rowGap, 0), cont.length - 1);
+        let pull = Math.min(countRowsThatFit(cont, 0, room, rowGap, 0), cont.length - 1);
+        while (pull > 0 && blocked.has(cont[pull])) pull--;
         if (pull <= 0) return;
 
         const pulled = cont.slice(0, pull);
