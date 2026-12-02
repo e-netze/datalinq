@@ -25,10 +25,15 @@ dataLinq.events.on('onpageloaded', async function () {
 
     let templatesLoaded = Promise.resolve();
     try {
+        // Templates are fetched up front (in parallel to the assets) so pagination can reserve their space.
+        templatesLoaded = fetchPageTemplates();
         // Measuring needs final heights: wait (capped) for web fonts and images first.
         await waitForReportAssets();
+        const remainingMs = Math.max(0, REPORT_READY_TIMEOUT_MS - performance.now());
+        const templates = await Promise.race([templatesLoaded, new Promise(resolve => setTimeout(() => resolve(new Map()), remainingMs))]);
         // Pagination pipeline (order matters): flatten finished includes, split
-        // overflowing content across pages, load per-page templates, then number pages.
+        // overflowing content across pages (with room for the templates), insert the
+        // per-page templates, then number pages.
         resolveDraggableWidths();
         unwrapFinishedIncludes();
         // Manual page breaks first: draggables are positioned relative to the page they
@@ -39,8 +44,9 @@ dataLinq.events.on('onpageloaded', async function () {
         } else {
             stackDraggablesOnDynamicPages();
         }
+        reserveTemplateMargins(templates);
         splitAllTables();
-        templatesLoaded = initializeTemplateLoader();
+        applyPageTemplates(templates);
         addPageNumbers();
         addDateTime();
         initializePageNavigator();

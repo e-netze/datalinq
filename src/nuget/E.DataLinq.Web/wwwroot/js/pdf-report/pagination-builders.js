@@ -24,9 +24,13 @@ function createContinuationPageWrapper(sourcePage, sourceWrapper) {
         newPageWrapper.classList.add('dynamic-use-template');
     }
 
-    const margins = getDynamicMargins(sourceWrapper);
+    const margins = getDynamicMargins(sourceWrapper, true, false);
     newPageWrapper.setAttribute('data-dynamic-margin-top', margins.defaultMarginTop.toString());
     newPageWrapper.setAttribute('data-dynamic-margin-bottom', margins.defaultMarginBottom.toString());
+
+    ['data-template-margin-top', 'data-template-margin-bottom'].forEach(name => {
+        if (sourceWrapper.hasAttribute(name)) newPageWrapper.setAttribute(name, sourceWrapper.getAttribute(name));
+    });
 
     if (sourceWrapper.getAttribute('data-dynamic-repeat-header') === 'false') {
         newPageWrapper.setAttribute('data-dynamic-repeat-header', 'false');
@@ -53,10 +57,15 @@ function createContinuationPageWrapper(sourcePage, sourceWrapper) {
         .filter(child => child.classList.contains('report-ignore') && !child.classList.contains('dynamic-top-margin-spacer'))
         .forEach(child => newPage.appendChild(child.cloneNode(true)));
 
-    if (margins.defaultMarginTop > 0) {
+    // the template header reaches into the top margin of pages that carry the template
+    const topMargin = newPage.hasAttribute('datalinq-pdfreport-template')
+        ? Math.max(margins.defaultMarginTop, parseFloat(sourceWrapper.getAttribute('data-template-margin-top')) || 0)
+        : margins.defaultMarginTop;
+
+    if (topMargin > 0) {
         const topSpacer = document.createElement('div');
         topSpacer.className = 'report-ignore dynamic-top-margin-spacer';
-        topSpacer.style.height = `${margins.defaultMarginTop}px`;
+        topSpacer.style.height = `${topMargin}px`;
         newPage.appendChild(topSpacer);
     }
 
@@ -430,9 +439,11 @@ function getRowGap(borderSpacing) {
  * @param {HTMLElement} pageWrapper The `.page-wrapper`.
  * @param {boolean} [withDecorations=true] Enlarge the bottom margin so flowing content
  *        stays clear of the page number / date-time stamps (never shrinks the margin).
+ * @param {boolean} [withTemplate=true] Enlarge the bottom margin to the space the page's template occupies
+ *        (`data-template-margin-bottom`, only for pages that carry a template).
  * @returns {{defaultMarginTop: number, defaultMarginBottom: number}} Margins in px (PDF_DEFAULT_MARGIN if unset).
  */
-function getDynamicMargins(pageWrapper, withDecorations = true) {
+function getDynamicMargins(pageWrapper, withDecorations = true, withTemplate = true) {
     const defaultMarginTop = parseFloat(pageWrapper.getAttribute('data-dynamic-margin-top'));
     const defaultMarginBottom = parseFloat(pageWrapper.getAttribute('data-dynamic-margin-bottom'));
 
@@ -443,6 +454,13 @@ function getDynamicMargins(pageWrapper, withDecorations = true) {
 
     if (withDecorations) {
         margins.defaultMarginBottom = Math.max(margins.defaultMarginBottom, getDecorationExtent(pageWrapper));
+    }
+
+    if (withTemplate) {
+        const page = pageWrapper.querySelector('.page');
+        if (page && page.hasAttribute('datalinq-pdfreport-template')) {
+            margins.defaultMarginBottom = Math.max(margins.defaultMarginBottom, parseFloat(pageWrapper.getAttribute('data-template-margin-bottom')) || 0);
+        }
     }
 
     return margins;
