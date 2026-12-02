@@ -133,8 +133,30 @@ static class CollectionExtensions
     {
         StringBuilder sb = new StringBuilder();
 
-        // Keys/values in the collection are already decoded: encode exactly once.
-        // Repeated keys are comma-joined by ToCollection (same value /datalinq/select gets directly).
+        //sb.Append("?");
+        foreach (string k in collection.Keys)
+        {
+            if (sb.Length > 1)
+            {
+                sb.Append("&");
+            }
+
+            sb.Append(k);
+            sb.Append("=");
+            sb.Append(System.Web.HttpUtility.UrlDecode(collection[k]));
+        }
+
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Query string for a request url (e.g. the report include): keys/values in the collection are
+    /// already decoded and are encoded exactly once. Repeated keys are comma-joined by ToCollection.
+    /// </summary>
+    public static string ToEncodedFilterString(this NameValueCollection collection)
+    {
+        StringBuilder sb = new StringBuilder();
+
         foreach (string k in collection.Keys)
         {
             if (sb.Length > 0)
