@@ -18,7 +18,7 @@ onPdfEditingPageLoaded(function () {
     initializeEditingToolbar();
 
     // Drag-and-drop + snapping for each draggable on the page (see enablePdfElementDragging).
-    document.querySelectorAll('.element').forEach(element => {
+    document.querySelectorAll('.element:not([data-dl-template])').forEach(element => {
         try {
             enablePdfElementDragging(element);
         } catch (e) {
@@ -34,7 +34,7 @@ onPdfEditingPageLoaded(function () {
  * @returns {void}
  */
 function enablePdfElementDragging(element) {
-        if (element.dataset.dlDragEnabled) return;
+        if (element.dataset.dlDragEnabled || element.hasAttribute('data-dl-template')) return;
         element.dataset.dlDragEnabled = 'true';
 
         let isDragging = false;

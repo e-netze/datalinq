@@ -175,7 +175,7 @@ window.pdfEditContextMenu = (function () {
     };
 
     const shiftIndices = function (fromIndex, except) {
-        document.querySelectorAll('.element[data-dl-edit-index]').forEach(el => {
+        document.querySelectorAll('.element[data-dl-edit-index]:not([data-dl-template])').forEach(el => {
             if (el === except) return;
             const index = parseInt(el.getAttribute('data-dl-edit-index'), 10);
             if (index >= fromIndex) el.setAttribute('data-dl-edit-index', index + 1);
@@ -626,7 +626,7 @@ window.pdfEditContextMenu = (function () {
         // the source call is located by the original coordinates -> make sure they are recorded
         if (typeof bridge.snapshotOriginals === 'function') bridge.snapshotOriginals();
         const targets = [];
-        document.querySelectorAll('.page .element[data-dl-edit-index]').forEach(element => {
+        document.querySelectorAll('.page .element[data-dl-edit-index]:not([data-dl-template])').forEach(element => {
             if (element.hasAttribute('data-dl-edit-placeholders')) return;
             const found = pdfEditElementTypes.findText(element);
             if (found && found.type.formatting) targets.push({ element: element, node: found.node });
@@ -652,7 +652,7 @@ window.pdfEditContextMenu = (function () {
         }
 
         // static tables: placeholders in cells (cells matched by order, only if the cell count matches the source)
-        const tables = Array.from(document.querySelectorAll('.page .element[data-dl-edit-index]'))
+        const tables = Array.from(document.querySelectorAll('.page .element[data-dl-edit-index]:not([data-dl-template])'))
             .filter(el => !el.hasAttribute('data-dl-edit-table-placeholders') && el.querySelector('table'));
         for (let i = 0; i < tables.length; i += 100) {
             const batch = tables.slice(i, i + 100);
@@ -728,7 +728,7 @@ window.pdfEditContextMenu = (function () {
         });
 
         element.remove();
-        document.querySelectorAll('.element[data-dl-edit-index]').forEach(el => {
+        document.querySelectorAll('.element[data-dl-edit-index]:not([data-dl-template])').forEach(el => {
             const i = parseInt(el.getAttribute('data-dl-edit-index'), 10);
             if (i > index) el.setAttribute('data-dl-edit-index', i - 1);
         });

@@ -51,6 +51,14 @@ function insertTemplateIntoPage(page, data, measureOnly = false) {
     const draggables = $content.filter('.element').get();
     draggables.slice().reverse().forEach(el => page.prepend(el));
 
+    // Template draggables are not part of the report source: keep them out of editing (their indexes would collide with the report's).
+    if (!measureOnly && isPdfReportEditingMode()) {
+        draggables.forEach(el => {
+            el.setAttribute('data-dl-template', '');
+            el.removeAttribute('data-dl-edit-index');
+        });
+    }
+
     resolveDraggableWidths(page);
     return draggables;
 }

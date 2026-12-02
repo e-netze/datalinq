@@ -199,7 +199,7 @@ window.dataLinqEditBridge = (function () {
 
     // Remember the rendered (source) coordinates so the IDE can verify the matching helper call.
     const snapshotOriginals = function () {
-        document.querySelectorAll('.element[data-dl-edit-index]').forEach(function (el) {
+        document.querySelectorAll('.element[data-dl-edit-index]:not([data-dl-template])').forEach(function (el) {
             if (el.hasAttribute('data-dl-edit-ox')) return;
             el.setAttribute('data-dl-edit-ox', el.getAttribute('data-x') || '0');
             el.setAttribute('data-dl-edit-oy', el.getAttribute('data-y') || '0');
@@ -207,7 +207,9 @@ window.dataLinqEditBridge = (function () {
     };
 
     if (window.dataLinq && dataLinq.events) {
-        onPdfEditingPageLoaded(snapshotOriginals);
+        // Plain onpageloaded on purpose (not after the pipeline): it must see the server-rendered data-x/data-y,
+        // before page breaks shift them. main.js's handler is still waiting for the assets at that point.
+        dataLinq.events.on('onpageloaded', snapshotOriginals);
     }
 
     return {
