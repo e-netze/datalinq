@@ -343,7 +343,10 @@ function countRowsThatFit(rows, startIndex, availableHeight, rowGap, minRows = 1
  * @returns {void}
  */
 function rebalanceSplitTable(pageChild, table, continuationTable, headerRows, page, bottomMargin, rowGap, lastKeptBottom, lastKeptRow, blocked = new Set()) {
-    if (Math.abs(lastKeptRow.getBoundingClientRect().bottom - lastKeptBottom) < 0.5) return;
+    // Nothing re-laid out and the page (including content after the table in a container) still fits: the split stands.
+    const pageBottomLimit = () => page.getBoundingClientRect().bottom - bottomMargin + 0.5;
+    if (Math.abs(lastKeptRow.getBoundingClientRect().bottom - lastKeptBottom) < 0.5
+        && pageChild.getBoundingClientRect().bottom <= pageBottomLimit()) return;
 
     if (table.tBodies.length === 0 || continuationTable.tBodies.length === 0) return;
 
@@ -424,7 +427,9 @@ function getRowOuterHeight(row) {
  * @param {string} borderSpacing Computed `border-spacing` value, e.g. "2px 4px".
  * @returns {number} Vertical spacing in px (0 if not set).
  */
-function getRowGap(borderSpacing) {
+function getRowGap(borderSpacing, borderCollapse) {
+    // border-spacing is ignored with collapsed borders
+    if (borderCollapse === 'collapse') return 0;
     if (!borderSpacing) return 0;
 
     const spacing = borderSpacing.toString().trim().split(/\s+/);

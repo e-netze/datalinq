@@ -146,7 +146,9 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
         return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
     }
 
-    const rowGap = getRowGap(tableStyles.borderSpacing);
+    const rowGap = getRowGap(tableStyles.borderSpacing,
+        // Template flow content is added after pagination and not reserved, so templated pages keep the legacy slack.
+        currentWrapper.classList.contains('dynamic-use-template') ? undefined : tableStyles.borderCollapse);
     const pageRect = page.getBoundingClientRect();
     const tableTop = table.getBoundingClientRect().top - pageRect.top;
     const captionHeight = table.caption ? table.caption.getBoundingClientRect().height : 0;
