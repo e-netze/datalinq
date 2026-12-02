@@ -112,10 +112,6 @@ body.pdf-grayscale .page {
         transform: none !important;
     }
 
-    .element {
-        border: none !important;
-    }
-
     /* Hiding UI elements */
     .copy-btn, .datalinq-splashscreen, .datalinq-splashscreen-text,
     .horizontal-middle-line, .vertical-middle-line,
