@@ -428,18 +428,65 @@ function getRowGap(borderSpacing) {
 /**
  * Reads the dynamic page margins from `data-dynamic-margin-top/bottom`.
  * @param {HTMLElement} pageWrapper The `.page-wrapper`.
+ * @param {boolean} [withDecorations=true] Enlarge the bottom margin so flowing content
+ *        stays clear of the page number / date-time stamps (never shrinks the margin).
  * @returns {{defaultMarginTop: number, defaultMarginBottom: number}} Margins in px (PDF_DEFAULT_MARGIN if unset).
  */
-function getDynamicMargins(pageWrapper) {
+function getDynamicMargins(pageWrapper, withDecorations = true) {
     const defaultMarginTop = parseFloat(pageWrapper.getAttribute('data-dynamic-margin-top'));
     const defaultMarginBottom = parseFloat(pageWrapper.getAttribute('data-dynamic-margin-bottom'));
 
-    return {
+    const margins = {
         defaultMarginTop: Number.isFinite(defaultMarginTop) ? defaultMarginTop : PDF_DEFAULT_MARGIN,
         defaultMarginBottom: Number.isFinite(defaultMarginBottom) ? defaultMarginBottom : PDF_DEFAULT_MARGIN,
     };
+
+    if (withDecorations) {
+        margins.defaultMarginBottom = Math.max(margins.defaultMarginBottom, getDecorationExtent(pageWrapper));
+    }
+
+    return margins;
 }
 
+/**
+ * Measures how far the bottom page decorations (page number, date/time) reach into a page,
+ * by temporarily inserting elements with the same classes and offsets. Pages skipped by
+ * the respective `skipPages` setting need no reservation.
+ * @param {HTMLElement} pageWrapper The `.page-wrapper`.
+ * @returns {number} Extent in px from the bottom page edge (0 when there are no decorations).
+ */
+function getDecorationExtent(pageWrapper) {
+    const optionsDiv = document.querySelector('.pdf-report-options');
+    const page = pageWrapper.querySelector('.page');
+    if (!optionsDiv || !page) return 0;
+
+    const pageIndex = Array.from(document.querySelectorAll('.page')).indexOf(page);
+    const pageRect = page.getBoundingClientRect();
+    let extent = 0;
+
+    [
+        { enabled: optionsDiv.hasAttribute('data-type'), cls: 'page-number', prefix: 'data-', text: '00/00' },
+        { enabled: !!optionsDiv.getAttribute('data-datetime-format'), cls: 'page-dateTime', prefix: 'data-datetime-', text: '00' },
+    ].forEach(d => {
+        if (!d.enabled) return;
+        const skipPages = parseInt(optionsDiv.getAttribute(`${d.prefix}skipPages`)) || 0;
+        if (pageIndex >= 0 && pageIndex < skipPages) return;
+
+        const position = parseInt(optionsDiv.getAttribute(`${d.prefix}position`)) || 0;
+        const offsetY = parseInt(optionsDiv.getAttribute(`${d.prefix}offset-y`)) || 0;
+
+        const p = document.createElement('p');
+        p.textContent = d.text;
+        p.classList.add(d.cls, `position-${position}`, 'report-ignore');
+        if (offsetY) p.style.bottom = `${-offsetY}px`;
+        page.appendChild(p);
+        // the padding is empty space, only the text itself must stay clear of content
+        extent = Math.max(extent, pageRect.bottom - p.getBoundingClientRect().top - (parseFloat(getComputedStyle(p).paddingTop) || 0));
+        page.removeChild(p);
+    });
+
+    return Math.max(0, Math.ceil(extent));
+}
 /**
  * Removes the top margin/padding of the first element on a continuation page.
  * @param {HTMLElement|null} element The element (ignored when null).
