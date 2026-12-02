@@ -80,7 +80,9 @@ function waitForTemplateImages(templates) {
 }
 
 /**
- * Raises the margins of dynamic pages so that flowing content stays clear of the template.
+ * Measures the template extent of dynamic pages so that continuation pages (created by splitting, where
+ * flowing content could run under the template unseen by the author) stay clear of the template.
+ * The author's own pages are left untouched.
  * The occupied top/bottom extent of the template is measured (temporarily inserting it) and stored
  * on the wrapper (`data-template-margin-top/bottom`); getDynamicMargins and createContinuationPageWrapper
  * apply it as a minimum, so margins the author already made large enough are unchanged.
@@ -112,38 +114,9 @@ function reserveTemplateMargins(templates) {
 
         nodes.forEach(node => node.remove());
 
-        if (top > 0) {
-            wrapper.setAttribute('data-template-margin-top', Math.ceil(top).toString());
-            pushContentBelowTemplate(page, Math.ceil(top));
-        }
+        if (top > 0) wrapper.setAttribute('data-template-margin-top', Math.ceil(top).toString());
         if (bottom > 0) wrapper.setAttribute('data-template-margin-bottom', Math.ceil(bottom).toString());
     });
-}
-
-/**
- * Pages that start without a top margin spacer (the first page of a dynamic page) get one for the
- * part of the template header the content does not already clear; content that already starts
- * below the template is not moved.
- * @param {HTMLElement} page The page.
- * @param {number} templateTop Space in px the template occupies at the top.
- * @returns {void}
- */
-function pushContentBelowTemplate(page, templateTop) {
-    const firstContent = Array.from(page.children).find(child =>
-        !child.classList.contains('report-ignore') && child.getBoundingClientRect().height > 0);
-    if (!firstContent) return;
-
-    const deficit = templateTop - (firstContent.getBoundingClientRect().top - page.getBoundingClientRect().top);
-    if (deficit <= 0.5) return;
-
-    let spacer = page.querySelector(':scope > .dynamic-top-margin-spacer');
-    if (!spacer) {
-        spacer = document.createElement('div');
-        spacer.className = 'report-ignore dynamic-top-margin-spacer';
-        spacer.style.height = '0px';
-        page.insertBefore(spacer, page.firstElementChild);
-    }
-    spacer.style.height = `${(parseFloat(spacer.style.height) || 0) + deficit}px`;
 }
 
 /**

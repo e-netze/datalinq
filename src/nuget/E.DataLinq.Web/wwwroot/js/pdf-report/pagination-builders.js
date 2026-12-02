@@ -15,6 +15,7 @@
 function createContinuationPageWrapper(sourcePage, sourceWrapper) {
     const newPageWrapper = document.createElement('div');
     newPageWrapper.className = 'page-wrapper';
+    newPageWrapper.setAttribute('data-dl-continuation', 'true');
 
     if (sourceWrapper.classList.contains('dynamic')) {
         newPageWrapper.classList.add('dynamic');
@@ -445,7 +446,7 @@ function getRowGap(borderSpacing, borderCollapse) {
  * @param {boolean} [withDecorations=true] Enlarge the bottom margin so flowing content
  *        stays clear of the page number / date-time stamps (never shrinks the margin).
  * @param {boolean} [withTemplate=true] Enlarge the bottom margin to the space the page's template occupies
- *        (`data-template-margin-bottom`, only for pages that carry a template).
+ *        (`data-template-margin-bottom`, only for continuation pages that carry a template).
  * @returns {{defaultMarginTop: number, defaultMarginBottom: number}} Margins in px (PDF_DEFAULT_MARGIN if unset).
  */
 function getDynamicMargins(pageWrapper, withDecorations = true, withTemplate = true) {
@@ -461,7 +462,8 @@ function getDynamicMargins(pageWrapper, withDecorations = true, withTemplate = t
         margins.defaultMarginBottom = Math.max(margins.defaultMarginBottom, getDecorationExtent(pageWrapper));
     }
 
-    if (withTemplate) {
+    // the author designed their own pages around the template; only continuation pages need the reservation
+    if (withTemplate && pageWrapper.getAttribute('data-dl-continuation') === 'true') {
         const page = pageWrapper.querySelector('.page');
         if (page && page.hasAttribute('datalinq-pdfreport-template')) {
             margins.defaultMarginBottom = Math.max(margins.defaultMarginBottom, parseFloat(pageWrapper.getAttribute('data-template-margin-bottom')) || 0);
