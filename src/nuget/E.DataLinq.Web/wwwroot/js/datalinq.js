@@ -392,14 +392,21 @@ var dataLinq = new function () {
         const onMessage = (event) => {
             if (event.data && event.data.type === "pdfDownloadComplete") {
                 cleanup(); 
+            } else if (event.data && event.data.type === "pdfDownloadFailed") {
+                const errors = Array.isArray(event.data.errors) ? event.data.errors : [];
+                cleanup("pdf download failed: " + event.data.status);
+                dataLinq.alert("PDF download failed: the report could not be completed (" + event.data.status + ")" +
+                    (errors.length ? ":\n" + errors.join("\n") : "."));
             }
         };
 
         window.addEventListener("message", onMessage);
 
+        // Only a safety net (e.g. iframe never loads): the report itself gives up after 120s
+        // (_readyTimeout) and then reports pdfDownloadFailed, so this must stay well above that cap.
         const timeoutId = setTimeout(() => {
             cleanup("pdf download timeout");
-        }, 60000);
+        }, 240000);
     };
 
     this.updateViewOrdering = function (sender) {

@@ -37,6 +37,10 @@ if (urlParams.get('_autoDownload') === 'true') {
             box.textContent = 'PDF download not started: the report could not be completed (' + state.status + ')' +
                 (state.errors.length ? ': ' + state.errors.join('; ') : '') + '.';
             document.body.prepend(box);
+            // Embedded invisibly by DLH.PrintPDF's button: tell the parent so the user sees the failure.
+            if (window.parent !== window) {
+                window.parent.postMessage({ type: 'pdfDownloadFailed', status: state.status, errors: state.errors }, '*');
+            }
             return;
         }
 
