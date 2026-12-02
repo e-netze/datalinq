@@ -74,7 +74,7 @@ function createContinuationPageWrapper(sourcePage, sourceWrapper) {
  * @param {boolean} [repeatHeader=true] False to omit the header on the continuation table.
  * @returns {HTMLTableElement} The continuation table.
  */
-function createContinuationTable(originalTable, thead, headerRow, rows, repeatHeader = true, rowSources = null) {
+function createContinuationTable(originalTable, thead, headerRow, rows, repeatHeader = true, rowSources = null, tfoot = null) {
     const newTable = document.createElement('table');
 
     Array.from(originalTable.attributes).forEach(attr => {
@@ -82,6 +82,11 @@ function createContinuationTable(originalTable, thead, headerRow, rows, repeatHe
             newTable.setAttribute(attr.name, attr.value);
         }
     });
+
+    // Explicit column widths (colgroup/col) apply to every part; the caption stays on the first part only.
+    Array.from(originalTable.children)
+        .filter(child => child.tagName === 'COLGROUP' || child.tagName === 'COL')
+        .forEach(col => newTable.appendChild(col.cloneNode(true)));
 
     if (thead && repeatHeader) {
         newTable.appendChild(thead.cloneNode(true));
@@ -98,6 +103,11 @@ function createContinuationTable(originalTable, thead, headerRow, rows, repeatHe
     rows.forEach(row => {
         getContinuationBody(newTable, state.rowSources.get(row)).appendChild(row);
     });
+
+    // The tfoot belongs after the last row, so it moves to the last part.
+    if (tfoot) {
+        newTable.appendChild(tfoot);
+    }
 
     return newTable;
 }
@@ -122,7 +132,7 @@ function getContinuationBody(continuationTable, sourceBody) {
     const order = state.originalTable.tBodies;
     const index = source => Array.prototype.indexOf.call(order, source);
     const next = state.bodies.find(entry => index(entry.source) > index(sourceBody));
-    continuationTable.insertBefore(body, next ? next.body : null);
+    continuationTable.insertBefore(body, next ? next.body : continuationTable.tFoot);
     state.bodies.push({ source: sourceBody, body });
     return body;
 }

@@ -149,14 +149,21 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
     const rowGap = getRowGap(tableStyles.borderSpacing);
     const pageRect = page.getBoundingClientRect();
     const tableTop = table.getBoundingClientRect().top - pageRect.top;
-    const availableHeight = pageRect.height - tableTop - bottomMargin - theadHeight - rowGap;
+    const captionHeight = table.caption ? table.caption.getBoundingClientRect().height : 0;
+    const availableHeight = pageRect.height - tableTop - bottomMargin - theadHeight - captionHeight - rowGap;
 
     const isFirstContent = Array.from(page.children)
         .find(child => !child.classList.contains('report-ignore')) === pageChild;
 
     // The first content of a page always keeps at least one row, otherwise moving
     // the table would just leave an empty page behind.
-    const rowsInCurrentPage = countRowsThatFit(dataRows, 0, availableHeight, rowGap, isFirstContent ? 1 : 0);
+    let rowsInCurrentPage = countRowsThatFit(dataRows, 0, availableHeight, rowGap, isFirstContent ? 1 : 0);
+
+    // The tfoot moves to the last part and must follow a row: when only the tfoot overflows, push the last row too.
+    const tfoot = table.tFoot;
+    if (tfoot && dataRows.length > 1 && rowsInCurrentPage >= dataRows.length) {
+        rowsInCurrentPage = dataRows.length - 1;
+    }
 
     if (rowsInCurrentPage <= 0) {
         return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
@@ -178,7 +185,7 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
     const nextPage = nextWrapper.querySelector('.page');
 
     const repeatHeader = currentWrapper.getAttribute('data-dynamic-repeat-header') !== 'false';
-    const continuationTable = createContinuationTable(table, thead, headerRow, overflowRows, repeatHeader, rowSources);
+    const continuationTable = createContinuationTable(table, thead, headerRow, overflowRows, repeatHeader, rowSources, tfoot);
     normalizeFirstMovedElement(continuationTable);
 
     if (container) {
