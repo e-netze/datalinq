@@ -686,7 +686,7 @@ window.pdfEditContextMenu = (function () {
     document.addEventListener('datalinq-edit:connected', () => setTimeout(showPlaceholders, 0));
     // the first onpageloaded is covered by the pipeline-done event (pages are split by then)
     document.addEventListener('datalinq-pdf:pipeline-done', () => setTimeout(showPlaceholders, 0));
-    if (window.dataLinq && dataLinq.events) dataLinq.events.on('onpageloaded', () => { if (typeof pdfReportPipelineDone !== 'undefined' && pdfReportPipelineDone) setTimeout(showPlaceholders, 0); });
+    if (window.dataLinq && dataLinq.events) dataLinq.events.on('onpageloaded', () => { if (typeof pdfReportPipelineFinished !== 'undefined' && pdfReportPipelineFinished) setTimeout(showPlaceholders, 0); });
 
     // pages are overflow: hidden, but the caret of an edited text can still scroll them -> keep pages fixed
     document.addEventListener('scroll', function (e) {

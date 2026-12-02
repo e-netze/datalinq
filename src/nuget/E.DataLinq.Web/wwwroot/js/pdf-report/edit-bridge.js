@@ -207,7 +207,7 @@ window.dataLinqEditBridge = (function () {
     };
 
     if (window.dataLinq && dataLinq.events) {
-        dataLinq.events.on('onpageloaded', snapshotOriginals);
+        onPdfEditingPageLoaded(snapshotOriginals);
     }
 
     return {

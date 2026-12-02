@@ -12,6 +12,8 @@
 // Limitation: a later include refresh only updates the include content in place; continuation
 // pages created by splitting are not re-calculated.
 let pdfReportPipelineDone = false;
+// Set when the pipeline has finished (editing scripts wait for it, see onPdfEditingPageLoaded).
+let pdfReportPipelineFinished = false;
 
 dataLinq.events.on('onpageloaded', async function () {
     if (pdfReportPipelineDone) return;
@@ -54,6 +56,7 @@ dataLinq.events.on('onpageloaded', async function () {
         console.error('PDF report pipeline failed:', error);
         reportError('pipeline exception: ' + (error && error.message || error));
     } finally {
+        pdfReportPipelineFinished = true;
         // add-elements.js (editing mode) decorates the finished pages
         document.dispatchEvent(new CustomEvent('datalinq-pdf:pipeline-done'));
         signalReportReady([templatesLoaded]);

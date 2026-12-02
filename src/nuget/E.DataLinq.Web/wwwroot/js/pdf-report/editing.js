@@ -13,7 +13,7 @@
 const SNAP_THRESHOLD = 15;
 
 // Wait until the DataLinq core client-side logic has finished before wiring up editing.
-dataLinq.events.on('onpageloaded', function () {
+onPdfEditingPageLoaded(function () {
 
     initializeEditingToolbar();
 
@@ -45,11 +45,11 @@ function enablePdfElementDragging(element) {
         if (!page) return;
 
         let snapLineX = document.createElement('div');
-        snapLineX.className = 'snap-guide-line-x';
+        snapLineX.className = 'snap-guide-line-x report-ignore';
         page.appendChild(snapLineX);
 
         let snapLineY = document.createElement('div');
-        snapLineY.className = 'snap-guide-line-y';
+        snapLineY.className = 'snap-guide-line-y report-ignore';
         page.appendChild(snapLineY);
 
         element.addEventListener('mousedown', startDrag);

@@ -16,6 +16,23 @@ function isPdfReportEditingMode() {
     return framed && !!document.querySelector('script[src*="pdf-report/editing.js"]');
 }
 
+/**
+ * Registers an editing-mode onpageloaded listener that, on the first load, waits until the page
+ * pipeline (main.js) has finished, so editing code sees the split pages. Later loads (the pipeline
+ * does not re-run) call it right away.
+ * @param {Function} fn The listener.
+ * @returns {void}
+ */
+function onPdfEditingPageLoaded(fn) {
+    dataLinq.events.on('onpageloaded', function () {
+        if (typeof pdfReportPipelineFinished !== 'undefined' && pdfReportPipelineFinished) {
+            fn();
+        } else {
+            document.addEventListener('datalinq-pdf:pipeline-done', fn, { once: true });
+        }
+    });
+}
+
 // In editing mode only a preview of each table is rendered (header + first rows) so
 // tables stay small enough to be dragged around and are not split across pages.
 const EDITING_MAX_TABLE_ROWS = 1;
