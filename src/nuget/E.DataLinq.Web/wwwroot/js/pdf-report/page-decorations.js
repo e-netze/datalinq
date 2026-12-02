@@ -30,7 +30,7 @@ function applyDecorationOffset(p, position, offsetX, offsetY) {
 function addPageNumbers() {
     const optionsDiv = document.querySelector('.pdf-report-options');
 
-    if (!optionsDiv) return;
+    if (!optionsDiv || !optionsDiv.hasAttribute('data-type')) return;
 
     const type = parseInt(optionsDiv.getAttribute('data-type')) || 0;
     const skipPages = parseInt(optionsDiv.getAttribute('data-skipPages')) || 0;
@@ -67,7 +67,7 @@ function addPageNumbers() {
 function addDateTime() {
     const optionsDiv = document.querySelector('.pdf-report-options');
 
-    if (!optionsDiv) return;
+    if (!optionsDiv || !optionsDiv.getAttribute('data-datetime-format')) return;
 
     const skipPages = parseInt(optionsDiv.getAttribute('data-datetime-skipPages')) || 0;
     const position = parseInt(optionsDiv.getAttribute('data-datetime-position')) || 0;
