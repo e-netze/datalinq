@@ -55,6 +55,31 @@ function insertTemplateIntoPage(page, data, measureOnly = false) {
     return draggables;
 }
 /**
+ * Waits (capped, warning on timeout) until the images inside the template draggables are loaded, so
+ * reserveTemplateMargins measures them with their final size (a logo without width/height would be
+ * measured as 0 high). The measuring copy is inserted later and finds the images in the cache.
+ * @param {Map<string, string|Element|jQuery>} templates Result of fetchPageTemplates.
+ * @returns {Promise<void>}
+ */
+function waitForTemplateImages(templates) {
+    const sources = new Set();
+    templates.forEach(data => {
+        const holder = document.implementation.createHTMLDocument('').body;
+        if (typeof data === 'string') holder.innerHTML = data;
+        else $(data).each((_, node) => holder.appendChild(node.cloneNode(true)));
+        holder.querySelectorAll('.element img[src]').forEach(img => sources.add(img.getAttribute('src')));
+    });
+    if (!sources.size) return Promise.resolve();
+
+    const pending = [...sources].map(src => new Promise(resolve => {
+        const img = new Image();
+        img.onload = img.onerror = resolve;
+        img.src = src;
+    }));
+    return capSettleWait(Promise.all(pending), 'template images');
+}
+
+/**
  * Raises the margins of dynamic pages so that flowing content stays clear of the template.
  * The occupied top/bottom extent of the template is measured (temporarily inserting it) and stored
  * on the wrapper (`data-template-margin-top/bottom`); getDynamicMargins and createContinuationPageWrapper

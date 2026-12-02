@@ -18,7 +18,8 @@
  *
  * Values of the attribute (final states, they are never changed afterwards except that a
  * later hard failure may still switch "timeout" to "error"; "true" is never set before
- * onpageloaded and the pipeline have run):
+ * onpageloaded and the pipeline have run; an error after "true", e.g. a failing ticker/refresh
+ * include, leaves "true" unchanged and is only listed in window.dataLinqReport.lateErrors/warnings):
  *   "true"    - the report was rendered successfully (window.dataLinqReport.warnings may
  *               list settle waits that were abandoned, e.g. a font that never loads).
  *   "error"   - the report failed (include select error / HTTP error, pipeline exception,
@@ -84,6 +85,13 @@ function capSettleWait(promise, what) {
  */
 function reportError(reason) {
     const state = window.dataLinqReport;
+    if (state.status === 'ready') {
+        // "true" is final: a late failure (ticker/refresh include) is only recorded
+        console.error('PDF report: error after ready ignored for the ready state:', reason);
+        (state.lateErrors = state.lateErrors || []).push(String(reason));
+        reportWarning('late error after ready: ' + reason);
+        return;
+    }
     state.errors.push(String(reason));
     state.status = 'error';
     state.pageCount = document.querySelectorAll('.page').length;

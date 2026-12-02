@@ -26,13 +26,17 @@ dataLinq.events.on('onpageloaded', async function () {
     }
 
     let templatesLoaded = Promise.resolve();
+    let templatesTimedOut = false;
     try {
         // Templates are fetched up front (in parallel to the assets) so pagination can reserve their space.
         templatesLoaded = fetchPageTemplates();
         // Measuring needs final heights: wait (capped) for web fonts and images first.
         await waitForReportAssets();
         const remainingMs = Math.max(0, REPORT_READY_TIMEOUT_MS - performance.now());
-        const templates = await Promise.race([templatesLoaded, new Promise(resolve => setTimeout(() => resolve(new Map()), remainingMs))]);
+        const templates = await Promise.race([templatesLoaded, new Promise(resolve => setTimeout(() => { templatesTimedOut = true; resolve(new Map()); }, remainingMs))]);
+        // Templates still pending at the loading cap: paginate without them. The report must end as "timeout";
+        // the pending request could complete during the pagination and would otherwise win the race in signalReportReady.
+        await waitForTemplateImages(templates);
         // Pagination pipeline (order matters): flatten finished includes, split
         // overflowing content across pages (with room for the templates), insert the
         // per-page templates, then number pages.
@@ -59,6 +63,8 @@ dataLinq.events.on('onpageloaded', async function () {
         pdfReportPipelineFinished = true;
         // add-elements.js (editing mode) decorates the finished pages
         document.dispatchEvent(new CustomEvent('datalinq-pdf:pipeline-done'));
-        signalReportReady([templatesLoaded]);
+        // A timed-out template fetch must end as "timeout", never "true" (see above).
+        if (templatesTimedOut) markReportTimeout('templates');
+        else signalReportReady([templatesLoaded]);
     }
 });
