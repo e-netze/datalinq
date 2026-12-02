@@ -111,15 +111,22 @@ function getFirstOverflowElement(page, bottomMargin = 0) {
  */
 function splitOverflowingTable(table, page, currentWrapper, pagesContainer, margins, container = null) {
     const pageChild = container || table;
+    const isFirstContent = Array.from(page.children)
+        .find(child => !child.classList.contains('report-ignore')) === pageChild;
+
+    // Moving the first content would only leave an empty page behind: keep it and flow the rest on.
+    const moveWhole = () => isFirstContent
+        ? moveContentAfterToNextPage(pageChild, page, currentWrapper, pagesContainer) || currentWrapper
+        : moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
 
     // Only the table's own tbodies/rows: rows of nested tables stay inside their cell.
     if (table.tBodies.length === 0) {
-        return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
+        return moveWhole();
     }
 
     const rows = Array.from(table.tBodies).flatMap(tb => Array.from(tb.rows));
     if (rows.length === 0) {
-        return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
+        return moveWhole();
     }
 
     const tableStyles = window.getComputedStyle(table);
@@ -143,7 +150,7 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
 
     const dataRows = rows.slice(startRowIndex);
     if (dataRows.length === 0) {
-        return moveOverflowingElementsToNextPage(pageChild, page, currentWrapper, pagesContainer);
+        return moveWhole();
     }
 
     const rowGap = getRowGap(tableStyles.borderSpacing,
@@ -153,9 +160,6 @@ function splitOverflowingTable(table, page, currentWrapper, pagesContainer, marg
     const tableTop = table.getBoundingClientRect().top - pageRect.top;
     const captionHeight = table.caption ? table.caption.getBoundingClientRect().height : 0;
     const availableHeight = pageRect.height - tableTop - bottomMargin - theadHeight - captionHeight - rowGap;
-
-    const isFirstContent = Array.from(page.children)
-        .find(child => !child.classList.contains('report-ignore')) === pageChild;
 
     // The first content of a page always keeps at least one row, otherwise moving
     // the table would just leave an empty page behind.
