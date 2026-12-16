@@ -7,6 +7,7 @@ using E.DataLinq.LanguageEngine.Razor.Templates;
 using E.DataLinq.LanguageEngine.Razor.Utilities;
 using E.DataLinq.Web.Extensions;
 using E.DataLinq.Web.Services.Abstraction;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
@@ -20,13 +21,16 @@ public class RazorEngineLanguageEngineRazorService : IRazorCompileEngineService
     private const string CacheNamespace = "datalinq_razorengine";
     private readonly DataLinqOptions _options;
     private readonly IBinaryCache _binaryCache;
+    private readonly ILogger<RazorEngineLanguageEngineRazorService> _logger;
 
     public RazorEngineLanguageEngineRazorService(
         IBinaryCache binaryCache,
-        IOptionsMonitor<DataLinqOptions> optionsMonitor)
+        IOptionsMonitor<DataLinqOptions> optionsMonitor,
+        ILogger<RazorEngineLanguageEngineRazorService> logger)
     {
         _options = optionsMonitor.CurrentValue;
         _binaryCache = binaryCache;
+        _logger = logger;
     }
 
     public string EngineId => RazorEngineIds.DataLinqLanguageEngineRazor;
@@ -65,10 +69,23 @@ public class RazorEngineLanguageEngineRazorService : IRazorCompileEngineService
 
                 if (IsCompilationCached(razorCacheId, model.GetType()))
                 {
-                    using var ms = new MemoryStream(await _binaryCache.GetBytes(razorCacheId.ToRazorAssemblyFilename(), CacheNamespace));
-                    using var cachedRazorAssembly = await RazorAssemblyUtility.LoadFromStreamAsync<RazorEngineTemplate<TModel>>(ms);
+                    byte[] cachedBytes = null;
+                    try
+                    {
+                        cachedBytes = await _binaryCache.GetBytes(razorCacheId.ToRazorAssemblyFilename(), CacheNamespace);
+                    }
+                    catch (IOException ex)  // cache file busy or removed => compile again
+                    {
+                        _logger.LogWarning(ex, "Reading cached razor assembly {razorCacheId} failed, recompiling", razorCacheId);
+                    }
 
-                    return await cachedRazorAssembly.RunAsync(instance => { instance.Model = model; });
+                    if (cachedBytes != null)
+                    {
+                        using var ms = new MemoryStream(cachedBytes);
+                        using var cachedRazorAssembly = await RazorAssemblyUtility.LoadFromStreamAsync<RazorEngineTemplate<TModel>>(ms);
+
+                        return await cachedRazorAssembly.RunAsync(instance => { instance.Model = model; });
+                    }
                 }
 
                 using var razorAssembly = await razorEngine.CompileAsync<RazorEngineTemplate<TModel>>(
@@ -86,7 +103,14 @@ public class RazorEngineLanguageEngineRazorService : IRazorCompileEngineService
                     using var ms = new MemoryStream();
                     await razorAssembly.SaveToStreamAsync(ms);
 
-                    await _binaryCache.SetBytes(razorCacheId.ToRazorAssemblyFilename(), ms.ToArray(), CacheNamespace);
+                    try
+                    {
+                        await _binaryCache.SetBytes(razorCacheId.ToRazorAssemblyFilename(), ms.ToArray(), CacheNamespace);
+                    }
+                    catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)  // cache file is in use by a reader => keep existing (same cacheId) file
+                    {
+                        _logger.LogWarning(ex, "Writing cached razor assembly {razorCacheId} failed", razorCacheId);
+                    }
                 }
 
                 return await razorAssembly.RunAsync(instance => { instance.Model = model; });

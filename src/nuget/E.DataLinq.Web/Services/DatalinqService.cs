@@ -361,7 +361,9 @@ public class DataLinqService
                 showStackTrace = true;
 #endif
                 sb.Append("<div id='datalinq-services-error' style='background-color:#efefaa;display:inline-block;margin:5px;padding:10px;border:1px solid red'>");
-                sb.Append(ex.Message);
+                sb.Append(ex is System.IO.IOException && !showStackTrace
+                    ? "Error while querying data. Please try again."  // don't expose server file paths
+                    : ex.Message);
 
                 if (showStackTrace || ex is NullReferenceException)
                 {
