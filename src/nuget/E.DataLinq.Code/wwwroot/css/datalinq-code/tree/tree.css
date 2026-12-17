@@ -60,6 +60,54 @@
     overflow: auto;
 }
 
+/* thin, rounded scrollbar */
+.datalinq-code-ide .datalinq-code-sidebar .datalinq-code-tree-container,
+.datalinq-code-tree {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .18) transparent;
+}
+
+    .datalinq-code-ide .datalinq-code-sidebar .datalinq-code-tree-container::-webkit-scrollbar,
+    .datalinq-code-tree::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    .datalinq-code-ide .datalinq-code-sidebar .datalinq-code-tree-container::-webkit-scrollbar-track,
+    .datalinq-code-tree::-webkit-scrollbar-track,
+    .datalinq-code-ide .datalinq-code-sidebar .datalinq-code-tree-container::-webkit-scrollbar-corner,
+    .datalinq-code-tree::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    .datalinq-code-ide .datalinq-code-sidebar .datalinq-code-tree-container::-webkit-scrollbar-thumb,
+    .datalinq-code-tree::-webkit-scrollbar-thumb {
+        background-color: rgba(255, 255, 255, .18);
+        border: 3px solid transparent;
+        border-radius: 999px;
+        background-clip: content-box;
+    }
+
+        .datalinq-code-ide .datalinq-code-sidebar .datalinq-code-tree-container::-webkit-scrollbar-thumb:hover,
+        .datalinq-code-tree::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(91, 173, 255, .6);
+        }
+
+.datalinq-code-ide.colorscheme-light .datalinq-code-sidebar .datalinq-code-tree-container,
+.datalinq-code-ide.colorscheme-light .datalinq-code-tree {
+    scrollbar-color: rgba(0, 0, 0, .2) transparent;
+}
+
+    .datalinq-code-ide.colorscheme-light .datalinq-code-sidebar .datalinq-code-tree-container::-webkit-scrollbar-thumb,
+    .datalinq-code-ide.colorscheme-light .datalinq-code-tree::-webkit-scrollbar-thumb {
+        background-color: rgba(0, 0, 0, .2);
+    }
+
+        .datalinq-code-ide.colorscheme-light .datalinq-code-sidebar .datalinq-code-tree-container::-webkit-scrollbar-thumb:hover,
+        .datalinq-code-ide.colorscheme-light .datalinq-code-tree::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(91, 173, 255, .7);
+        }
+
 .datalinq-code-tree {
     padding: 8px;
     overflow: auto;
@@ -105,11 +153,11 @@
             .datalinq-code-tree .tree-nodes .tree-node.hidden {
                 display: none;
             }
-            .datalinq-code-tree .tree-nodes .tree-node.found {
-                color:#ff7;
-            }
-            .datalinq-code-tree .tree-nodes .tree-node.found > .tree-nodes {
-                color: #eee;
+            .datalinq-code-tree .tree-nodes .tree-node .label .tree-search-match {
+                color: #fff;
+                background: rgba(91, 173, 255, .35);
+                border-radius: 3px;
+                box-shadow: 0 0 0 1px rgba(91, 173, 255, .5);
             }
             .datalinq-code-tree .tree-nodes .tree-node > .icon {
                 width: 20px;
@@ -325,10 +373,6 @@
 
                 .datalinq-code-tree .tree-nodes .tree-node label:hover {
                     color: #eee;
-                }
-
-                .datalinq-code-tree .tree-nodes .tree-node.found:hover {
-                    color: #ffa;
                 }
 
     .datalinq-code-tree > .tree-nodes {

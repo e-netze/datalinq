@@ -187,24 +187,34 @@
 .datalinq-tree-search-input {
     box-sizing: border-box;
     background: transparent;
-    border: 1px solid #777;
-    border-radius: 4px;
-    color: #fff;
-    padding: 4px;
+    border: 1px solid #3f3f46;
+    border-radius: 6px;
+    color: #e4e4e4;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 5px 28px 5px 10px;
     background-size: 16px 16px;
-    background-position: right 5px center;
+    background-position: right 7px center;
     background-repeat: no-repeat;
     background-image: url(../../img/magnifier_16@1.png);
-    background-color: #333;
-    cursor: pointer;
+    background-color: #1e1e1e;
+    cursor: text;
+    transition: border-color .15s, box-shadow .15s;
 }
+
+    .datalinq-tree-search-input::placeholder {
+        color: #8b9096;
+    }
 
     .datalinq-tree-search-input.has-value {
         background-image: url(../../img/close_16@1.png);
+        border-color: #5badff;
     }
 
     .datalinq-tree-search-input:focus {
         outline: none;
+        border-color: #5badff;
+        box-shadow: 0 0 0 3px rgba(91, 173, 255, .2);
     }
 
 @media (-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi) {

@@ -408,8 +408,36 @@
             });
     };
 
+    var escapeHtml = function (s) {
+        return $('<div>').text(s).html();
+    };
+
+    // highlights only the typed part of a node label (no filter => plain text)
+    var highlightLabel = function ($node, filter) {
+        var $label = $node.children('.label');
+        if ($label.length === 0) return;
+
+        var text = $label.text();
+        var index = filter ? text.toLowerCase().indexOf(filter) : -1;
+        if (index < 0) {
+            if ($label.children('.tree-search-match').length > 0) {
+                $label.text(text);
+            }
+            return;
+        }
+
+        $label.html(
+            escapeHtml(text.substring(0, index)) +
+            "<span class='tree-search-match'>" + escapeHtml(text.substring(index, index + filter.length)) + "</span>" +
+            escapeHtml(text.substring(index + filter.length)));
+    };
+
     var setFilter = function ($parent, filter) {
         filter = filter.toLowerCase();
+
+        $parent.find('.tree-node').each(function (i, node) {
+            highlightLabel($(node), filter);
+        });
 
         if (!filter) {
             $parent.find('.tree-node').removeClass('hidden').removeClass('found').removeClass('collapsed');
