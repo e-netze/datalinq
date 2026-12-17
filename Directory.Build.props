@@ -45,7 +45,8 @@
   </ItemGroup>
 
   <!-- MinVer sets AssemblyVersion to {major}.0.0.0; DataLinq shows and has always used the full version -->
-  <Target Name="DataLinqAssemblyVersion" AfterTargets="MinVer">
+  <!-- MinVer skips itself e.g. in design-time builds; then keep the default version -->
+  <Target Name="DataLinqAssemblyVersion" AfterTargets="MinVer" Condition="'$(MinVerMajor)' != ''">
     <PropertyGroup>
       <AssemblyVersion>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch).0</AssemblyVersion>
     </PropertyGroup>
