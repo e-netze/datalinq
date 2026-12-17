@@ -39,15 +39,21 @@ public class BinaryFileCache : IBinaryCache
         return File.Exists(path);
     }
 
-    public Task<byte[]> GetBytes(string key, string @namespace = "")
+    async public Task<byte[]> GetBytes(string key, string @namespace = "")
     {
         var path = Path.Combine(_sessionFolder, @namespace, key);
         if (!File.Exists(path))
         {
-            return Task.FromResult<byte[]>(null);
+            return null;
         }
 
-        return File.ReadAllBytesAsync(path);
+        // FileShare.Delete allows SetBytes to replace the file while it is being read
+        await using var fileStream = new FileStream(path, FileMode.Open, FileAccess.Read,
+            FileShare.ReadWrite | FileShare.Delete, bufferSize: 4096, useAsync: true);
+        using var ms = new MemoryStream();
+        await fileStream.CopyToAsync(ms);
+
+        return ms.ToArray();
     }
 
     async public Task SetBytes(string key, byte[] bytes, string @namespace = "")
@@ -56,17 +62,26 @@ public class BinaryFileCache : IBinaryCache
         var path = Path.Combine(_sessionFolder, @namespace, key);
 
         using (var mutex = await FuzzyMutexAsync.LockAsync(path))
-        { 
+        {
             if (!Directory.Exists(folder))
             {
                 Directory.CreateDirectory(folder);
             }
-            if (File.Exists(path))
-            {
-                File.Delete(path);
-            }
 
-            await File.WriteAllBytesAsync(path, bytes);
+            // write to a temp file and move it into place, so readers never see a partially written file
+            var tempPath = $"{path}.{Guid.NewGuid():N}.tmp";
+            try
+            {
+                await File.WriteAllBytesAsync(tempPath, bytes);
+                File.Move(tempPath, path, overwrite: true);
+            }
+            finally
+            {
+                if (File.Exists(tempPath))
+                {
+                    File.Delete(tempPath);
+                }
+            }
         }
     }
 

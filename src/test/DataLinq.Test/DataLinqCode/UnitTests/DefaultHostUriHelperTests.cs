@@ -58,7 +58,7 @@ public class DefaultHostUrlHelperTests
     {
         _httpContextAccessorMock.Setup(a => a.HttpContext).Returns((HttpContext)null);
 
-        Assert.ThrowsException<NullReferenceException>(() =>
+        Assert.ThrowsExactly<NullReferenceException>(() =>
         {
             var helper = new DefaultHostUrlHelper(_httpContextAccessorMock.Object);
             _ = helper.HostAppRootUrl();
@@ -71,7 +71,7 @@ public class DefaultHostUrlHelperTests
         _httpContextMock.Setup(c => c.Request).Returns((HttpRequest)null);
         _httpContextAccessorMock.Setup(a => a.HttpContext).Returns(_httpContextMock.Object);
 
-        Assert.ThrowsException<NullReferenceException>(() =>
+        Assert.ThrowsExactly<NullReferenceException>(() =>
         {
             var helper = new DefaultHostUrlHelper(_httpContextAccessorMock.Object);
             _ = helper.HostAppRootUrl();

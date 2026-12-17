@@ -73,6 +73,6 @@ public class CryptoServiceExtensionsTests
         var crypto = _cryptoServiceMock.Object;
         var sessionString = "encryptedData";
 
-        Assert.ThrowsException<Exception>(() => crypto.GetSessionData(sessionString), "Invalid session string");
+        Assert.ThrowsExactly<Exception>(() => crypto.GetSessionData(sessionString), "Invalid session string");
     }
 }
