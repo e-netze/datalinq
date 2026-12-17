@@ -244,20 +244,67 @@ body.colorscheme-light .datalinq-code-output .datalinq-code-compile-item {
 }
 
 body.colorscheme-light .datalinq-code-editor-settings {
-    background-color: white;
-    color: #222;
+    background-color: #f6f8fa;
+    color: #1f2328;
 }
 
-    body.colorscheme-light .datalinq-code-editor-settings .datalinq-input {
-        border: 1px solid #ccc;
-        background: #fff;
-        color: #222;
+    body.colorscheme-light .datalinq-code-editor-settings h3,
+    body.colorscheme-light .datalinq-code-editor-settings p.description,
+    body.colorscheme-light .datalinq-code-editor-settings table th {
+        color: #656d76;
     }
 
+    body.colorscheme-light .datalinq-code-editor-settings label,
+    body.colorscheme-light .datalinq-code-editor-settings .datalinq-form-section > span {
+        color: #1f2328;
+    }
+
+    body.colorscheme-light .datalinq-code-editor-settings h3::after {
+        background: #d8dee4;
+    }
+
+    body.colorscheme-light .datalinq-code-editor-settings .datalinq-input {
+        border: 1px solid #d0d7de;
+        background: #fff;
+        color: #1f2328;
+    }
+
+        body.colorscheme-light .datalinq-code-editor-settings .datalinq-input:focus {
+            border-color: #5badff;
+        }
+
+        body.colorscheme-light .datalinq-code-editor-settings .datalinq-input[readonly] {
+            background: #f6f8fa;
+            color: #656d76;
+        }
+
+    body.colorscheme-light .datalinq-code-editor-settings button {
+        background: #f6f8fa;
+        border-color: #d0d7de;
+        color: #1f2328;
+    }
+
+        body.colorscheme-light .datalinq-code-editor-settings button:hover {
+            background: #eef1f4;
+            border-color: #5badff;
+        }
+
+    body.colorscheme-light .datalinq-code-editor-settings .privileges-delete button {
+        background: transparent;
+        border-color: rgba(207, 34, 46, .5);
+        color: #cf222e;
+    }
+
+        body.colorscheme-light .datalinq-code-editor-settings .privileges-delete button:hover {
+            background: #cf222e;
+            border-color: #cf222e;
+            color: #fff;
+        }
+
 body.colorscheme-light .datalinq-autocomplete-multiselect .datalinq-autocomplete-multiselect-value-conatiner .datalinq-autocomplete-multiselect-value-item {
-    border: 1px solid #777;
-    background: white;
-    color: #222;
+    border-color: rgba(91, 173, 255, .45);
+    background: rgba(91, 173, 255, .1);
+    color: #1f2328;
 }
 
 .datalinq-code-ide.colorscheme-light .datalinq-code-toolbar .datalinq-code-toolbutton.help {
