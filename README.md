@@ -25,6 +25,7 @@
     -   [Beispiel für einen API-Aufruf](#beispiel-für-einen-api-aufruf)
 -   [Rohdaten (SELECT) abrufen](#rohdaten-select-abrufen)
 -   [Aufbereitete Daten (REPORT) abrufen](#aufbereitete-daten-report-abrufen)
+-   [Build & Release](#build--release)
 
 ## Überblick
 
@@ -156,3 +157,21 @@ http://localhost/api5/datalinq/report/exampleendpoint@examplequery@exampleview?i
 <p align="center">
   <img src="docs/dataLinqCodeViewRendered.PNG" alt="DataLinqCode Rendered View">
 </p>
+
+## Build & Release
+
+Gebaut wird mit [NUKE](https://nuke.build) (`build/Build.cs`); alle Ergebnisse landen in `artifacts/`.
+Die Version kommt aus dem Git-Tag (`v8.26.5101` => `8.26.5101`, [MinVer](https://github.com/adamralph/minver)).
+
+```powershell
+.\build.cmd                      # Build + Unit-Tests (Standard-Target "Test")
+.\build.cmd Test --integration-tests   # inkl. Playwright-/Aspire-Integrationstests
+.\build.cmd Pack                 # NuGet-Pakete -> artifacts/packages
+.\build.cmd Zip                  # ZIP-Downloads (api + code, win-x64/linux-x64) -> artifacts/zip
+.\build.cmd DockerBuild          # Container-Images datalinq-api/datalinq-code (--container-cli wslc|podman)
+.\build.cmd PrintVersion         # aktuelle Version
+```
+
+Ein Release entsteht durch das Pushen eines Tags `v<version>` (z. B. `git tag v8.26.5101 && git push origin v8.26.5101`):
+der Workflow `.github/workflows/release.yml` testet, packt, veröffentlicht die NuGet-Pakete auf nuget.org
+(Trusted Publishing) und legt ein GitHub-Release an. Die Release-Notes kommen aus dem passenden Abschnitt in `CHANGELOG.md`.

@@ -1,26 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <Description>DataLinq Code: the browser based editor (Razor class library) to create and edit DataLinq endpoints, queries and views.</Description>
     <LangVersion>12</LangVersion>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
-    <FileVersion>
-    </FileVersion>
-    <AssemblyVersion>
-    </AssemblyVersion>
     
   </PropertyGroup>
 
 	<PropertyGroup>
-		<Version>8.26.4901</Version>  
-		<Copyright>2026, Energienetze Steiermark</Copyright>
-		<PackageProjectUrl>https://github.com/e-netze/datalinq</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/e-netze/datalinq</RepositoryUrl>
-		<Authors>Jürgen Gstaltmaier</Authors>
-		<Company />
-		<Product />
-		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
 		<UserSecretsId>a4232b0d-bfb2-46f0-88e4-934fb94df536</UserSecretsId>
 	</PropertyGroup>
 	

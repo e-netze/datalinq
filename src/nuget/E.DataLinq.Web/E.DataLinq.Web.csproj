@@ -1,28 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <Description>DataLinq web host: ASP.NET Core services, controllers and Razor views to run DataLinq endpoints, queries and views.</Description>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
-    <FileVersion>
-    </FileVersion>
-    <AssemblyVersion>
-    </AssemblyVersion>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	<NoWarn>$(NoWarn);1591</NoWarn>
 
   </PropertyGroup>
 
 	<PropertyGroup>
-		<Version>8.26.4901</Version>
-		<Copyright>2026, Energienetze Steiermark</Copyright>
-		<PackageProjectUrl>https://github.com/e-netze/datalinq</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/e-netze/datalinq</RepositoryUrl>
-		<Authors>Jürgen Gstaltmaier</Authors>
-		<Company />
-		<Product />
-		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 	</PropertyGroup>
 
@@ -82,7 +70,7 @@
     <Folder Include="wwwroot\lib\flatpickr\plugins\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\E.Datalinq.Core\E.DataLinq.Core.csproj" />
+    <ProjectReference Include="..\E.DataLinq.Core\E.DataLinq.Core.csproj" />
     <ProjectReference Include="..\E.DataLinq.LanguageEngine.Razor\E.DataLinq.LanguageEngine.Razor.csproj" />
   </ItemGroup>
 	<ItemGroup>

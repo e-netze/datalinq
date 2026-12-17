@@ -2,7 +2,10 @@
 using E.DataLinq.Web.Razor;
 using E.DataLinq.Web.Services;
 using E.DataLinq.Web.Services.Abstraction;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Moq;
 using System.Dynamic;
 using System.Text.RegularExpressions;
@@ -14,7 +17,6 @@ public class DataLinqHelperTests
 {
     private readonly Mock<IRazorCompileEngineService> _razorMock;
     private readonly Mock<IDataLinqUser> _uiMock;
-    private readonly Mock<DataLinqService> _dataLinqServiceMock;
     private readonly Mock<HttpContext> _httpContextMock;
     private static DataLinqHelperClassic _classicHelper;
     private static DataLinqHelper _newHelper;
@@ -54,11 +56,15 @@ public class DataLinqHelperTests
         _uiMock = new Mock<IDataLinqUser>();
         _httpContextMock = new Mock<HttpContext>();
 
-        //_razorMock.Setup(r => r.RawString(It.IsAny<string>())).Returns((string input) => input);
-        _razorMock.Setup(r => r.RawString(It.IsAny<string>())).Returns((string input) => new RawContentTestable(input));
+        // the new HtmlBuilder writes style attributes normalized ("color:red;" instead of "color: red;"),
+        // so styles are compared without the whitespace around ':' and ';'
+        _razorMock.Setup(r => r.RawString(It.IsAny<string>())).Returns((string input) => new RawContentTestable(NormalizeStyles(input)));
 
-        _classicHelper = new DataLinqHelperClassic(_httpContextMock.Object, null, _razorMock.Object, _uiMock.Object);
-        _newHelper = new DataLinqHelper(_httpContextMock.Object, null, _razorMock.Object, _uiMock.Object);
+        // the new IncludeView/IncludeClickView also write the view's CSS and JavaScript (none here)
+        var dataLinqService = CreateDataLinqServiceWithoutViewResources();
+
+        _classicHelper = new DataLinqHelperClassic(_httpContextMock.Object, dataLinqService, _razorMock.Object, _uiMock.Object);
+        _newHelper = new DataLinqHelper(_httpContextMock.Object, dataLinqService, _razorMock.Object, _uiMock.Object);
 
         OBJ.Id = "Yes";
         OBJ.Name = "Max";
@@ -94,8 +100,8 @@ public class DataLinqHelperTests
         var classicResult = _classicHelper.IncludeView("id", "filter", "order");
         var newResult = _newHelper.IncludeView("id", "filter", "order");
 
-        // Assert
-        Assert.AreEqual(classicResult, newResult);
+        // Assert: the new implementation adds the view's (here empty) style and script blocks
+        StringAssert.Contains(newResult.ToString(), classicResult.ToString());
     }
 
     [TestMethod]
@@ -105,8 +111,8 @@ public class DataLinqHelperTests
         var classicResult = _classicHelper.IncludeClickView("id", "text", "filter", "order");
         var newResult = _newHelper.IncludeClickView("id", "text", "filter", "order");
 
-        // Assert
-        Assert.AreEqual(classicResult, newResult);
+        // Assert: the new implementation adds the view's (here empty) style and script blocks
+        StringAssert.Contains(newResult.ToString(), classicResult.ToString());
     }
 
     [TestMethod]
@@ -406,8 +412,10 @@ public class DataLinqHelperTests
         var classicResult = _classicHelper.Chart(ChartType.Bar, "jsValueVariable", "Label", HTML_ATTRIBUTES, ["123", "124", "125"], "jsDataSetVariable");
         var newResult = _newHelper.Chart(ChartType.Bar, "jsValueVariable", "Label", HTML_ATTRIBUTES, ["123", "124", "125"], "jsDataSetVariable");
 
-        // Assert
-        Assert.AreEqual(classicResult, newResult);
+        // Assert: data-chart-locale is new (the classic implementation has no locale parameter)
+        Assert.AreEqual(
+            classicResult.ToString(),
+            Regex.Replace(newResult.ToString(), @" data-chart-locale='[^']*'", string.Empty));
     }
 
     [TestMethod]
@@ -419,6 +427,32 @@ public class DataLinqHelperTests
 
         // Assert
         Assert.AreEqual(classicResult, newResult);
+    }
+
+    private static string NormalizeStyles(string html)
+        => html is null
+            ? html
+            : Regex.Replace(html, @"style='([^']*)'",
+                m => $"style='{Regex.Replace(m.Groups[1].Value, @"\s*([:;])\s*", "$1")}'");
+
+    private static DataLinqService CreateDataLinqServiceWithoutViewResources()
+    {
+        var options = new Mock<IOptionsMonitor<DataLinqOptions>>();
+        options.Setup(o => o.CurrentValue).Returns(new DataLinqOptions
+        {
+            CssInPerstanceStorage = false,
+            JavascriptInPerstanceStorage = false
+        });
+
+        var environment = new Mock<IWebHostEnvironment>();
+        environment.Setup(e => e.WebRootPath).Returns(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N")));
+
+        return new DataLinqService(
+            NullLogger<DataLinqService>.Instance, options.Object,
+            persistanceProvider: null, dataLinqCompiler: null, accessControl: null,
+            dataLinqQueryEngines: [], selectResultProviders: [], endpointTypes: null,
+            environment: environment.Object,
+            dataLinqAccessProvider: null, tokenService: null);
     }
 
     private static string RemoveIdAttributes(string html)

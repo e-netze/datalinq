@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 namespace E.DataLinq.Test.DataLinqWeb.IntegrationTests;
 
 [TestClass]
+[TestCategory("Integration")]
 public class DataLinqCodeCodeApiControllerTests
 {
     private static readonly string ENDPOINTS_STORAGE_PATH = "c:\\temp\\datalinq-tests\\storage";

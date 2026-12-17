@@ -1,0 +1,58 @@
+<Project>
+
+  <!-- Versions come from git tags v* (MinVer), e.g. v8.26.5101 => 8.26.5101.
+       Untagged builds are pre-releases like 8.26.5102-alpha.0.3. -->
+  <PropertyGroup>
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerMinimumMajorMinor>8.26</MinVerMinimumMajorMinor>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- libraries opt in with <IsPackable>true</IsPackable> and a <Description> in their csproj -->
+    <IsPackable>false</IsPackable>
+    <Authors>Jürgen Gstaltmaier</Authors>
+    <Copyright>Energienetze Steiermark</Copyright>
+    <Company />
+    <Product>DataLinq</Product>
+    <PackageProjectUrl>https://github.com/e-netze/datalinq</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/e-netze/datalinq</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>datalinq;reporting;dashboard;sql;razor</PackageTags>
+
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <!-- release notes of the current version, written by the NUKE target ReleaseNotes from CHANGELOG.md -->
+  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)artifacts/release-notes.md')">
+    <PackageReleaseNotes>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)artifacts/release-notes.md'))</PackageReleaseNotes>
+  </PropertyGroup>
+  <PropertyGroup Condition="!Exists('$(MSBuildThisFileDirectory)artifacts/release-notes.md')">
+    <PackageReleaseNotes>https://github.com/e-netze/datalinq/blob/v8/CHANGELOG.md</PackageReleaseNotes>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" Version="8.0.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- MinVer sets AssemblyVersion to {major}.0.0.0; DataLinq shows and has always used the full version -->
+  <Target Name="DataLinqAssemblyVersion" AfterTargets="MinVer">
+    <PropertyGroup>
+      <AssemblyVersion>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch).0</AssemblyVersion>
+    </PropertyGroup>
+  </Target>
+
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>

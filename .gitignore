@@ -373,3 +373,9 @@ FodyWeavers.xsd
 /src/nuget/E.DataLinq.Web/wwwroot/css/img/e-netze.svg
 /src/k6-quick-test.js
 /src/docker-compose.yml
+
+# NUKE / deploy-setup
+artifacts/
+.nuke/temp/
+deploy/docker/.env
+docs-dev/deployment-setup.md
