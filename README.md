@@ -44,6 +44,7 @@ You define *where* the data comes from (**Endpoint**), *what* to fetch (**Query*
 - [DataLinq.Code – the Web IDE](#datalinqcode--the-web-ide)
 - [Security](#security)
 - [Project Structure](#project-structure)
+- [Build & Release](#build--release)
 
 ---
 
@@ -285,6 +286,24 @@ Authentication is done with the access token only. Connection strings are commit
 | `web/DataLinq.Code` | Sample host for DataLinq.Code |
 
 The `E.DataLinq.*` projects ship as NuGet packages. You can host DataLinq on its own or embed it in an existing ASP.NET Core application.
+
+## Build & Release
+
+The build uses [NUKE](https://nuke.build) (`build/Build.cs`); all output goes to `artifacts/`.
+The version comes from the git tag (`v9.26.5101` => `9.26.5101`, [MinVer](https://github.com/adamralph/minver)).
+
+```powershell
+.\build.cmd                            # build + unit tests (default target "Test")
+.\build.cmd Test --integration-tests   # also the Playwright/Aspire integration tests
+.\build.cmd Pack                       # NuGet packages -> artifacts/packages
+.\build.cmd Zip                        # ZIP downloads (api + code, win-x64/linux-x64) -> artifacts/zip
+.\build.cmd DockerBuild                # images datalinq-api/datalinq-code (--container-cli wslc|podman)
+.\build.cmd PrintVersion               # current version
+```
+
+A release is created by pushing a tag `v<version>` (e.g. `git tag v9.26.5101 && git push origin v9.26.5101`):
+the workflow `.github/workflows/release.yml` tests and packs, publishes the NuGet packages to nuget.org
+(trusted publishing) and creates a GitHub release. The release notes come from the matching section in `CHANGELOG.md`.
 
 ## License
 

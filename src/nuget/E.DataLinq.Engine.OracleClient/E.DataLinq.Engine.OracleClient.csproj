@@ -1,27 +1,17 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <Description>DataLinq database engine for Oracle (Oracle.ManagedDataAccess.Core).</Description>
     <Nullable>enable</Nullable>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
 
-	<PropertyGroup>
-		<Version>9.26.4901</Version>
-		<Copyright>2026, Energienetze Steiermark</Copyright>
-		<PackageProjectUrl>https://github.com/e-netze/datalinq</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/e-netze/datalinq</RepositoryUrl>
-		<Authors>Jürgen Gstaltmaier</Authors>
-		<Company />
-		<Product />
-		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
-	</PropertyGroup>	
 	
   <ItemGroup>
     <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.401" />
   </ItemGroup>	
 	
   <ItemGroup>
-    <ProjectReference Include="..\E.Datalinq.Core\E.DataLinq.Core.csproj" />
+    <ProjectReference Include="..\E.DataLinq.Core\E.DataLinq.Core.csproj" />
   </ItemGroup>
 </Project>

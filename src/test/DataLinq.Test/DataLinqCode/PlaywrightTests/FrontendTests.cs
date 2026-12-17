@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 namespace E.DataLinq.Test.DataLinqCode.PlaywrightTests;
 
 [TestClass]
+[TestCategory("Integration")]
 public class FrontendTests : PageTest
 {
     private string DataLinqEndpointUrl;
