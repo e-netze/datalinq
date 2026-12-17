@@ -21,12 +21,15 @@
 }).call(dataLinqCode.api, jQuery);
 
 (function ($) {
-        this.mcpToken = function () {
+        this.mcpToken = function (nav) {
+            nav = nav || {};
             $('body').dataLinq_code_modal({
                 title: 'MCP Agent Token',
                 height: '80%',
                 width: '680px',
                 id: 'datalinq-code-mcp-token',
+                onback: nav.onback,
+                animation: nav.animation,
                 onload: function ($content) {
                     $content.addClass('datalinq-code-mcp-token-content');
 

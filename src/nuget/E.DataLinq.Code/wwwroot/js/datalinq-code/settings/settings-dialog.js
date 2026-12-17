@@ -5,10 +5,17 @@
  * Depends on: core, ui/modal.js
  */
 (function ($) {
-        this.settings = function () {
+        this.settings = function (options) {
+            options = options || {};
             var modalId = 'datalinq-code-settings';
 
             var features = window.datalinqFeatures || {};
+
+            // sub dialogs opened from here get a "back to settings" button and a slide transition
+            var subNav = {
+                animation: 'slide-forward',
+                onback: function () { dataLinqCode.ui.settings({ animation: 'slide-back' }); }
+            };
 
             var settingsItems = [
                 {
@@ -21,13 +28,13 @@
                     key: 'key-value-store',
                     title: 'Secrets & Constants',
                     description: 'Manage secrets and constants for your environments.',
-                    action: function () { dataLinqCode.ui.keyValueStore(); }
+                    action: function () { dataLinqCode.ui.keyValueStore(subNav); }
                 },
                 {
                     key: 'error-page',
                     title: 'Error Page',
                     description: 'Customize the error page shown to end users.',
-                    action: function () { dataLinqCode.ui.errorPage(); }
+                    action: function () { dataLinqCode.ui.errorPage(subNav); }
                 }
             ];
 
@@ -36,7 +43,7 @@
                     key: 'mcp-token',
                     title: 'MCP Agent Token',
                     description: 'Generate a token for AI agents to use the DataLinq MCP server.',
-                    action: function () { dataLinqCode.ui.mcpToken(); }
+                    action: function () { dataLinqCode.ui.mcpToken(subNav); }
                 });
             }
 
@@ -54,6 +61,7 @@
                 height: '600px',
                 width: '480px',
                 id: modalId,
+                animation: options.animation,
                 onload: function ($content) {
                     $content.addClass('datalinq-code-settings-content');
 

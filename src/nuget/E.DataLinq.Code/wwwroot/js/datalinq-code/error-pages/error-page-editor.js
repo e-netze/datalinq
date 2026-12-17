@@ -6,7 +6,8 @@
  * Depends on: core, ui/modal.js, ui/dialogs.js
  */
 (function ($) {
-        this.errorPage = function () {
+        this.errorPage = function (nav) {
+            nav = nav || {};
             var modalId = 'datalinq-code-error-page';
             var globalName = 'global';
             var currentName = globalName;
@@ -20,6 +21,8 @@
                 height: 'calc(80% + 10px)',
                 width: '80%',
                 id: modalId,
+                onback: nav.onback,
+                animation: nav.animation,
                 onload: function ($content) {
                     $content.addClass('datalinq-code-error-page-content');
 

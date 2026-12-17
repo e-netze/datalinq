@@ -242,6 +242,16 @@
         var $title = $("<div class='datalinq-code-modal-header'><div class='datalinq-code-modal-title'>" + (options.title ? options.title : '') + "</div></div>"),
             $close = null;
         $title.appendTo($frame);
+        if (options.onback) {
+            $title.children('.datalinq-code-modal-title').addClass('has-backbutton');
+            $("<div class='datalinq-code-modal-back' title='Back to settings'></div>")
+                .appendTo($title)
+                .click(function (e) {
+                    e.stopPropagation();
+                    $(null).dataLinq_code_modal('close', options);
+                    options.onback();
+                });
+        }
         if (options.closebutton) {
             $title.children('.datalinq-code-modal-title').addClass('has-closebutton');
             if (!isEnlargeable) {
@@ -329,6 +339,14 @@
             options.onload($content);
         }
         $frame.removeClass('animate');
+        if (options.animation === 'slide-forward' || options.animation === 'slide-back') {
+            // page-like transition between related dialogs (e.g. settings <-> sub dialogs)
+            $frame.addClass('slide ' + options.animation);
+            dataLinqCode.delayed(function ($frame) {
+                $frame.addClass('slide-in').css('opacity', 1);
+            }, 10, $frame);
+            return;
+        }
         dataLinqCode.delayed(function ($frame) {
             if (options.animate) {
                 var originHeight = $frame.css('height'), originWidth = $frame.css('width'), originLeft = $frame.position().left, originTop = $frame.position().top;

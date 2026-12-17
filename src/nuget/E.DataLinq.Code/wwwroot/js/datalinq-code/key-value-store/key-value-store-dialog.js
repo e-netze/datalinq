@@ -6,12 +6,15 @@
  * Depends on: core, ui/modal.js, ui/dialogs.js, key-value-store/key-value-store-api.js
  */
 (function ($) {
-        this.keyValueStore = function () {
+        this.keyValueStore = function (nav) {
+            nav = nav || {};
             $('body').dataLinq_code_modal({
                 title: 'Secrets & Constants',
                 height: '80%',
                 width: '720px',
                 id: 'datalinq-code-key-value-store',
+                onback: nav.onback,
+                animation: nav.animation,
                 onload: function ($content) {
                     $content.addClass('datalinq-code-key-value-store-content');
 
