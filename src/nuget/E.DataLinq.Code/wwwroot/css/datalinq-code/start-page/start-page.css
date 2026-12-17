@@ -1,21 +1,38 @@
 /* DataLinq Code - Start page: heading, tiles, progress, compile output */
 
+/* start page frame body (same card look as the modals) */
+body:has(> .datalinq-code-tiles) {
+    margin: 0;
+    background: linear-gradient(to bottom, #444, #333);
+    color: #e4e4e4;
+    font-family: "Segoe UI", "Open Sans", "Helvetica Neue", sans-serif;
+}
+
 .datalinq-code-heading {
-    justify-items: center;
+    text-align: center;
+    padding: 28px 20px 4px 20px;
 }
 
 .datalinq-code-heading h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
-    color: #5badff;
+    display: inline-block;
+    margin: 0 0 6px 0;
+    font-size: 26px;
     font-weight: 600;
+    letter-spacing: -.2px;
+    color: #e4e4e4;
+    cursor: pointer;
+    transition: color .15s;
 }
 
+    .datalinq-code-heading h1:hover {
+        color: #5badff;
+    }
+
     .datalinq-code-heading p {
-        font-size: 14px;
+        margin: 2px 0;
+        font-size: 13px;
         line-height: 1.5;
-        color: #ddd;
-        flex-grow: 1;
+        color: #9aa0a6;
     }
 
 .datalinq-code-tiles {
@@ -23,48 +40,64 @@
     left: 0;
     right: 0;
     height: 50%;
-    background-color: #777;
+    background: transparent;
     overflow: auto;
     padding: 20px;
+    box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 16px;
     justify-content: center;
-    align-content: space-between;
+    align-content: flex-start;
 }
 
     .datalinq-code-tiles .datalinq-code-tile {
+        position: relative;
         width: 320px;
-        min-height: 160px;
-        background-color: #555;
-        color: #fff;
-        padding: 20px;
-        border-radius: 16px;
+        min-height: 150px;
+        background: #2d2d30;
+        color: #e4e4e4;
+        border: 1px solid #3f3f46;
+        border-radius: 10px;
+        padding: 20px 20px 16px 20px;
         cursor: pointer;
         box-sizing: border-box;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-        transition: transform 0.2s ease, box-shadow 0.3s ease;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+        overflow: hidden;
+        transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
     }
 
+        .datalinq-code-tiles .datalinq-code-tile::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 3px;
+            background: #5badff;
+        }
+
         .datalinq-code-tiles .datalinq-code-tile:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 20px rgba(90, 173, 255, 0.4);
+            transform: translateY(-3px);
+            border-color: #5badff;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .45), 0 0 0 1px rgba(91, 173, 255, .25);
         }
 
         .datalinq-code-tiles .datalinq-code-tile h1 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: #5badff;
+            margin: 0 0 8px 0;
+            font-size: 16px;
             font-weight: 600;
+            color: #e4e4e4;
         }
 
         .datalinq-code-tiles .datalinq-code-tile p {
-            font-size: 14px;
+            margin: 0;
+            font-size: 13px;
             line-height: 1.5;
-            color: #ddd;
+            color: #9aa0a6;
             flex-grow: 1;
         }
 

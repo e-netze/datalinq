@@ -204,29 +204,34 @@ body.colorscheme-light .datalinq-code-output {
     color: #222;
 }
 
-body.colorscheme-light .datalinq-code-tiles {
-    background-color: #eee; /* lighter background */
-    color: #222; /* darker text for contrast */
+body.colorscheme-light:has(> .datalinq-code-tiles) {
+    background: #eef0f3;
+    color: #1f2328;
 }
 
+body.colorscheme-light .datalinq-code-tiles {
+    background: transparent;
+    color: #1f2328;
+}
 
     body.colorscheme-light .datalinq-code-tiles .datalinq-code-tile {
-        background-color: #fff; /* bright tile background */
-        color: #222; /* dark text */
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); /* softer shadow */
-        border: 1px solid #ddd; /* subtle border for separation */
-        cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.3s ease;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        border-radius: 16px;
-        padding: 20px;
-        box-sizing: border-box;
+        background: #fff;
+        color: #1f2328;
+        border-color: #d8dee4;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
     }
 
+        body.colorscheme-light .datalinq-code-tiles .datalinq-code-tile:hover {
+            border-color: #5badff;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .12), 0 0 0 1px rgba(91, 173, 255, .25);
+        }
+
+        body.colorscheme-light .datalinq-code-tiles .datalinq-code-tile h1 {
+            color: #1f2328;
+        }
+
         body.colorscheme-light .datalinq-code-tiles .datalinq-code-tile p {
-            color: #000; /* black text for light background */
+            color: #656d76;
         }
 
 body.colorscheme-light .datalinq-code-output .datalinq-code-compile-item.success {
@@ -454,7 +459,17 @@ body.colorscheme-light .datalinq-code-editor-code-panel .datalinq-code-editor-co
 }
 
 /***** Heading paragraphs - Lightmode ********/
+body.colorscheme-light .datalinq-code-heading h1,
+.datalinq-code-ide.colorscheme-light .datalinq-code-heading h1 {
+    color: #1f2328;
+}
+
+    body.colorscheme-light .datalinq-code-heading h1:hover,
+    .datalinq-code-ide.colorscheme-light .datalinq-code-heading h1:hover {
+        color: #5badff;
+    }
+
 body.colorscheme-light .datalinq-code-heading p,
 .datalinq-code-ide.colorscheme-light .datalinq-code-heading p {
-    color: #000;
+    color: #656d76;
 }
