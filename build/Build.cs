@@ -47,6 +47,13 @@ class Build : NukeBuild
     AbsolutePath TestResultsDirectory => ArtifactsDirectory / "test-results";
     AbsolutePath ReleaseNotesFile => ArtifactsDirectory / "release-notes.md";
 
+    // projects with a libman.json, restored one after the other in Restore
+    AbsolutePath[] LibManProjects =>
+    [
+        RootDirectory / "src" / "nuget" / "E.DataLinq.Web" / "E.DataLinq.Web.csproj",
+        RootDirectory / "src" / "nuget" / "E.DataLinq.Code" / "E.DataLinq.Code.csproj",
+    ];
+
     // any project that gets MinVer through Directory.Build.props
     AbsolutePath VersionProject => RootDirectory / "src" / "nuget" / "E.DataLinq.Core" / "E.DataLinq.Core.csproj";
 
@@ -95,6 +102,14 @@ class Build : NukeBuild
         {
             DotNetRestore(s => s
                 .SetProjectFile(SolutionFile));
+
+            // E.DataLinq.Web and E.DataLinq.Code both restore client libraries with libman (e.g. jquery@3.6.0)
+            // into the shared libman cache. In a parallel build with an empty cache (CI) both write the same
+            // cache file at once and one fails (LIB003). Restoring them one after the other fills the cache first.
+            foreach (var project in LibManProjects)
+            {
+                DotNet($"msbuild {project} -t:LibraryManagerRestore -p:Configuration={Configuration} -nologo");
+            }
         });
 
     Target PrintVersion => _ => _
