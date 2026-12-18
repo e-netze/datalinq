@@ -17,7 +17,7 @@
     <ProjectReference Include="..\..\nuget\E.DataLinq.Engine.OracleClient\E.DataLinq.Engine.OracleClient.csproj" />
     <ProjectReference Include="..\..\nuget\E.DataLinq.Engine.Postgres\E.DataLinq.Engine.Postgres.csproj" />
     <ProjectReference Include="..\..\nuget\E.DataLinq.Engine.SQLite\E.DataLinq.Engine.SQLite.csproj" />
-    <ProjectReference Include="..\..\nuget\E.Datalinq.Web\E.DataLinq.Web.csproj" />
+    <ProjectReference Include="..\..\nuget\E.DataLinq.Web\E.DataLinq.Web.csproj" />
   </ItemGroup>
 
 </Project>

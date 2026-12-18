@@ -2,23 +2,13 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <Description>Razor language engine to render DataLinq views.</Description>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
 
-	<PropertyGroup>
-		<Version>9.26.4901</Version>
-		<Copyright>2026, Energienetze Steiermark</Copyright>
-		<PackageProjectUrl>https://github.com/e-netze/datalinq</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/e-netze/datalinq</RepositoryUrl>
-		<Authors>Jürgen Gstaltmaier</Authors>
-		<Company />
-		<Product />
-		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
-	</PropertyGroup>
 	
   <ItemGroup>
     <None Include="Utilities\RazorAssemblyUtility.cs" />

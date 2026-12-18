@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Configuration.AddJsonFile(Path.Combine("_config", "datalinq.code.json"), optional: false, reloadOnChange: false);
+builder.Configuration.AddJsonFile(Path.Combine("_config", "datalinq.code.json"), optional: true, reloadOnChange: false);
 
 builder.AddServiceDefaults();
 

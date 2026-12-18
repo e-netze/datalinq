@@ -1,0 +1,54 @@
+# DataLinq: datalinq-api (http://localhost:8081) + datalinq-code editor (http://localhost:8080), minimal setup.
+#
+#   1. copy .env.example to .env (next to this file) and fill in the secrets, see the comments there
+#   2. docker compose -f deploy/docker/docker-compose.yml up -d
+#   3. open http://localhost:8080 (DataLinq Code) and log in with DATALINQ_CODE_USER / DATALINQ_CODE_PASSWORD
+#
+# DATALINQ_TAG selects the image version (default: latest).
+# Local images: build them first with ".\build.cmd DockerBuild" (local builds are also tagged latest).
+# Images built with "--container-cli wslc" are not visible to docker compose (separate image store).
+#
+# More settings (database engines, AI, version control, ...) go into environment variables
+# (Section__Key, e.g. TokenCache__DefaultTTL) or into deploy/docker/<image>/override/_config/*.json.
+
+services:
+  datalinq-api:
+    image: ghcr.io/e-netze/datalinq-api:${DATALINQ_TAG:-latest}
+    container_name: datalinq-api
+    ports:
+      - "${DATALINQ_API_PORT:-8081}:8080"
+    environment:
+      # keys for secure strings (e.g. connection strings) in the storage: keep them, or stored secrets can't be read anymore
+      DataLinq.Api__Crypto__DefaultPasswort: ${DATALINQ_API_CRYPTO_PASSWORD:?set DATALINQ_API_CRYPTO_PASSWORD in .env}
+      DataLinq.Api__Crypto__SaltBytes: ${DATALINQ_API_CRYPTO_SALT:?set DATALINQ_API_CRYPTO_SALT in .env}
+      # Code API: login for DataLinq Code; the issuer must be the same for the browser and the datalinq-code container
+      DataLinq.CodeApi__AccessTokenIssuer: http://localhost:${DATALINQ_API_PORT:-8081}
+      DataLinq.CodeApi__ClientEndpoints__0: http://localhost:${DATALINQ_CODE_PORT:-8080}
+      DataLinq.CodeApi__Clients__0__Id: "1"
+      DataLinq.CodeApi__Clients__0__Name: ${DATALINQ_CODE_USER:?set DATALINQ_CODE_USER in .env}
+      DataLinq.CodeApi__Clients__0__Password: ${DATALINQ_CODE_PASSWORD:?set DATALINQ_CODE_PASSWORD in .env}
+      DataLinq.CodeApi__Clients__0__EndPointParameters: "*,_*"
+    volumes:
+      - datalinq-data:/data
+    restart: unless-stopped
+
+  datalinq-code:
+    image: ghcr.io/e-netze/datalinq-code:${DATALINQ_TAG:-latest}
+    container_name: datalinq-code
+    ports:
+      - "${DATALINQ_CODE_PORT:-8080}:8080"
+    environment:
+      DataLinq.Code__Crypto__DefaultPasswort: ${DATALINQ_CODE_CRYPTO_PASSWORD:?set DATALINQ_CODE_CRYPTO_PASSWORD in .env}
+      DataLinq.Code__Crypto__SaltBytes: ${DATALINQ_CODE_CRYPTO_SALT:?set DATALINQ_CODE_CRYPTO_SALT in .env}
+      DataLinq.Code__Instances__0__Name: DataLinq
+      DataLinq.Code__Instances__0__Description: DataLinq API (docker compose)
+      # LoginUrl/LogoutUrl are opened by the browser, CodeApiClientUrl is called by this container
+      DataLinq.Code__Instances__0__LoginUrl: http://localhost:${DATALINQ_API_PORT:-8081}
+      DataLinq.Code__Instances__0__LogoutUrl: http://localhost:${DATALINQ_API_PORT:-8081}
+      DataLinq.Code__Instances__0__CodeApiClientUrl: http://datalinq-api:8080
+    depends_on:
+      - datalinq-api
+    restart: unless-stopped
+
+volumes:
+  datalinq-data:

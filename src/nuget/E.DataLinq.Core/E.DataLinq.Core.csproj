@@ -1,24 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <AssemblyVersion>
-    </AssemblyVersion>
-    <FileVersion>
-    </FileVersion>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <IsPackable>true</IsPackable>
+    <Description>DataLinq core: endpoints, queries, views and the storage abstractions of the DataLinq reporting platform.</Description>
   </PropertyGroup>
 
-	<PropertyGroup>
-		<Version>9.26.4901</Version>
-		<Copyright>2026, Energienetze Steiermark</Copyright>
-		<PackageProjectUrl>https://github.com/e-netze/datalinq</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/e-netze/datalinq</RepositoryUrl>
-		<Authors>Jürgen Gstaltmaier</Authors>
-		<Company />
-		<Product />
-		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
-	</PropertyGroup>
 	
   <ItemGroup>
     <PackageReference Include="E.Standard.Vault" Version="1.25.1102" />
