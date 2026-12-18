@@ -74,6 +74,24 @@
 		</EmbeddedResource>
 	</ItemGroup>
 	<ItemGroup>
+		<!-- copies E.DataLinq.Web.xml (help documentation) into the output/publish folder of consuming projects -->
+		<None Update="build\E.DataLinq.Web.targets" Pack="true" PackagePath="build\E.DataLinq.Web.targets;buildTransitive\E.DataLinq.Web.targets" />
+	</ItemGroup>
+	<!--
+		Resources\E.DataLinq.Web.xml is the embedded fallback for the help when the XML is missing next to the DLL.
+		Keep it in sync with the generated documentation: it is only rewritten when the content changed
+		(embedded on the next build; commit the change).
+	-->
+	<Target Name="SyncEmbeddedDocumentationFile" AfterTargets="CoreCompile" Condition="'$(GenerateDocumentationFile)' == 'true'">
+		<PropertyGroup>
+			<_DataLinqDocFile>@(DocFileItem->'%(FullPath)')</_DataLinqDocFile>
+			<_DataLinqEmbeddedDocFile>$(MSBuildProjectDirectory)\Resources\E.DataLinq.Web.xml</_DataLinqEmbeddedDocFile>
+		</PropertyGroup>
+		<Copy SourceFiles="$(_DataLinqDocFile)"
+		      DestinationFiles="$(_DataLinqEmbeddedDocFile)"
+		      Condition="Exists('$(_DataLinqDocFile)') And (!Exists('$(_DataLinqEmbeddedDocFile)') Or '$([System.IO.File]::ReadAllText($(_DataLinqDocFile)))' != '$([System.IO.File]::ReadAllText($(_DataLinqEmbeddedDocFile)))')" />
+	</Target>
+	<ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>

@@ -4,6 +4,44 @@
         <name>E.DataLinq.Web</name>
     </assembly>
     <members>
+        <member name="M:E.DataLinq.Web.Extensions.CollectionExtensions.ToEncodedFilterString(System.Collections.Specialized.NameValueCollection)">
+            <summary>
+            Query string for a request url (e.g. the report include): keys/values in the collection are
+            already decoded and are encoded exactly once. Repeated keys are comma-joined by ToCollection.
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Models.ClassHelp.ToHtmlString(System.String,System.String)">
+            <summary>
+            Renders all overloads of a method as cards (signature, examples, description, parameters).
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Models.ClassHelp.ShortText(E.DataLinq.Web.Models.ClassHelp.MethodHelp)">
+            <summary>
+            The short description of a method: the &lt;short&gt; doc tag or the first sentence of the description.
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Models.ClassHelp.FirstSentence(System.String,System.Int32)">
+            <summary>
+            The first sentence of a (multi line) description, without examples, notes and code blocks.
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Models.ClassHelp.DescriptionToHtml(System.String,System.String)">
+            <summary>
+            Renders a doc comment text (one language) as readable html:
+            paragraphs (lines are joined until a sentence ends), Example/Beispiel lines and ((...)) blocks as copyable code,
+            Hint/Tipp/Note/Achtung lines as notes, "- " lines as lists and `code` as inline code. All text is html encoded.
+            </summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Models.ClassHelp.MethodHelp.Target">
+            <summary>
+            Optional receiver shown in signatures instead of the class alias (e.g. "record" for single record extension methods).
+            </summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Models.ClassHelp.MethodHelp.ShortDescription">
+            <summary>
+            One sentence from the &lt;short&gt; doc tag; used in overviews instead of the full description.
+            </summary>
+        </member>
         <member name="T:E.DataLinq.Web.Properties.Resources">
             <summary>
               A strongly-typed resource class, for looking up localized strings, etc.
@@ -20,7 +58,7 @@
               resource lookups using this strongly typed resource class.
             </summary>
         </member>
-        <member name="P:E.DataLinq.Web.Properties.Resources.datalinq_guide">
+        <member name="P:E.DataLinq.Web.Properties.Resources.e_datalinq_web_xml">
             <summary>
               Looks up a localized resource of type System.Byte[].
             </summary>
@@ -33,11 +71,45 @@
             The methods in this class allow dynamic content within a DataLinq page, such as loading views, editing, maps, sorting, and more.
             </summary>
         </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.QueryParameter(System.String,System.Boolean,System.String,System.String)">
+            <summary>
+            de: Liefert den Wert eines Query-String-Parameters. Optional kann geprüft werden, ob der Parameter vorhanden ist und einem regulären Ausdruck entspricht.
+            en: Returns the value of a query string parameter. Optionally checks whether the parameter is present and matches a regular expression.
+            </summary>
+            <short>
+            de: Liefert den Wert eines Query-String-Parameters, optional geprüft per Regex.
+            en: Returns the value of a query string parameter, optionally validated by a regex.
+            </short>
+            <param name="key">
+            de: Der Name des Query-String-Parameters.
+            en: The name of the query string parameter.
+            </param>
+            <param name="required">
+            de: Wenn true, wird eine Exception geworfen, falls der Parameter fehlt oder leer ist.
+            en: If true, an exception is thrown if the parameter is missing or empty.
+            </param>
+            <param name="regex">
+            de: Optionaler regulärer Ausdruck, dem der Wert entsprechen muss.
+            en: Optional regular expression the value must match.
+            </param>
+            <param name="defaultValue">
+            de: Wert, der zurückgegeben wird, falls der Parameter fehlt. Wird ignoriert, wenn required true ist.
+            en: Value returned if the parameter is missing. Ignored if required is true.
+            </param>
+            <returns>
+            de: Der Wert des Parameters oder der Default-Wert.
+            en: The value of the parameter or the default value.
+            </returns>
+        </member>
         <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.JsFetchData(System.String,System.String,System.String,System.Boolean)">
             <summary>
             de: Die Methode holt Daten aus einer Datalinq-Query ab, verarbeitet die Daten und übergibt das Ergebnis an eine angegebene JavaScript-Funktion.
             en: The method retrieves data from a Datalinq query, processes the data, and passes the result to a specified JavaScript function.
             </summary>
+            <short>
+            de: Lädt Daten einer Query im Browser und übergibt sie an eine JavaScript-Funktion.
+            en: Fetches data of a query in the browser and passes it to a JavaScript function.
+            </short>
             <param name="id">
             de: Gibt die ID der Query an, die in der Form endpoint-id@query-id übergeben wird, um die richtigen Daten abzurufen.
             en: Specifies the query ID in the format endpoint-id@query-id to fetch the correct data.
@@ -64,6 +136,10 @@
             de: Die Methode übergibt eine Sammlung von Datensätzen (Records) an eine JavaScript-Funktion, die diese dann verarbeitet.
             en: The method passes a collection of records to a JavaScript function for processing.
             </summary>
+            <short>
+            de: Übergibt serverseitig geladene Records an eine JavaScript-Funktion.
+            en: Passes server-side loaded records to a JavaScript function.
+            </short>
             <param name="records">
             de: Eine Sammlung von Records (Dictionary), die an die JavaScript-Funktion übergeben werden. Jeder Record ist ein Key-Value-Paar.
             en: A collection of records (Dictionaries) to be passed to the JavaScript function. Each record is a key-value pair.
@@ -84,6 +160,10 @@
             en: Creates a JSON editor for displaying and editing JSON data in the browser. 
             The method dynamically builds the required JavaScript scripts and renders a DIV element with a unique ID.
             </summary>
+            <short>
+            de: Rendert einen JSON-Editor, der die übergebenen Records im Browser anzeigt.
+            en: Renders a JSON editor that displays the given records in the browser.
+            </short>
             <param name="records">
             de: Ein Array von Dictionaries, die die darzustellenden JSON-Daten repräsentieren.
             en: An array of dictionaries representing the JSON data to be displayed.
@@ -98,6 +178,10 @@
             de: Die Methode lädt Records aus einer angegebenen Query (endpoint@query) und gibt diese als Sammlung von Dictionaries zurück. Die Abfrage erfolgt serverseitig während des Renderns der Seite.
             en: The method loads records from a specified query (endpoint@query) and returns them as a collection of dictionaries. The query is executed server-side during page rendering.
             </summary>
+            <short>
+            de: Lädt Records einer Query serverseitig, optional gefiltert und sortiert.
+            en: Loads records of a query on the server, optionally filtered and sorted.
+            </short>
             <param name="id">
             de: Gibt die ID der Query an, die im Format endpoint-id@query-id vorliegt. Diese wird zur Abfrage der entsprechenden Daten verwendet.
             en: Specifies the query ID in the format endpoint-id@query-id. This is used to query the corresponding data.
@@ -120,6 +204,10 @@
             de: Die Methode bindet einen View ein und zeigt diesen sofort nach dem Aufbau des übergeordneten Views an.
             en: The method embeds a view and displays it immediately after the parent view is built.
             </summary>
+            <short>
+            de: Bindet einen View ein, der sofort mit dem übergeordneten View geladen wird.
+            en: Embeds a view that is loaded immediately with the parent view.
+            </short>
             <param name="id">
             de: Gibt die ID des Views an, die im Format endpoint-id@query-id@view-id vorliegt, um den richtigen View zu laden.
             en: Specifies the ID of the view in the format endpoint-id@query-id@view-id to load the correct view.
@@ -138,6 +226,10 @@
             de: Die Methode bindet einen View ein und übergibt Filter- und Sortierungsparameter an den eingebundenen View. Dies ist nützlich, wenn der eingebundene View nach Werten filtern soll, die im übergeordneten View mitgegeben werden.
             en: The method embeds a view and passes filter and sorting parameters to the embedded view. This is useful when the embedded view needs to filter based on values provided in the parent view.
             </summary>
+            <short>
+            de: Bindet einen View sofort ein und übergibt Filter- und Sortierparameter.
+            en: Embeds a view immediately and passes filter and sorting parameters.
+            </short>
             <param name="id">
             de: Gibt die ID des Views an, die im Format endpoint-id@query-id@view-id vorliegt, um den richtigen View zu laden.
             en: Specifies the ID of the view in the format endpoint-id@query-id@view-id to load the correct view.
@@ -164,6 +256,10 @@
             de: Die Methode bindet einen View ein, der nicht sofort nach dem Aufbau des übergeordneten Views geladen wird, sondern erst, wenn der Benutzer auf einen Button klickt, der den View anzeigt.
             en: The method embeds a view that is not loaded immediately after the parent view is built, but only when the user clicks a button to load the view.
             </summary>
+            <short>
+            de: Bindet einen View ein, der erst per Klick auf einen Button geladen wird.
+            en: Embeds a view that is only loaded when the user clicks a button.
+            </short>
             <param name="id">
             de: Gibt die ID des Views an, die im Format endpoint-id@query-id@view-id vorliegt, um den richtigen View zu laden.
             en: Specifies the ID of the view in the format endpoint-id@query-id@view-id to load the correct view.
@@ -186,6 +282,10 @@
             de: Die Methode bindet einen View ein, der nicht sofort nach dem Aufbau des übergeordneten Views geladen wird, sondern erst, wenn der Benutzer auf eine Schaltfläche klickt. Dabei werden Filter- und Sortierungsparameter an den eingebundenen View übergeben.
             en: The method embeds a view that is not loaded immediately after the parent view is built, but only when the user clicks a button. Filter and sorting parameters are passed to the embedded view.
             </summary>
+            <short>
+            de: Bindet einen View per Klick ein und übergibt Filter- und Sortierparameter.
+            en: Embeds a view loaded on click and passes filter and sorting parameters.
+            </short>
             <param name="id">
             de: Gibt die ID des Views an, die im Format endpoint-id@query-id@view-id vorliegt, um den richtigen View zu laden.
             en: Specifies the ID of the view in the format endpoint-id@query-id@view-id to load the correct view.
@@ -216,6 +316,10 @@
             de: Die Methode erzeugt einen Button, mit dem der Anwender den View durch Klick aktualisieren kann. Es wird dabei immer nur der View aktualisiert, in dem der Button mit dieser Methode eingefügt wurde.
             en: The method generates a button that allows the user to refresh the view by clicking. Only the view in which the button was added will be refreshed.
             </summary>
+            <short>
+            de: Rendert einen Button, der den aktuellen View per Klick aktualisiert.
+            en: Renders a button that refreshes the current view on click.
+            </short>
             <param name="label">
             de: Der Text, der auf dem Button angezeigt wird. Standardmäßig ist der Text "Aktualisieren".
             en: The text displayed on the button. By default, the text is "Aktualisieren".
@@ -234,6 +338,10 @@
             de: Die Methode erzeugt einen Button, über den ein View automatisch nach einer festgelegten Zeitspanne aktualisiert wird. Der Button ermöglicht es dem Benutzer, das automatische Aktualisieren durch ein Checkbox-Symbol zu aktivieren oder zu deaktivieren. Es wird nur der View aktualisiert, in dem sich der Button befindet.
             en: The method creates a button that automatically refreshes a view after a set period of time. The button allows the user to activate or deactivate the auto-refresh feature through a checkbox symbol. Only the view containing the button will be refreshed.
             </summary>
+            <short>
+            de: Rendert einen Button, der den aktuellen View periodisch aktualisiert.
+            en: Renders a button that refreshes the current view periodically.
+            </short>
             <param name="label">
             de: Der Text, der auf dem Button angezeigt wird, um die automatische Aktualisierung zu steuern. Standardmäßig ist der Text "Wird aktualisiert in".
             en: The text displayed on the button to control the auto-refresh. By default, the text is "Wird aktualisiert in".
@@ -260,13 +368,17 @@
             de: Die Methode erzeugt ein Steuerelement zum Sortieren eines Views. Das Element klappt auf, wenn auf einen Button geklickt wird. Danach kann der Anwender über Checkboxen bestimmen, nach welchen Eigenschaften sortiert wird bzw. ob auf- oder absteigend sortiert werden soll. Nach Bestätigung der Angaben wird der View, in dem das Steuerelement eingebaut wurde, aktualisiert.
             en: The method generates a control for sorting a view. The element expands when a button is clicked. The user can then select which properties to sort by and whether the sorting should be ascending or descending. Once the options are confirmed, the view containing the control will be updated.
             </summary>
+            <short>
+            de: Rendert ein Sortier-Steuerelement für den View mit einer Liste von Feldern.
+            en: Renders a sorting control for the view using a list of field names.
+            </short>
             <param name="label">
-            de: Der Text für den Button, der das Sortier-Steuerelement aufklappen lässt (z.B.: "Sortierung")
-            en: The text for the button that expands the sorting control (e.g., "Sorting")
+            de: Der Text für den Button, der das Sortier-Steuerelement aufklappen lässt (z.B.: "Sortierung").
+            en: The text for the button that expands the sorting control (e.g., "Sorting").
             </param>
             <param name="orderFields">
-            de: Ein String-Array mit den Feldern, nach denen sortiert werden kann (z.B.: new string[]{ "ORT","STR" }). Die Felder entsprechen den Feldnamen, die auch innerhalb des Records vorkommen
-            en: A string array containing the fields that can be used for sorting (e.g., new string[]{ "CITY", "STREET" }). The fields match the field names as they appear within the record
+            de: Ein String-Array mit den Feldern, nach denen sortiert werden kann (z.B.: new string[]{ "ORT","STR" }). Die Felder entsprechen den Feldnamen, die auch innerhalb des Records vorkommen.
+            en: A string array containing the fields that can be used for sorting (e.g., new string[]{ "CITY", "STREET" }). The fields match the field names as they appear within the record.
             </param>
             <param name="htmlAttributes">
             de: Ein anonymes Objekt mit HTML-Attributen für den Button. ((z.B.: new { style="width:300px" @class="meine-klasse" }))
@@ -286,6 +398,10 @@
             de: Die Methode erzeugt ein Steuerelement zum Sortieren eines Views. Das Element klappt auf, wenn auf einen Button geklickt wird. Danach kann der Anwender über Checkboxen bestimmen, nach welchen Eigenschaften sortiert wird bzw. ob auf- oder absteigend sortiert werden soll. Nach Bestätigung der Angaben wird der View, in dem das Steuerelement eingebaut wurde, aktualisiert.
             en: The method generates a control for sorting a view. The element expands when a button is clicked. The user can then select which properties to sort by and whether the sorting should be ascending or descending. Once the options are confirmed, the view containing the control will be updated.
             </summary>
+            <short>
+            de: Rendert ein Sortier-Steuerelement mit Feldern samt Anzeigenamen (Dictionary).
+            en: Renders a sorting control using fields with display names (dictionary).
+            </short>
             <param name="label">
             de: Der Text für den Button zum Aufklappen des eigentlichen Steuerelementes (z.B.: "Sortierung").
             en: The text for the button that expands the sorting control (e.g., "Sorting").
@@ -311,18 +427,22 @@
         </member>
         <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.QuickSearch(System.String[],System.String,System.String,System.Object,System.Boolean,System.Boolean)">
             <summary>
-            de: Erstellt eine Schnellsuchleiste zum durchsuchen einer DataLinq Tabelle.
+            de: Erstellt eine Schnellsuchleiste zum Durchsuchen einer DataLinq Tabelle.
             en: Creates a quick search bar for additional querying of a DataLinq table.
             </summary>
+            <short>
+            de: Rendert eine Schnellsuchleiste, die eine Tabelle im View clientseitig filtert.
+            en: Renders a quick search bar that filters a table in the view client-side.
+            </short>
             <param name="columns">
             de: Die zu durchsuchenden Spalten.
             en: The searchable columns.
             </param>
             <param name="placeholder">
-            de: Der platzhalter innerhalb der Suchleiste.
+            de: Der Platzhalter innerhalb der Suchleiste.
             en: The placeholder inside of the searchbar.
             </param>
-            /// <param name="tableId">
+            <param name="tableId">
             de: Die ID des Tables der durchsucht werden soll wenn ein bestimmter Table das Ziel ist anstelle des nächsten.
             en: The id of the table to be searched if a specific table should be targeted instead of just the next one.
             </param>
@@ -331,11 +451,11 @@
             en: An anonymous object containing HTML attributes for the button ((e.g., new { style="width:300px" @class="my-class" }))
             </param>
             <param name="isOpen">
-            de: Boolscher Wert, der angibt, ob der Fokus direkt auf das Suchfeld gerichtet sein soll..
+            de: Boolscher Wert, der angibt, ob der Fokus direkt auf das Suchfeld gerichtet sein soll.
             en: A boolean value indicating whether the input field should be focused directly.
             </param>
             <param name="afterFilter">
-            de: Boolscher Wert, der angibt, ob die Suchleiste erst nach auswahl eines Filters in FilterView angezeigt werden soll.
+            de: Boolscher Wert, der angibt, ob die Suchleiste erst nach Auswahl eines Filters in FilterView angezeigt werden soll.
             en: A boolean value indicating whether the input field should only be visible after a filter in FilterView has been set.
             </param>
             <returns>
@@ -348,15 +468,19 @@
             de: Die Methode erzeugt ein Steuerelement zum Filtern eines Views. Das Element klappt auf, wenn auf einen Button geklickt wird. Danach kann der Anwender über Eingabefelder/Auswahllisten bestimmen, nach welchen Eigenschaften gefiltert wird. Nach Bestätigung der Angaben wird der View, in dem das Steuerelement eingebaut wurde, aktualisiert.
             en: The method generates a control for filtering a view. The element expands when a button is clicked. The user can then select which properties to filter by using input fields or dropdown lists. Once the options are confirmed, the view containing the control will be updated.
             </summary>
+            <short>
+            de: Rendert ein Filter-Steuerelement für den View mit einer Liste von Parametern.
+            en: Renders a filter control for the view using a list of parameter names.
+            </short>
             <param name="label">
             de: Der Text für den Button zum Aufklappen des eigentlichen Steuerelementes (z.B.: "Filter setzen").
             en: The text for the button that expands the filtering control (e.g., "Apply Filter").
             </param>
             <param name="filterParameters">
-            de: Ein String-Array mit Parametern, nach denen gefiltert werden kann ((z.B.: new string[]{ "ort","strasse" } )) 
+            de: Ein String-Array mit Parametern, nach denen gefiltert werden kann ((z.B.: new string[]{ "ort","strasse" } )). 
             Die Parameter entsprechen hier jenen Parameternamen, die an die entsprechende Abfrage für den View übergeben 
             werden können.
-            en: A string array with parameters that can be used for filtering ((e.g., new string[]{ "city","street" })) 
+            en: A string array with parameters that can be used for filtering ((e.g., new string[]{ "city","street" })). 
             The parameters correspond to the parameter names that can be passed to the 
             corresponding query for the view.
             </param>
@@ -378,6 +502,10 @@
             de: Die Methode erzeugt ein Steuerelement zum Filtern eines Views. Das Element klappt auf, wenn auf einen Button geklickt wird. Danach kann der Anwender über Eingabefelder/Auswahllisten bestimmen, nach welchen Eigenschaften gefiltert wird. Nach Bestätigung der Angaben wird der View, in dem das Steuerelement eingebaut wurde, aktualisiert.
             en: The method generates a control for filtering a view. The element expands when a button is clicked. The user can then select which properties to filter by using input fields or dropdown lists. Once the options are confirmed, the view containing the control will be updated.
             </summary>
+            <short>
+            de: Rendert ein Filter-Steuerelement mit konfigurierbaren Parametern (Dictionary).
+            en: Renders a filter control with configurable parameters (dictionary).
+            </short>
             <param name="label">
             de: Der Text für den Button zum Aufklappen des eigentlichen Steuerelementes (z.B.: "Filter setzen").
             en: The text for the button that expands the filtering control (e.g., "Apply Filter").
@@ -386,7 +514,7 @@
             de: Hier wird anstelle von Strings ein Dictionary übergeben. Die Keys entsprechen den Parametern von oben. 
             Die Values geben ein anonymes Objekt an, mit dem beispielsweise die Anzeigenamen der Parameter bestimmt
             werden können oder auch, dass es ein Datumsfeld ist (siehe TextFor). Außerdem besteht die Möglichkeit, 
-            `diaplyName`, `source`, `valueField`, `nameField` und `prependEmpty` anzugeben. Damit wird eine Auswahlliste erzeugt. 
+            `displayName`, `source`, `valueField`, `nameField` und `prependEmpty` anzugeben. Damit wird eine Auswahlliste erzeugt. 
             (( 
             {
               { "kg", new { 
@@ -406,15 +534,18 @@
                 } 
               }
             } ))
-            Gibt man bei `source` einen Filter an, der auf auf mindesten ein anderes Feld verweist, wird dieses Feld
+            Gibt man bei `source` einen Filter an, der auf mindestens ein anderes Feld verweist, wird dieses Feld
             erst geladen, wenn der Filter für das andere Feld gesetzt wurde. Das bedeutet, dass die Abfrage erst
-            durchgeführt wird, wenn alle abhängigen Werte eingeben werden. So können Cascading Comboboxen erzeugt werden.
+            durchgeführt wird, wenn alle abhängigen Werte eingegeben werden. So können Cascading Comboboxen erzeugt werden.
             Um Auswahlmenüs (ComboBox) mit Mehrfach-Auswahl zu ermöglichen, kann das Attribut `multiple='multiple'` 
             mitgegeben werden.
+            Zusätzlich kann ein Filterparameter mit `required=true` als Pflichtfeld markiert werden.
+            Wird auf "Übernehmen" geklickt, ohne dass ein Pflichtfeld ausgefüllt ist, erscheint ein
+            kurzer Hinweis (Toast) und das Neuladen der Ansicht wird verhindert.
             en: Instead of strings, a dictionary is passed. The keys correspond to the filter parameters from above.
             The values represent an anonymous object that can define display names, data types (e.g., Date), 
             and additional options like 
-            `diaplayName`, `source`, `valueField`, `nameField`, and `prependEmpty`. This allows 
+            `displayName`, `source`, `valueField`, `nameField`, and `prependEmpty`. This allows 
             generating a dropdown list. 
             (( 
             {
@@ -441,6 +572,9 @@
             This allows for the creation of cascading comboboxes.
             For multi-select dropdowns, the `multiple='multiple'` attribute 
             can be added.
+            Additionally, a filter parameter can be marked as mandatory by setting `required=true`. 
+            If a required field is empty when the user clicks "Apply", a short toast notification is 
+            shown and the view reload is prevented.
             </param>
             <param name="htmlAttributes">
             de: Ein anonymes Objekt mit HTML-Attributen für den Button (z.B.: new { style="width:300px" @class="meine-klasse" }).
@@ -455,11 +589,15 @@
             en: Returns the generated HTML for the filtering control.
             </returns>
         </member>
-        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.ExportView(System.String,System.Object,System.Collections.Generic.IEnumerable{System.String},System.String,System.Boolean)">
+        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.ExportView(System.String,System.Object,System.Collections.Generic.IEnumerable{System.String},System.String,System.Boolean,System.Boolean)">
             <summary>
             de: Die Methode erzeugt ein Steuerelement zum Exportieren der Daten des Views in eine CSV-Datei. Dabei wird die aktuell eingestellte Filterung bzw. Sortierung angewendet. Der Export bezieht sich auf die Daten jenes Views, in dem die Schaltfläche eingebunden ist.
             en: The method generates a control to export the data of the view into a CSV file, applying the current filtering and sorting settings. The export relates to the data of the view in which the button is embedded.
             </summary>
+            <short>
+            de: Rendert einen Button, der die Daten des Views als CSV-Datei exportiert.
+            en: Renders a button that exports the view data as a CSV file.
+            </short>
             <param name="label">
             de: Der Text für den Button zum Aufklappen des eigentlichen Steuerelementes (z.B.: "Export").
             en: The text for the button that expands the actual control (e.g., "Export").
@@ -477,8 +615,12 @@
             en: The filename of the to be exported CSV file.
             </param>
             <param name="exportAsString">
-            de: Boolscher Wert der angiebt ob die einzelnen Felder als String exportiert werden sollen (alles in hochkomma).  
-            en: Bool value that specifies weather the fields should be exported as string in quotation marks.
+            de: Boolscher Wert der angibt ob die einzelnen Felder als String exportiert werden sollen (alles in hochkomma).  
+            en: Bool value that specifies whether the fields should be exported as string in quotation marks.
+            </param>
+            <param name="exportWithBom">
+            de: Boolscher Wert der angibt ob mit einem BOM exportiert wird.  
+            en: Bool value that specifies whether the fields should be exported with a BOM.
             </param>
             <returns>
             de: Gibt das generierte HTML für das Export-Steuerelement zurück.
@@ -490,6 +632,10 @@
             de: Macht aus einem Text einen Link. Dieser aktualisiert einen Filter einer View, das kann auch ein Filter eines in der Seite eingebauten Include(Click)Views sein.
             en: Turns text into a link that updates a filter of a view, which can also be a filter of an included (Click)View embedded on the page.
             </summary>
+            <short>
+            de: Rendert einen Link, der einen Filter eines Views auf einen Wert setzt.
+            en: Renders a link that sets a filter of a view to a given value.
+            </short>
             <param name="filterName">
             de: Name des Filters, der gesetzt werden soll.
             en: The name of the filter to be set.
@@ -520,6 +666,10 @@
             de: Erstellt aus den übergebenen Records eine HTML-Tabelle.  
             en: Creates an HTML table from the given records.  
             </summary>
+            <short>
+            de: Rendert die übergebenen Records als HTML-Tabelle.
+            en: Renders the given records as an HTML table.
+            </short>
             <param name="records">  
             de: Die Records, für die die Tabelle erstellt werden soll.  
             en: The records for which the table should be created.  
@@ -566,6 +716,10 @@
             de: Erstellt den Beginn eines HTML-Formulars zum Abschicken von Daten.  
             en: Creates the beginning of an HTML form for submitting data.  
             </summary>
+            <short>
+            de: Rendert den Beginn eines Formulars, das Daten an eine Query sendet.
+            en: Renders the start of a form that submits data to a query.
+            </short>
             <param name="id">  
             de: Die ID der Query, an die die Formulardaten gesendet werden sollen,  
             im Format (( endpoint-id@query-id ))
@@ -590,6 +744,10 @@
             en: Creates the end of an HTML form for submitting data,  
             optionally with buttons for submission and reset.  
             </summary>
+            <short>
+            de: Rendert das Ende eines Formulars, optional mit Senden- und Zurücksetzen-Button.
+            en: Renders the end of a form, optionally with submit and reset buttons.
+            </short>
             <param name="submitText">  
             de: Falls angegeben, wird eine Schaltfläche zum Abschicken des Formulars mit dem angegebenen Text erstellt.  
             en: If provided, a button for submitting the form is created with the given text.  
@@ -606,8 +764,12 @@
         <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.OpenViewInDialog(System.String,System.Object,System.Object,System.String,System.Object)">
             <summary>
             de: Erstellt eine Schaltfläche, die eine View in einem Dialogfeld auf der aktuellen Seite öffnet. Darin könnte sich etwa ein Formular zum Bearbeiten oder Erstellen von Datensatzes befinden.
-            en: "Creates a button that opens a view in a dialog on the current page. This could be a form for editing or creating a record.
+            en: Creates a button that opens a view in a dialog on the current page. This could be a form for editing or creating a record.
             </summary>
+            <short>
+            de: Rendert einen Button, der einen View in einem Dialog öffnet.
+            en: Renders a button that opens a view in a dialog.
+            </short>
             <param name="id">
             de: Gibt die Id des Views in folgender Form an: endpoint-id@query-id@view-id
             en: Specifies the ID of the view in the following format: endpoint-id@query-id@view-id
@@ -640,6 +802,10 @@
             de: Erstellt eine Schaltfläche, die eine Query mit den übergebenen Parametern ausführt. Damit kann bspw. ein Datensatz gelöscht oder ein Wert gesetzt werden.
             en: Creates a button that executes a query with the passed parameters. This can be used to delete a record or set a value.
             </summary>
+            <short>
+            de: Rendert einen Button, der eine Query mit Parametern ausführt.
+            en: Renders a button that executes a query with parameters.
+            </short>
             <param name="id">
             de: Gibt die Id des Query in folgender Form an: endpoint-id@query-id
             en: Specifies the ID of the query in the following format: endpoint-id@query-id
@@ -669,9 +835,13 @@
         </member>
         <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.IncludeCombo(System.String,System.String,System.String,System.String,System.Object,System.Boolean)">
             <summary>
-            de: Erstellt ein HTML-Auswahlliste (Select), deren Optionen aus einer Abfrage geladen werden
+            de: Erstellt eine HTML-Auswahlliste (Select), deren Optionen aus einer Abfrage geladen werden.
             en: Creates an HTML select dropdown whose options are loaded from a query.
             </summary>
+            <short>
+            de: Rendert eine Auswahlliste, deren Optionen aus einer Query geladen werden.
+            en: Renders a select list whose options are loaded from a query.
+            </short>
             <param name="id">
             de: Gibt die Id des Querys, der die Optionen bereithält, in folgender Form an: endpoint-id@query-id
             en: Specifies the ID of the query that provides the options in the following format: endpoint-id@query-id
@@ -706,6 +876,10 @@
             de: Erstellt eine HTML-Auswahlliste (Select) für ein Formular, deren Optionen aus einer Abfrage ODER einer Liste geladen werden.
             en: Creates an HTML select dropdown for a form, with options loaded from a query OR a list.
             </summary>
+            <short>
+            de: Rendert eine Auswahlliste für ein Formularfeld aus einer Query oder Liste.
+            en: Renders a select list for a form field from a query or a list.
+            </short>
             <param name="record">
             de: DataLinq-Datensatz, aus dem der vorausgewählte Wert geholt wird, falls der Datensatz leer (null) ist, wird keine Vorauswahl getroffen.
             en: DataLinq record from which the default selected value will be retrieved. If the record is null, no default selection will be made.
@@ -738,6 +912,10 @@
             de: Erstellt HTML-Radiobuttons für ein Formular, deren Optionen aus einer Abfrage ODER einer Liste geladen werden.
             en: Creates HTML radio buttons for a form, with options loaded from a query OR a list.
             </summary>
+            <short>
+            de: Rendert Radiobuttons für ein Formularfeld aus einer Query oder Liste.
+            en: Renders radio buttons for a form field from a query or a list.
+            </short>
             <param name="record">
             de: DataLinq-Datensatz, aus dem der vorausgewählte Wert geholt wird, falls der Datensatz leer (null) ist, wird keine Vorauswahl getroffen.
             en: DataLinq record from which the default selected value will be retrieved. If the record is null, no default selection will be made.
@@ -770,6 +948,10 @@
             de: Erstellt ein HTML-Textfeld für ein Formular.
             en: Creates an HTML text field for a form.
             </summary>
+            <short>
+            de: Rendert ein Text- oder Datumsfeld für ein Formular.
+            en: Renders a text or date input field for a form.
+            </short>
             <param name="record">
             de: DataLinq-Datensatz, aus dem der vorausgewählte Wert geholt wird, falls der Datensatz leer (null) ist, wird keine Vorauswahl getroffen.
             en: DataLinq record from which the default selected value will be retrieved. If the record is null, no default selection will be made.
@@ -779,7 +961,7 @@
             en: The name (attribute) of the form element.
             </param>
             <param name="htmlAttributes">
-            de: Ein anonymes Objekt mit HTML-Attributen für das Formular-Element; auch reguläre Ausdrücke zum Überprüfen sind möglich., bspw. ((new { style="width:300px" @class="meine-klasse",
+            de: Ein anonymes Objekt mit HTML-Attributen für das Formular-Element; auch reguläre Ausdrücke zum Überprüfen sind möglich, bspw. ((new { style="width:300px" @class="meine-klasse",
             required="required", pattern="[A-Za-z]{3}" }))
             en: An anonymous object with HTML attributes for the form element; regular expressions for validation are also possible, e.g., ((new { style="width:300px" @class="my-class",
             required="required", pattern="[A-Za-z]{3}" }))
@@ -799,16 +981,20 @@
         </member>
         <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.CheckboxFor(System.Object,System.String,System.Object,System.Object)">
             <summary>
-            de: Erstellt ein HTML-Checkbox für ein Formular.
+            de: Erstellt eine HTML-Checkbox für ein Formular.
             en: Creates an HTML checkbox for a form.
             </summary>
+            <short>
+            de: Rendert eine Checkbox für ein Formular.
+            en: Renders a checkbox for a form.
+            </short>
             <param name="record">
             de: DataLinq-Datensatz, aus dem der vorausgewählte Wert geholt wird, falls der Datensatz leer (null) ist, wird keine Vorauswahl getroffen.
             en: DataLinq record from which the default selected value will be retrieved. If the record is null, no default selection will be made.
             </param>
             <param name="name">
-            de: Name (Attribut) des Formular-Elements."
-            en: The name (attribute) of the form element."
+            de: Name (Attribut) des Formular-Elements.
+            en: The name (attribute) of the form element.
             </param>
             <param name="htmlAttributes">
             de: Ein anonymes Objekt mit HTML-Attributen für das Formular-Element, bspw. ((new { style="width:300px" @class="meine-klasse" }))
@@ -819,7 +1005,7 @@
             en: If no value exists in the record (null or empty string), a default value can be set for the pre-selection.
             </param>
             <returns>
-            de: Ein HTML-Checkbox für ein Formular.
+            de: Eine HTML-Checkbox für ein Formular.
             en: An HTML checkbox for a form.
             </returns>
         </member>
@@ -828,6 +1014,10 @@
             de: Erstellt eine HTML-Textarea (Textfeld für mehrzeilige Eingaben) für ein Formular.
             en: Creates an HTML textarea (text field for multiline input) for a form.
             </summary>
+            <short>
+            de: Rendert ein mehrzeiliges Textfeld (Textarea) für ein Formular.
+            en: Renders a multiline text area for a form.
+            </short>
             <param name="record">
             de: DataLinq-Datensatz, aus dem der vorausgewählte Wert geholt wird, falls der Datensatz leer (null) ist, wird keine Vorauswahl getroffen.
             en: DataLinq record from which the default selected value will be retrieved. If the record is null, no default selection will be made.
@@ -854,6 +1044,10 @@
             de: Erstellt ein verstecktes HTML-Feld für ein Formular.
             en: Creates a hidden HTML field for a form.
             </summary>
+            <short>
+            de: Rendert ein verstecktes Feld für ein Formular.
+            en: Renders a hidden field for a form.
+            </short>
             <param name="record">
             de: DataLinq-Datensatz, aus dem der vorausgewählte Wert geholt wird, falls der Datensatz leer (null) ist, wird keine Vorauswahl getroffen.
             en: DataLinq record from which the default selected value will be retrieved. If the record is null, no default selection will be made.
@@ -880,6 +1074,10 @@
             de: Erstellt ein Label für eine Formular-Eingabe-Element.
             en: Creates a label for a form input element.
             </summary>
+            <short>
+            de: Rendert ein Label für ein Formularfeld.
+            en: Renders a label for a form field.
+            </short>
             <param name="label">
             de: Label/Text, der angezeigt werden soll.
             en: The label/text to be displayed.
@@ -906,12 +1104,16 @@
             de: Erstellt ein HTML DIV-Element, das die Anzahl der Datensätze anzeigt.
             en: Creates an HTML DIV element that displays the number of records.
             </summary>
+            <short>
+            de: Rendert ein Element, das die Anzahl der Records anzeigt.
+            en: Renders an element that displays the number of records.
+            </short>
             <param name="records">
             de: DataLinq-Datensätze, die gezählt werden sollen. Diese könnten auch durch eine C#-LINQ-Bedingung eingeschränkt sein.
-            en: DataLinq records to be counted. These may also be restricted by a C# LINQ condition."
+            en: DataLinq records to be counted. These may also be restricted by a C# LINQ condition.
             </param>
             <param name="label">
-            de: Der Text, der über der Zahl anzeigt werden soll, bspw. "Anzahl"
+            de: Der Text, der über der Zahl angezeigt werden soll, bspw. "Anzahl".
             en: The text to be displayed above the number, e.g., "Count".
             </param>
             <param name="htmlAttributes">
@@ -928,6 +1130,10 @@
             de: Gibt ein dynamisches Objekt in einer JavaScript-Variablen aus. Das Objekt wird zuvor in JSON serialisiert und als String in jQuery.parseJSON eingebettet, damit es direkt in JavaScript genutzt werden kann.
             en: Outputs a dynamic object into a JavaScript variable. The object is first serialized to JSON and embedded as a string inside jQuery.parseJSON so it can be used directly in JavaScript.
             </summary>
+            <short>
+            de: Gibt ein Objekt als JSON in einer JavaScript-Variable aus.
+            en: Outputs an object as JSON in a JavaScript variable.
+            </short>
             <param name="record">
             de: Das dynamische Objekt das in der JavaScript-Variable ausgegeben werden sollen. Kann z.B. eine Liste von ExpandoObjects oder anonymen Typen sein.
             en: The dynamic object to output in the JavaScript variable. Can be a list of ExpandoObjects or anonymous types.
@@ -942,6 +1148,10 @@
             de: Gruppiert Datensätze auf Basis eines Feldes und gibt dazugehörige Gruppengröße (d.h. Anzahl der Datensätze in der Gruppe) in einer JavaScript-Variablen im JSON-Format aus.
             en: Groups records based on a field and outputs the corresponding group size (i.e., number of records in the group) in a JavaScript variable in JSON format.
             </summary>
+            <short>
+            de: Gruppiert Records nach einem Feld und gibt die Anzahl je Gruppe als JS-Variable aus.
+            en: Groups records by a field and outputs the count per group as a JS variable.
+            </short>
             <param name="records">
             de: DataLinq-Datensätze, die gezählt werden sollen. Diese könnten auch durch eine C#-LINQ-Bedingung eingeschränkt sein.
             en: DataLinq records to be counted. These may also be restricted by a C# LINQ condition.
@@ -972,6 +1182,10 @@
             de: Gruppiert Datensätze auf Basis eines Feldes und erzeugt eine JavaScript-Variable im JSON-Format für Diagramme.
             en: Groups records based on a field and generates a JavaScript variable in JSON format for charts.
             </summary>
+            <short>
+            de: Gruppiert Records und gibt abgeleitete Werte (Summe, Mittel …) als JS-Variable aus.
+            en: Groups records and outputs derived values (sum, mean, …) as a JS variable.
+            </short>
             <param name="records">
             de: DataLinq-Datensätze, die gezählt werden sollen. Diese könnten auch durch eine C#-LINQ-Bedingung eingeschränkt sein.
             en: DataLinq records to be counted. These may also be restricted by a C# LINQ condition.
@@ -993,12 +1207,12 @@
             en: Field name in the DataLinq object that contains the values.
             </param>
             <param name="statType">
-            de: Art, nach der das Wert-Feld abgeleitet werden soll. ((""StatType.Sum", "StatType.Min", "StatType.Max", "StatType.Mean",  "StatType.Count"))
+            de: Art, nach der das Wert-Feld abgeleitet werden soll. (("StatType.Sum", "StatType.Min", "StatType.Max", "StatType.Mean",  "StatType.Count"))
             en: The type by which the value field should be derived. (("StatType.Sum", "StatType.Min", "StatType.Max", "StatType.Mean",  "StatType.Count"))
             </param>
             <param name="orderField">
             de: Art, nach der das Objekt sortiert werden soll. Es kann auf- und absteigend nach dem Gruppennamen (("OrderField.NameAsc", "OrderField.NameDesc")) oder nach Gruppengröße (("OrderField.ValueAsc", "OrderField.ValueDesc")) sortiert werden.
-            en: The way in which the object should be sorted. It can be sorted ascending or descending by group name (("OrderField.NameAsc", "OrderField.NameDesc")) or by group size (("OrderField.ValueAsc", "OrderField.ValueDesc"))
+            en: The way in which the object should be sorted. It can be sorted ascending or descending by group name (("OrderField.NameAsc", "OrderField.NameDesc")) or by group size (("OrderField.ValueAsc", "OrderField.ValueDesc")).
             </param>
             <returns>
             de: Gibt eine JavaScript-Variable im JSON-Format zurück, die die gruppierten und abgeleiteten Werte enthält, geeignet für Diagramme.
@@ -1010,6 +1224,10 @@
             de: Gruppiert Datensätze nach Zeitintervallen und gibt dazugehörige Gruppengröße (d.h. Anzahl der Datensätze in der Gruppe) in einer JavaScript Variable im JSON-Format aus. Zusätzlich kann nach einem weiteren Feld gruppiert werden.
             en: Groups records by time intervals and outputs the group size (i.e., the number of records in the group) in a JavaScript variable in JSON format. Additionally, grouping can be done by another field.
             </summary>
+            <short>
+            de: Gruppiert Records nach Zeitintervallen und gibt die Anzahl als JS-Variable aus.
+            en: Groups records by time intervals and outputs the counts as a JS variable.
+            </short>
             <param name="records">
             de: Datalinq-Datensätze, die gezählt werden sollen. Diese könnten auch durch eine C#-LINQ-Bedingung eingeschränkt sein.
             en: Datalinq records to be counted. These can also be restricted by a C# LINQ condition.
@@ -1036,7 +1254,7 @@
             </param>
             <param name="orderField">
             de: Art, nach der das Objekt sortiert werden soll. Es kann auf- und absteigend nach dem Gruppennamen (("OrderField.NameAsc", "OrderField.NameDesc")) oder nach Gruppengröße (("OrderField.ValueAsc", "OrderField.ValueDesc")) sortiert werden.
-            en: The type of sorting to be applied to the object. It can be sorted ascending or descending by group name (("OrderField.NameAsc", "OrderField.NameDesc")) or by group size (("OrderField.ValueAsc", "OrderField.ValueDesc"))
+            en: The type of sorting to be applied to the object. It can be sorted ascending or descending by group name (("OrderField.NameAsc", "OrderField.NameDesc")) or by group size (("OrderField.ValueAsc", "OrderField.ValueDesc")).
             </param>
             <returns>
             de: Gibt eine JavaScript-Variable im JSON-Format zurück, die die gruppierten Datensätze und ihre Anzahl enthält.
@@ -1048,6 +1266,10 @@
             de: Gibt eine Zeitreihe in einer JavaScript Variable im JSON-Format aus. Zusätzlich kann nach einem weiteren Feld gruppiert werden.
             en: Outputs a time series in a JavaScript variable in JSON format. Additionally, it can be grouped by another field.
             </summary>
+            <short>
+            de: Gibt eine Zeitreihe aus den Records als JavaScript-Variable aus.
+            en: Outputs a time series from the records as a JavaScript variable.
+            </short>
             <param name="records">
             de: DataLinq-Datensätze, die gezählt werden sollen. Diese könnten auch durch eine C#-LINQ-Bedingung eingeschränkt sein.
             en: DataLinq records to be counted, which could also be filtered by a C# LINQ condition.
@@ -1057,7 +1279,7 @@
             en: Name of the JavaScript object to be output.
             </param>
             <param name="datetimeField">
-            de: Feldname im DataLinq-Objekt, dass den Zeitstempel enthält (DateTime).
+            de: Feldname im DataLinq-Objekt, das den Zeitstempel enthält (DateTime).
             en: Field name in the DataLinq object that contains the timestamp (DateTime).
             </param>
             <param name="valueField">
@@ -1078,9 +1300,13 @@
             de: Erstellt ein Diagramm mit unterschiedlichen Typen, das auf einem JSON-Objekt im Javascript-Code basiert.
             en: Creates a chart with different types based on a JSON object in the JavaScript code.
             </summary>
+            <short>
+            de: Rendert ein Diagramm (Balken, Torte, Doughnut, Linie) aus einer JS-Variable.
+            en: Renders a chart (bar, pie, doughnut, line) from a JS variable.
+            </short>
             <param name="chartType">
-            de: Diagrammtyp als Enumeration, hier sind Balken-(Bar), Torten-(Pie), Doughnut oder Linien(Line) als Typ möglich, bspw. ChartType.Bar
-            en: Chart type as an enumeration, here bar (Bar), pie (Pie), doughnut, or line (Line) are possible types, e.g. ChartType.Bar
+            de: Diagrammtyp als Enumeration, hier sind Balken-(Bar), Torten-(Pie), Doughnut oder Linien(Line) als Typ möglich, bspw. ChartType.Bar.
+            en: Chart type as an enumeration, here bar (Bar), pie (Pie), doughnut, or line (Line) are possible types, e.g. ChartType.Bar.
             </param>
             <param name="jsValueVariable">
             de: Name der Javascript-Variable, die das JSON-Datenobjekt enthält. Das JSON-Objekt könnte bspw. von der Methode "StatisticsGroupBy" oder "StatisticsGroupByTime" stammen und muss folgende Struktur haben:
@@ -1097,14 +1323,14 @@
             en: An anonymous object with HTML attributes for the button, e.g. ((new { style="width:300px" @class="my-class" } ))
             </param>
             <param name="chartColorRGB">
-            de: Farben, die im Diagramm verwendet werden sollen als R,G,B-String, bspw. ((new string[] {""0,155,20"", ""160,0,25""} ))
-            en: Colors to be used in the chart as R,G,B string, e.g. ((new string[] {""0,155,20"", ""160,0,25""} ))
+            de: Farben, die im Diagramm verwendet werden sollen als R,G,B-String, bspw. ((new string[] {"0,155,20", "160,0,25"} ))
+            en: Colors to be used in the chart as R,G,B string, e.g. ((new string[] {"0,155,20", "160,0,25"} ))
             </param>
             <param name="jsDatasetVariable">
             de: Name der Javascript-Variable, die als JSON-Objekt Einstellungen zur Darstellung der Datensätze enthält. Je nach Diagrammtyp sind unterschiedliche Einstellungen möglich, siehe dazu http://www.chartjs.org/docs/latest/charts/ => Charttypen => Dataset Properties.
             en: Name of the JavaScript variable containing JSON settings for dataset representation. Depending on the chart type, different settings are possible, see http://www.chartjs.org/docs/latest/charts/ => Chart types => Dataset Properties.
             </param>
-            /// <param name="locale">
+            <param name="locale">
             de: Legt das Zahlenformat für Achsen und Tooltips fest. Mögliche Werte: ChartLocale.None (keine Formatierung), ChartLocale.DE (deutsches Format mit Punkt als Tausendertrennzeichen), ChartLocale.US (US-Format mit Komma als Tausendertrennzeichen).
             en: Specifies number formatting for axes and tooltips. Possible values: ChartLocale.None (no formatting), ChartLocale.DE (German format using dot as thousands separator), ChartLocale.US (US format using comma as thousands separator).
             </param>
@@ -1118,17 +1344,21 @@
             de: Bei Hover über einen Datensatz wird ein Symbol zum Kopieren angezeigt.
             en: A copy icon is displayed when hovering over a data entry.
             </summary>
+            <short>
+            de: Rendert einen Wert mit einem Symbol zum Kopieren in die Zwischenablage.
+            en: Renders a value with an icon to copy it to the clipboard.
+            </short>
             <param name="copyValue">
             de: Wert, der kopiert werden soll.
             en: Value to be copied.
             </param>
             <param name="copyBaseText">
-            de: Text, zu sehen sein soll, kann auch Leerstring sein und damit nichts beinhalten. Wenn kein Wert übergeben wird, wird der Wert des CopyValues herangezogen.
+            de: Text, der zu sehen sein soll, kann auch Leerstring sein und damit nichts beinhalten. Wenn kein Wert übergeben wird, wird der Wert des CopyValues herangezogen.
             en: Text to be displayed, can also be an empty string and thus display nothing. If no value is passed, the value of copyValue is used.
             </param>
             <param name="htmlAttributes">
             de: Ein anonymes Objekt mit HTML-Attributen für diesen Button ((z.B.: new { style="width:300px" @class="meine-klasse" } ))
-            en: An anonymous object with HTML attributes for this button (e.g. new { style="width:300px" @class="my-class" } )
+            en: An anonymous object with HTML attributes for this button ((e.g. new { style="width:300px" @class="my-class" } ))
             </param>
             <returns>
             de: Gibt HTML-Code für einen Button zum Kopieren zurück.
@@ -1140,16 +1370,20 @@
             de: Liefert einen Skalarwert einer Abfrage zurück und gibt das Ergebnis als Inhalt eines HTML-Elementes aus.
             en: Returns a scalar value from a query and outputs the result as the content of an HTML element.
             </summary>
+            <short>
+            de: Rendert ein HTML-Element mit einem Skalarwert aus einer Query.
+            en: Renders an HTML element containing a scalar value from a query.
+            </short>
             <param name="htmlAttributes">
             de: Ein anonymes Objekt mit HTML-Attributen für dieses Element (z.B.: new { style="width:300px" @class="meine-klasse" }).
             en: An anonymous object with HTML attributes for this element (e.g., new { style="width:300px" @class="my-class" }).
             </param>
             <param name="source">
-            de: Datenquelle der Abfrage, eine Abfrage-URL die einen Wert liefert bspw. (( new { source="endpoint-id@query-id?id=2", nameField="NAME" })
-            en: Data source for the query, a query URL that returns a value, e.g., (( new { source="endpoint-id@query-id?id=2", nameField="NAME" }) 
+            de: Datenquelle der Abfrage, eine Abfrage-URL die einen Wert liefert bspw. (( new { source="endpoint-id@query-id?id=2", nameField="NAME" } ))
+            en: Data source for the query, a query URL that returns a value, e.g., (( new { source="endpoint-id@query-id?id=2", nameField="NAME" } ))
             </param>
             <param name="htmlTag">
-            de: Art des HTML-Elements, dass erzeugt wird.
+            de: Art des HTML-Elements, das erzeugt wird.
             en: Type of the HTML element to be created.
             </param>
             <param name="defaultValue">
@@ -1166,6 +1400,10 @@
             de: Kodiert die Werte eines Objektes, sodass sie URL-tauglich sind.
             en: Encodes the values of an object so that they are URL-safe.
             </summary>
+            <short>
+            de: Liefert die URL-kodierten Werte eines Objekts.
+            en: Returns the URL-encoded values of an object.
+            </short>
             <param name="parameter">
             de: Das Objekt, dessen Werte URL-kodiert werden sollen.
             en: The object whose values should be URL encoded.
@@ -1180,276 +1418,424 @@
             de: Erstellt eine Schaltfläche, mit der alle DOM-Elemente mit der Klasse "responsive" sichtbar geschaltet werden.
             en: Creates a button that makes all DOM elements with the "responsive" class visible.
             </summary>
+            <short>
+            de: Rendert einen Button, der Elemente mit der Klasse "responsive" einblendet.
+            en: Renders a button that shows all elements with the class "responsive".
+            </short>
             <returns>
             de: Gibt eine Schaltfläche zurück, die beim Klicken alle DOM-Elemente mit der Klasse "responsive" sichtbar schaltet.
             en: Returns a button that, when clicked, makes all DOM elements with the "responsive" class visible.
             </returns>
         </member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqHelper.BeginPdfReport(E.DataLinq.Web.Models.Razor.PageNumberOptions,E.DataLinq.Web.Razor.PdfQuality,System.Boolean,System.String)">
-			<summary>
-				de: Startet einen PDF-Bericht und gibt den öffnenden HTML-Container zurück.
-				en: Starts a PDF report and returns the opening HTML container.
-			</summary>
-			<param name="pageNumberOptions">
-				de: Optionen für die Seitennummerierung (z.B. Position, Typ, übersprungene Seiten). Standard ist null.
-				en: Options for page numbering (e.g. position, type, skipped pages). Default is null.
-			</param>
-			<param name="quality">
-				de: Die Qualitätsstufe des erzeugten PDFs. Standard ist PdfQuality.High.
-				en: The quality level of the generated PDF. Default is PdfQuality.High.
-			</param>
-			<param name="download_button">
-				de: Gibt an, ob ein Download-Button angezeigt werden soll. Standard ist false.
-				en: Indicates whether a download button should be displayed. Default is false.
-			</param>
-			<param name="fileName">
-				de: Der Dateiname des generierten PDFs (ohne Dateiendung). Standard ist "dataLinqPdfReport".
-				en: The file name of the generated PDF (without file extension). Default is "dataLinqPdfReport".
-			</param>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem öffnenden Container des PDF-Berichts zurück.
-				en: Returns a raw HTML object with the opening container of the PDF report.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqHelper.EndPdfReport">
-			<summary>
-				de: Beendet den PDF-Bericht und schließt den zugehörigen HTML-Container.
-				en: Ends the PDF report and closes the associated HTML container.
-			</summary>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem schließenden Container des PDF-Berichts zurück.
-				en: Returns a raw HTML object with the closing container of the PDF report.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqHelper.NewPage(E.DataLinq.Web.Models.Razor.PageTemplateOptions,E.DataLinq.Web.Models.Razor.DynamicTableOptions,E.DataLinq.Web.Razor.PaperSize,System.Boolean)">
-			<summary>
-				de: Öffnet eine neue Seite im PDF-Bericht mit optionalen Vorlagen- und Tabellenoptionen.
-				en: Opens a new page in the PDF report with optional template and table options.
-			</summary>
-			<param name="pageTemplateOptions">
-				de: Optionen für die Seitenvorlage (z.B. Vorlagen-ID). Standard ist null.
-				en: Options for the page template (e.g. template ID). Default is null.
-			</param>
-			<param name="dynamicTableOptions">
-				de: Optionen für dynamische Tabellen auf der Seite (z.B. dynamische Ränder). Standard ist null.
-				en: Options for dynamic tables on the page (e.g. dynamic margins). Default is null.
-			</param>
-			<param name="paperSize">
-				de: Das Papierformat der Seite (z.B. A4, A3). Standard ist PaperSize.A4.
-				en: The paper size of the page (e.g. A4, A3). Default is PaperSize.A4.
-			</param>
-			<param name="landscape">
-				de: Gibt an, ob die Seite im Querformat dargestellt werden soll. Standard ist false.
-				en: Indicates whether the page should be displayed in landscape orientation. Default is false.
-			</param>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem öffnenden Container der neuen PDF-Seite zurück.
-				en: Returns a raw HTML object with the opening container of the new PDF page.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqHelper.EndPage">
-			<summary>
-				de: Schließt die aktuelle Seite im PDF-Bericht.
-				en: Closes the current page in the PDF report.
-			</summary>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit den schließenden Containern der aktuellen Seite zurück.
-				en: Returns a raw HTML object with the closing containers of the current page.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqHelper.PrintPdfButton(System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
-			<summary>
-				de: Rendert einen Button, der das stille Herunterladen eines PDF-Berichts auslöst.
-				en: Renders a button that triggers the silent download of a PDF report.
-			</summary>
-			<param name="id">
-				de: Die ID des DataLinq-Endpunkts, dessen PDF heruntergeladen werden soll.
-				en: The ID of the DataLinq endpoint whose PDF should be downloaded.
-			</param>
-			<param name="buttonText">
-				de: Der anzuzeigende Text auf dem Button. Standard ist "Print".
-				en: The text to display on the button. Default is "Print".
-			</param>
-			<param name="parameters">
-				de: Optionale Query-Parameter, die beim PDF-Download mitgesendet werden. Standard ist null.
-				en: Optional query parameters to be sent with the PDF download. Default is null.
-			</param>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem gerenderten Download-Button zurück.
-				en: Returns a raw HTML object with the rendered download button.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqHelper.NewPdfElement(System.Double,System.Double)">
-			<summary>
-				de: Öffnet ein neues positionierbares PDF-Element innerhalb einer Seite.
-				en: Opens a new positionable PDF element within a page.
-			</summary>
-			<param name="x">
-				de: Die horizontale Verschiebung des Elements in Pixeln. Standard ist 0.
-				en: The horizontal offset of the element in pixels. Default is 0.
-			</param>
-			<param name="y">
-				de: Die vertikale Verschiebung des Elements in Pixeln. Standard ist 0.
-				en: The vertical offset of the element in pixels. Default is 0.
-			</param>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem öffnenden Container des PDF-Elements zurück.
-				en: Returns a raw HTML object with the opening container of the PDF element.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqHelper.EndPdfElement">
-			<summary>
-				de: Schließt das aktuelle PDF-Element.
-				en: Closes the current PDF element.
-			</summary>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem schließenden Container des PDF-Elements zurück.
-				en: Returns a raw HTML object with the closing container of the PDF element.
-			</returns>
-		</member>
-		<member name="T:E.DataLinq.Web.Razor.DataLinqPdfHelper">
-			<summary>
-				de: Die Klasse ist eine Hilfsklasse für PDF-Berichte, die innerhalb der Razor-Umgebung von DataLinq genutzt werden kann. Der Zugriff erfolgt über den globalen Namen DataLinqPdfHelper bzw. der Kurzform PDF.
-				en: This class is a helper class for PDF reports that can be used within the Razor environment of DataLinq. It is accessed through the global name DataLinqPdfHelper or the shorthand PDF. The methods in this class allow building multi-page PDF reports within a DataLinq view, including page layout, elements, and print/download buttons.
-			</summary>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.BeginPdfReport(E.DataLinq.Web.Models.Razor.PageNumberOptions,E.DataLinq.Web.Razor.PdfQuality,System.Boolean,System.String)">
-			<summary>
-				de: Startet einen PDF-Bericht und gibt den öffnenden HTML-Container zurück.
-				en: Starts a PDF report and returns the opening HTML container.
-			</summary>
-			<param name="pageNumberOptions">
-				de: Optionen für die Seitennummerierung (z.B. Position, Typ, übersprungene Seiten). Standard ist null.
-				en: Options for page numbering (e.g. position, type, skipped pages). Default is null.
-			</param>
-			<param name="quality">
-				de: Die Qualitätsstufe des erzeugten PDFs. Standard ist PdfQuality.High.
-				en: The quality level of the generated PDF. Default is PdfQuality.High.
-			</param>
-			<param name="download_button">
-				de: Gibt an, ob ein Download-Button angezeigt werden soll. Standard ist false.
-				en: Indicates whether a download button should be displayed. Default is false.
-			</param>
-			<param name="fileName">
-				de: Der Dateiname des generierten PDFs (ohne Dateiendung). Standard ist "dataLinqPdfReport".
-				en: The file name of the generated PDF (without file extension). Default is "dataLinqPdfReport".
-			</param>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem öffnenden Container des PDF-Berichts zurück.
-				en: Returns a raw HTML object with the opening container of the PDF report.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.EndPdfReport">
-			<summary>
-				de: Beendet den PDF-Bericht und schließt den zugehörigen HTML-Container.
-				en: Ends the PDF report and closes the associated HTML container.
-			</summary>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem schließenden Container des PDF-Berichts zurück.
-				en: Returns a raw HTML object with the closing container of the PDF report.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.NewPage(E.DataLinq.Web.Models.Razor.PageTemplateOptions,E.DataLinq.Web.Models.Razor.DynamicTableOptions,E.DataLinq.Web.Razor.PaperSize,System.Boolean)">
-			<summary>
-				de: Öffnet eine neue Seite im PDF-Bericht mit optionalen Vorlagen- und Tabellenoptionen.
-				en: Opens a new page in the PDF report with optional template and table options.
-			</summary>
-			<param name="pageTemplateOptions">
-				de: Optionen für die Seitenvorlage (z.B. Vorlagen-ID). Standard ist null.
-				en: Options for the page template (e.g. template ID). Default is null.
-			</param>
-			<param name="dynamicTableOptions">
-				de: Optionen für dynamische Tabellen auf der Seite (z.B. dynamische Ränder). Standard ist null.
-				en: Options for dynamic tables on the page (e.g. dynamic margins). Default is null.
-			</param>
-			<param name="paperSize">
-				de: Das Papierformat der Seite (z.B. A4, A3). Standard ist PaperSize.A4.
-				en: The paper size of the page (e.g. A4, A3). Default is PaperSize.A4.
-			</param>
-			<param name="landscape">
-				de: Gibt an, ob die Seite im Querformat dargestellt werden soll. Standard ist false.
-				en: Indicates whether the page should be displayed in landscape orientation. Default is false.
-			</param>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem öffnenden Container der neuen PDF-Seite zurück.
-				en: Returns a raw HTML object with the opening container of the new PDF page.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.EndPage">
-			<summary>
-				de: Schließt die aktuelle Seite im PDF-Bericht.
-				en: Closes the current page in the PDF report.
-			</summary>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit den schließenden Containern der aktuellen Seite zurück.
-				en: Returns a raw HTML object with the closing containers of the current page.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.PrintPdfButton(System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
-			<summary>
-				de: Rendert einen Button, der das stille Herunterladen eines PDF-Berichts auslöst.
-				en: Renders a button that triggers the silent download of a PDF report.
-			</summary>
-			<param name="id">
-				de: Die ID des DataLinq-Endpunkts, dessen PDF heruntergeladen werden soll.
-				en: The ID of the DataLinq endpoint whose PDF should be downloaded.
-			</param>
-			<param name="buttonText">
-				de: Der anzuzeigende Text auf dem Button. Standard ist "Print".
-				en: The text to display on the button. Default is "Print".
-			</param>
-			<param name="parameters">
-				de: Optionale Query-Parameter, die beim PDF-Download mitgesendet werden. Standard ist null.
-				en: Optional query parameters to be sent with the PDF download. Default is null.
-			</param>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem gerenderten Download-Button zurück.
-				en: Returns a raw HTML object with the rendered download button.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.NewPdfElement(System.Double,System.Double)">
-			<summary>
-				de: Öffnet ein neues positionierbares PDF-Element innerhalb einer Seite.
-				en: Opens a new positionable PDF element within a page.
-			</summary>
-			<param name="x">
-				de: Die horizontale Verschiebung des Elements in Pixeln. Standard ist 0.
-				en: The horizontal offset of the element in pixels. Default is 0.
-			</param>
-			<param name="y">
-				de: Die vertikale Verschiebung des Elements in Pixeln. Standard ist 0.
-				en: The vertical offset of the element in pixels. Default is 0.
-			</param>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem öffnenden Container des PDF-Elements zurück.
-				en: Returns a raw HTML object with the opening container of the PDF element.
-			</returns>
-		</member>
-		<member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.EndPdfElement">
-			<summary>
-				de: Schließt das aktuelle PDF-Element.
-				en: Closes the current PDF element.
-			</summary>
-			<returns>
-				de: Gibt ein rohes HTML-Objekt mit dem schließenden Container des PDF-Elements zurück.
-				en: Returns a raw HTML object with the closing container of the PDF element.
-			</returns>
-		</member>
-        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.GetCurrentUsername">
+        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.GetAgsImage(E.DataLinq.Web.Razor.AgsServiceType,System.String,System.String,System.Object,System.Object)">
+            <summary>
+            de: Ruft ein ArcGIS Server Bild ab und gibt es als HTML img-Element mit der angegebenen Größe zurück. Der Diensttyp bestimmt, ob ein MapServer- oder ImageServer-Endpunkt aufgerufen wird.
+            en: Retrieves an ArcGIS Server image and returns it as an HTML img element with the specified size. The service type determines whether a MapServer or ImageServer endpoint is called. 
+            </summary>
+            <short>
+            de: Lädt ein Bild von einem ArcGIS Server und rendert es als img-Element.
+            en: Loads an image from an ArcGIS Server and renders it as an img element.
+            </short>
+            <param name="serviceType">
+            de: Der Diensttyp, der bestimmt, ob ein MapServer- oder ImageServer-Endpunkt in der URL verwendet wird.
+            en: The service type that determines whether a MapServer or ImageServer endpoint is used in the URL.
+            </param>
+            <param name="serverKey">
+            de: Der Schlüssel des ArcGIS Servers, der zur Auflösung der Basis-URL des Dienstes verwendet wird.
+            en: The key of the ArcGIS Server used to resolve the base URL of the service.
+            </param>
+            <param name="serviceName">
+            de: Der Name (Pfad) des ArcGIS Dienstes, der abgerufen werden soll.
+            en: The name (path) of the ArcGIS service to be retrieved.
+            </param>
+            <param name="parameters">
+            de: Ein dynamisches Objekt mit beliebigen Key-Value-Paaren, die an die URL angehängt werden. size wird für die Größe des img-Elements verwendet. Alle weiteren Parameter (z.B. bbox, format, transparent, layers, show) werden als Query-Parameter übergeben.
+            en: A dynamic object with arbitrary key-value pairs appended to the URL. size is used for the img element size. All other parameters (e.g., bbox, format, transparent, layers, show) are passed as query parameters.
+            </param>
+            <param name="htmlAttributes">
+            de: Ein optionales Objekt mit HTML-Attributen, die dem img-Element hinzugefügt werden.
+            en: An optional object containing HTML attributes to be added to the img element.
+            </param>
+            <returns>
+            de: Gibt das abgerufene Bild als HTML img-Element zurück.
+            en: Returns the retrieved image as an HTML img element.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.GetImage(System.String,System.String,System.Object,System.Object)">
+            <summary>
+            de: Ruft ein öffentlich zugängliches Bild von einem beliebigen Server ab und gibt es als HTML img-Element zurück. Die Basis-URL wird direkt übergeben und nicht aufgelöst. Um die URL nicht direkt anzugeben, kann sie im Razor-Code über GetSecret oder GetConstant aufgelöst werden. Es erfolgt keine Authentifizierung (nur für öffentliche Bilder). Antworten, die kein Bild sind, werden blockiert. Die Methode ist gegen SSRF abgesichert.
+            en: Retrieves a publicly accessible image from an arbitrary server and returns it as an HTML img element. The base URL is passed directly and is not resolved. To avoid specifying the URL directly, resolve it in Razor code via GetSecret or GetConstant. No authentication is performed (public images only). Non-image responses are blocked. The method is hardened against SSRF.
+            </summary>
+            <short>
+            de: Lädt ein öffentliches Bild von einem Server und rendert es als img-Element.
+            en: Loads a public image from a server and renders it as an img element.
+            </short>
+            <param name="baseUrl">
+            de: Die Basis-URL (Schema und Host) des Servers. Der Wert wird direkt verwendet. Um die URL nicht direkt anzugeben, kann sie über GetSecret oder GetConstant aufgelöst werden.
+            en: The base URL (scheme and host) of the server. The value is used directly. To avoid specifying the URL directly, resolve it via GetSecret or GetConstant.
+            </param>
+            <param name="path">
+            de: Der relative Rest des Pfades, der an die Basis-URL angehängt wird. Absolute URLs, Schema-Angaben, führende Slashes oder Verzeichniswechsel (..) sind nicht erlaubt.
+            en: The relative remainder of the path appended to the base URL. Absolute URLs, scheme specifications, leading slashes, or directory traversal (..) are not allowed.
+            </param>
+            <param name="parameters">
+            de: Ein optionales dynamisches Objekt mit beliebigen Key-Value-Paaren, die als Query-Parameter an die URL angehängt werden.
+            en: An optional dynamic object with arbitrary key-value pairs appended to the URL as query parameters.
+            </param>
+            <param name="htmlAttributes">
+            de: Ein optionales Objekt mit HTML-Attributen, die dem img-Element hinzugefügt werden.
+            en: An optional object containing HTML attributes to be added to the img element.
+            </param>
+            <returns>
+            de: Gibt das abgerufene Bild als HTML img-Element zurück.
+            en: Returns the retrieved image as an HTML img element.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.GetConstant(System.String)">
+            <summary>
+            de: Liest einen Wert (Konstante) aus dem globalen Konstanten-Store (constants.blb) und gibt ihn zurück. Die Werte werden unverschlüsselt gespeichert und können über die DataLinq Code Oberfläche verwaltet werden.
+            en: Reads a value (constant) from the global constants store (constants.blb) and returns it. The values are stored unencrypted and can be managed through the DataLinq Code UI.
+            </summary>
+            <short>
+            de: Liefert den Wert einer Konstante aus dem globalen Konstanten-Store.
+            en: Returns the value of a constant from the global constants store.
+            </short>
+            <param name="key">
+            de: Der Schlüssel (Name) der Konstante, deren Wert zurückgegeben werden soll.
+            en: The key (name) of the constant whose value should be returned.
+            </param>
+            <returns>
+            de: Gibt den Wert der Konstante zurück, falls vorhanden, ansonsten einen leeren String.
+            en: Returns the value of the constant, if available, otherwise an empty string.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.OverlayImages(System.Object[])">
+            <summary>
+            de: Legt mehrere Bild-Elemente (img-Tags) deckungsgleich übereinander, sodass verschiedene PNGs/Bilder als Ebenen gestapelt werden können. Funktioniert auch mit den von GetImage und GetAgsImage (DLH/Security) erzeugten Bildern.
+            en: Overlays multiple image elements (img tags) on top of each other so that different PNGs/images can be layered. Also works with the images produced by the GetImage and GetAgsImage (DLH/Security) methods.
+            </summary>
+            <short>
+            de: Rendert mehrere Bilder deckungsgleich übereinander als Ebenen.
+            en: Renders multiple images stacked on top of each other as layers.
+            </short>
+            <param name="images">
+            de: Eine beliebige Anzahl von Bildern, die übereinander gelegt werden. Jedes Element kann ein von den DLH- oder Security-Bildmethoden zurückgegebenes img-Element oder ein beliebiger HTML/img-String sein. Das erste Bild bestimmt die Größe des Containers, alle weiteren werden deckungsgleich darüber positioniert.
+            en: An arbitrary number of images to be stacked. Each element can be an img element returned by the DLH or Security image methods, or any HTML/img string. The first image determines the container size, all following images are positioned congruently on top of it.
+            </param>
+            <returns>
+            de: Gibt einen Container zurück, in dem die übergebenen Bilder als Ebenen übereinander liegen.
+            en: Returns a container in which the supplied images are layered on top of each other.
+            </returns>
+        </member>
+        <member name="T:E.DataLinq.Web.Razor.DataLinqPdfHelper">
+            <summary>
+            de: Die Klasse ist eine Hilfsklasse für PDF-Berichte, die innerhalb der Razor-Umgebung von DataLinq genutzt werden kann. Der Zugriff erfolgt über den globalen Namen DataLinqPdfHelper bzw. der Kurzform PDF.
+            en: This class is a helper class for PDF reports that can be used within the Razor environment of DataLinq. It is accessed through the global name DataLinqPdfHelper or the shorthand PDF.
+            The methods in this class allow building multi-page PDF reports within a DataLinq view, including page layout, elements, and print/download buttons.
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.BeginReport(E.DataLinq.Web.Models.Razor.PageNumberOptions,E.DataLinq.Web.Models.Razor.PageDateTimeOptions,E.DataLinq.Web.Razor.PdfQuality,System.Boolean,System.String)">
+            <summary>
+            de: Startet einen PDF-Bericht und gibt den öffnenden HTML-Container zurück.
+            en: Starts a PDF report and returns the opening HTML container.
+            </summary>
+            <short>
+            de: Startet einen PDF-Bericht und rendert den öffnenden Container.
+            en: Starts a PDF report and renders its opening container.
+            </short>
+            <param name="pageNumberOptions">
+            de: Optionen für die Seitennummerierung (z.B. Position, Typ, übersprungene Seiten). Standard ist null.
+            en: Options for page numbering (e.g. position, type, skipped pages). Default is null.
+            </param>
+            <param name="pageDateTimeOptions">
+            de: Optionen für die Anzeige von Datum und Uhrzeit auf den Seiten (z.B. Position, Format, übersprungene Seiten). Standard ist null.
+            en: Options for displaying date and time on the pages (e.g. position, format, skipped pages). Default is null.
+            </param>
+            <param name="quality">
+            de: Die Qualitätsstufe des erzeugten PDFs. Standard ist PdfQuality.High.
+            en: The quality level of the generated PDF. Default is PdfQuality.High.
+            </param>
+            <param name="download_button">
+            de: Gibt an, ob ein Download-Button angezeigt werden soll. Standard ist false.
+            en: Indicates whether a download button should be displayed. Default is false.
+            </param>
+            <param name="fileName">
+            de: Der Dateiname des generierten PDFs (ohne Dateiendung). Standard ist "dataLinqPdfReport".
+            en: The file name of the generated PDF (without file extension). Default is "dataLinqPdfReport".
+            </param>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem öffnenden Container des PDF-Berichts zurück.
+            en: Returns a raw HTML object with the opening container of the PDF report.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.EndReport">
+            <summary>
+            de: Beendet den PDF-Bericht und schließt den zugehörigen HTML-Container.
+            en: Ends the PDF report and closes the associated HTML container.
+            </summary>
+            <short>
+            de: Beendet den PDF-Bericht und rendert den schließenden Container.
+            en: Ends the PDF report and renders its closing container.
+            </short>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem schließenden Container des PDF-Berichts zurück.
+            en: Returns a raw HTML object with the closing container of the PDF report.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.NewPage(E.DataLinq.Web.Models.Razor.PageTemplateOptions,E.DataLinq.Web.Models.Razor.DynamicTableOptions,E.DataLinq.Web.Razor.PaperSize,System.Boolean)">
+            <summary>
+            de: Öffnet eine neue Seite im PDF-Bericht mit optionalen Vorlagen- und Tabellenoptionen.
+            en: Opens a new page in the PDF report with optional template and table options.
+            </summary>
+            <short>
+            de: Öffnet eine neue Seite im PDF-Bericht mit Format und Vorlagenoptionen.
+            en: Opens a new page in the PDF report with paper size and template options.
+            </short>
+            <param name="pageTemplateOptions">
+            de: Optionen für die Seitenvorlage (z.B. Vorlagen-ID). Standard ist null.
+            en: Options for the page template (e.g. template ID). Default is null.
+            </param>
+            <param name="dynamicTableOptions">
+            de: Optionen für dynamische Tabellen auf der Seite (z.B. dynamische Ränder). Standard ist null.
+            en: Options for dynamic tables on the page (e.g. dynamic margins). Default is null.
+            </param>
+            <param name="paperSize">
+            de: Das Papierformat der Seite (z.B. A4, A3). Standard ist PaperSize.A4.
+            en: The paper size of the page (e.g. A4, A3). Default is PaperSize.A4.
+            </param>
+            <param name="landscape">
+            de: Gibt an, ob die Seite im Querformat dargestellt werden soll. Standard ist false.
+            en: Indicates whether the page should be displayed in landscape orientation. Default is false.
+            </param>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem öffnenden Container der neuen PDF-Seite zurück.
+            en: Returns a raw HTML object with the opening container of the new PDF page.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.EndPage">
+            <summary>
+            de: Schließt die aktuelle Seite im PDF-Bericht.
+            en: Closes the current page in the PDF report.
+            </summary>
+            <short>
+            de: Schließt die aktuelle Seite im PDF-Bericht.
+            en: Closes the current page in the PDF report.
+            </short>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit den schließenden Containern der aktuellen Seite zurück.
+            en: Returns a raw HTML object with the closing containers of the current page.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.PageBreak">
+            <summary>
+            de: Fügt innerhalb einer Seite (zwischen NewPage und EndPage) einen manuellen Seitenumbruch ein.
+            Der gesamte Inhalt unterhalb des Umbruchs wird auf eine neue Seite verschoben. Die neue Seite
+            übernimmt die relevanten Metadaten der übergeordneten Seite (PageTemplateOptions,
+            DynamicTableOptions, Papierformat und Querformat), damit dynamische Tabellen und die
+            automatische Seitenaufteilung weiterhin funktionieren.
+            en: Inserts a manual page break within a page (between NewPage and EndPage). All content below
+            the break is moved onto a new page. The new page inherits the relevant metadata of the parent
+            page (PageTemplateOptions, DynamicTableOptions, paper size and landscape orientation) so that
+            dynamic tables and automatic page splitting keep working.
+            </summary>
+            <short>
+            de: Fügt innerhalb einer Seite einen manuellen Seitenumbruch ein.
+            en: Inserts a manual page break within a page.
+            </short>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem Seitenumbruch-Marker zurück.
+            en: Returns a raw HTML object with the page break marker.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.PrintPdfButton(System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            de: Rendert einen Button, der das stille Herunterladen eines PDF-Berichts auslöst.
+            en: Renders a button that triggers the silent download of a PDF report.
+            </summary>
+            <short>
+            de: Rendert einen Button, der den PDF-Bericht still herunterlädt.
+            en: Renders a button that silently downloads the PDF report.
+            </short>
+            <param name="id">
+            de: Die ID des DataLinq-Endpunkts, dessen PDF heruntergeladen werden soll.
+            en: The ID of the DataLinq endpoint whose PDF should be downloaded.
+            </param>
+            <param name="buttonText">
+            de: Der anzuzeigende Text auf dem Button. Standard ist "Print".
+            en: The text to display on the button. Default is "Print".
+            </param>
+            <param name="parameters">
+            de: Optionale Query-Parameter, die beim PDF-Download mitgesendet werden. Standard ist null.
+            en: Optional query parameters to be sent with the PDF download. Default is null.
+            </param>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem gerenderten Download-Button zurück.
+            en: Returns a raw HTML object with the rendered download button.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.NewDraggable(System.Double,System.Double,System.Int32)">
+            <summary>
+            de: Öffnet ein neues positionierbares PDF-Element innerhalb einer Seite.
+            en: Opens a new positionable PDF element within a page.
+            </summary>
+            <short>
+            de: Öffnet ein positionierbares Element innerhalb einer PDF-Seite.
+            en: Opens a positionable element within a PDF page.
+            </short>
+            <param name="x">
+            de: Die horizontale Verschiebung des Elements in Pixeln. Standard ist 0.
+            en: The horizontal offset of the element in pixels. Default is 0.
+            </param>
+            <param name="y">
+            de: Die vertikale Verschiebung des Elements in Pixeln. Standard ist 0.
+            en: The vertical offset of the element in pixels. Default is 0.
+            </param>
+            <param name="layer">
+            de: Die Ebene des Elements. Elemente mit höherer Ebene werden über Elementen mit niedrigerer Ebene angezeigt. Standard ist 0.
+            en: The layer of the element. Elements on a higher layer are displayed above elements on a lower layer. Default is 0.
+            </param>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem öffnenden Container des PDF-Elements zurück.
+            en: Returns a raw HTML object with the opening container of the PDF element.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.EndDraggable">
+            <summary>
+            de: Schließt das aktuelle PDF-Element.
+            en: Closes the current PDF element.
+            </summary>
+            <short>
+            de: Schließt das aktuelle positionierbare PDF-Element.
+            en: Closes the current positionable PDF element.
+            </short>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem schließenden Container des PDF-Elements zurück.
+            en: Returns a raw HTML object with the closing container of the PDF element.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.GenerateUrlQRCode(System.String,System.Object)">
+            <summary>
+            de: Erzeugt einen QR-Code aus einer URL und gibt ihn als HTML-img-Tag mit eingebettetem Base64-Bild zurück.
+            en: Generates a QR code from a URL and returns it as an HTML img tag with an embedded Base64 image.
+            </summary>
+            <short>
+            de: Rendert einen QR-Code für eine URL als img-Element.
+            en: Renders a QR code for a URL as an img element.
+            </short>
+            <param name="url">
+            de: Die URL, die im QR-Code kodiert werden soll.
+            en: The URL to encode in the QR code.
+            </param>
+            <param name="htmlAttributes">
+            de: Optionale HTML-Attribute (z.B. class, style), die dem img-Tag hinzugefügt werden. Standard ist null.
+            en: Optional HTML attributes (e.g. class, style) to add to the img tag. Default is null.
+            </param>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem img-Tag zurück, das den QR-Code als Base64-Bild enthält.
+            en: Returns a raw HTML object with the img tag containing the QR code as a Base64 image.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.GenerateMailQRCode(E.DataLinq.Web.Models.Razor.MailQrCodeDetails,System.Object)">
+            <summary>
+            de: Erzeugt einen Mail-QR-Code und gibt ihn als HTML-img-Tag mit eingebettetem Base64-Bild zurück.
+            en: Generates a mail QR code and returns it as an HTML img tag with an embedded Base64 image.
+            </summary>
+            <short>
+            de: Rendert einen QR-Code für eine E-Mail als img-Element.
+            en: Renders a QR code for an e-mail as an img element.
+            </short>
+            <param name="mailDetails">
+            de: Die Details für den Mail-QR-Code (Empfänger, Betreff, Text, Kodierung).
+            en: The details for the mail QR code (receiver, subject, body, encoding).
+            </param>
+            <param name="htmlAttributes">
+            de: Optionale HTML-Attribute (z.B. class, style), die dem img-Tag hinzugefügt werden. Standard ist null.
+            en: Optional HTML attributes (e.g. class, style) to add to the img tag. Default is null.
+            </param>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem img-Tag zurück, das den QR-Code als Base64-Bild enthält.
+            en: Returns a raw HTML object with the img tag containing the QR code as a Base64 image.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.GenerateGeoLocationQRCode(E.DataLinq.Web.Models.Razor.GeoLocationQrCodeDetails,System.Object)">
+            <summary>
+            de: Erzeugt einen Geolocation-QR-Code und gibt ihn als HTML-img-Tag mit eingebettetem Base64-Bild zurück.
+            en: Generates a geolocation QR code and returns it as an HTML img tag with an embedded Base64 image.
+            </summary>
+            <short>
+            de: Rendert einen QR-Code für eine Geoposition als img-Element.
+            en: Renders a QR code for a geolocation as an img element.
+            </short>
+            <param name="geoLocationDetails">
+            de: Die Details für den Geolocation-QR-Code (Breitengrad, Längengrad, Kodierung).
+            en: The details for the geolocation QR code (latitude, longitude, encoding).
+            </param>
+            <param name="htmlAttributes">
+            de: Optionale HTML-Attribute (z.B. class, style), die dem img-Tag hinzugefügt werden. Standard ist null.
+            en: Optional HTML attributes (e.g. class, style) to add to the img tag. Default is null.
+            </param>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem img-Tag zurück, das den QR-Code als Base64-Bild enthält.
+            en: Returns a raw HTML object with the img tag containing the QR code as a Base64 image.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqPdfHelper.GenerateGiroQRCode(E.DataLinq.Web.Models.Razor.GiroQrCodeDetails,System.Object)">
+            <summary>
+            de: Erzeugt einen Giro-QR-Code und gibt ihn als HTML-img-Tag mit eingebettetem Base64-Bild zurück.
+            en: Generates a giro QR code and returns it as an HTML img tag with an embedded Base64 image.
+            </summary>
+            <short>
+            de: Rendert einen Giro-QR-Code für eine Überweisung als img-Element.
+            en: Renders a giro QR code for a bank transfer as an img element.
+            </short>
+            <param name="giroCodeDetails">
+            de: Die Details für den Giro-QR-Code (IBAN, BIC, Name, Betrag, Verwendungszweck).
+            en: The details for the giro QR code (IBAN, BIC, Name, Amount, Purpose).
+            </param>
+            <param name="htmlAttributes">
+            de: Optionale HTML-Attribute (z.B. class, style), die dem img-Tag hinzugefügt werden. Standard ist null.
+            en: Optional HTML attributes (e.g. class, style) to add to the img tag. Default is null.
+            </param>
+            <returns>
+            de: Gibt ein rohes HTML-Objekt mit dem img-Tag zurück, das den QR-Code als Base64-Bild enthält.
+            en: Returns a raw HTML object with the img tag containing the QR code as a Base64 image.
+            </returns>
+        </member>
+        <member name="T:E.DataLinq.Web.Razor.DataLinqRecordFilter">
+            <summary>
+            de: Hilfsfunktionen für das Filtern/Sortieren von Records (IDictionary&lt;string, object&gt;) mit LINQ. Wird vom PDF-Editor (Daten-Bereich) generiert.
+            en: Helper functions for filtering/sorting records (IDictionary&lt;string, object&gt;) with LINQ. Used by code generated by the PDF editor (data section).
+            </summary>
+        </member>
+        <member name="T:E.DataLinq.Web.Razor.DataLinqSecurityHelper">
+            <summary>
+            de: Die Klasse ist eine Hilfsklasse für sicherheitsbezogene Funktionen, die innerhalb der Razor-Umgebung von DataLinq genutzt werden kann. Der Zugriff erfolgt über den globalen Namen DataLinqSecurityHelper bzw. der Kurzform SECURITY.
+            en: This class is a helper class for security related functions that can be used within the Razor environment of DataLinq. It is accessed through the global name DataLinqSecurityHelper or the shorthand SECURITY.
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqSecurityHelper.GetCurrentUsername">
             <summary>
             de: Der Username des aktuell angemeldeten Benutzers.
             en: The username of the currently logged-in user.
             </summary>
+            <short>
+            de: Liefert den Benutzernamen des aktuell angemeldeten Benutzers.
+            en: Returns the username of the currently logged-in user.
+            </short>
             <returns>
             de: Gibt den Username des aktuell angemeldeten Benutzers zurück, falls verfügbar, ansonsten einen leeren String.
             en: Returns the username of the currently logged-in user, if available, otherwise an empty string.
             </returns>
         </member>
-        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.HasRole(System.String)">
+        <member name="M:E.DataLinq.Web.Razor.DataLinqSecurityHelper.HasRole(System.String)">
             <summary>
             de: Prüft, ob der aktuelle User Mitglied in der angegeben Rolle ist.
             en: Checks if the current user is a member of the specified role.
             </summary>
+            <short>
+            de: Prüft, ob der aktuelle Benutzer Mitglied der angegebenen Rolle ist.
+            en: Checks whether the current user is a member of the given role.
+            </short>
             <param name="roleName">
             de: Der Name der Rolle, die geprüft werden soll.
             en: The name of the role to be checked.
@@ -1459,11 +1845,37 @@
             en: Returns true if the user is a member of the specified role, otherwise false.
             </returns>
         </member>
-        <member name="M:E.DataLinq.Web.Razor.DataLinqHelper.GetRequestHeaderValue(System.String)">
+        <member name="M:E.DataLinq.Web.Razor.DataLinqSecurityHelper.GetUserClaim(System.String,System.Boolean)">
+            <summary>
+            de: Liefert den Wert eines Rollenparameters zurück, zB GKZ (Gemeindekennzahl). Rollenparameter werden nur in speziellen Authentication Umgebungen wie PVP unterstützt.
+            en: Returns the value of a role parameter, e.g., GKZ (municipality code). Role parameters are only supported in specific authentication environments like PVP.
+            </summary>
+            <short>
+            de: Liefert den Wert eines Rollenparameters (Claims) des aktuellen Benutzers.
+            en: Returns the value of a role parameter (claim) of the current user.
+            </short>
+            <param name="claimName">
+            de: Der Name des Claims, dessen Wert zurückgegeben werden soll.
+            en: The name of the claim whose value is to be returned.
+            </param>
+            <param name="caseSensitiv">
+            de: Gibt an, ob bei der Suche nach dem Claim auf Groß-/Kleinschreibung geachtet werden soll (true) oder nicht (false). Standardwert ist true.
+            en: Indicates whether the search for the claim should be case-sensitive (true) or not (false). The default value is true.
+            </param>
+            <returns>
+            de: Gibt den Wert des angegebenen Claims zurück, falls vorhanden, ansonsten einen leeren String.
+            en: Returns the value of the specified claim, if available, otherwise an empty string.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqSecurityHelper.GetRequestHeaderValue(System.String)">
             <summary>
             de: Gibt den Wert eines HTTP Request Headers zurück.
             en: Returns the value of an HTTP request header.
             </summary>
+            <short>
+            de: Liefert den Wert eines HTTP Request Headers.
+            en: Returns the value of an HTTP request header.
+            </short>
             <param name="header">
             de: Der Name des Headers, dessen Wert zurückgegeben werden soll.
             en: The name of the header whose value is to be returned.
@@ -1472,6 +1884,885 @@
             de: Gibt den Wert des angegebenen Headers zurück. Falls der Header nicht vorhanden ist, wird ein leerer String zurückgegeben.
             en: Returns the value of the specified header. If the header is not present, an empty string is returned.
             </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqSecurityHelper.GetSecret(System.String)">
+            <summary>
+            de: Liest einen verschlüsselten Wert (Secret) aus dem globalen Secret-Store (secrets.blb) und gibt den entschlüsselten Wert zurück. Secrets können über die DataLinq Code Oberfläche verwaltet werden.
+            en: Reads an encrypted value (secret) from the global secret store (secrets.blb) and returns the decrypted value. Secrets can be managed through the DataLinq Code UI.
+            </summary>
+            <short>
+            de: Liefert den entschlüsselten Wert eines Secrets aus dem globalen Secret-Store.
+            en: Returns the decrypted value of a secret from the global secret store.
+            </short>
+            <param name="key">
+            de: Der Schlüssel (Name) des Secrets, dessen Wert zurückgegeben werden soll.
+            en: The key (name) of the secret whose value should be returned.
+            </param>
+            <returns>
+            de: Gibt den entschlüsselten Wert des Secrets zurück, falls vorhanden, ansonsten einen leeren String.
+            en: Returns the decrypted value of the secret, if available, otherwise an empty string.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqSecurityHelper.HMAC256(System.String,System.String)">
+            <summary>
+            de: Berechnet den HMAC-SHA256 einer Nachricht mit einem geheimen Schlüssel und gibt das Ergebnis als hexadezimalen String (Kleinbuchstaben) zurück.
+            en: Computes the HMAC-SHA256 of a message using a secret key and returns the result as a lower-case hexadecimal string.
+            </summary>
+            <short>
+            de: Berechnet den HMAC-SHA256 einer Nachricht als hexadezimalen String.
+            en: Computes the HMAC-SHA256 of a message as a hexadecimal string.
+            </short>
+            <param name="message">
+            de: Die Nachricht (der zu signierende Text), für die der HMAC-SHA256 berechnet werden soll.
+            en: The message (the text to be signed) for which the HMAC-SHA256 should be computed.
+            </param>
+            <param name="key">
+            de: Der geheime Schlüssel, der zur Berechnung des HMAC verwendet wird.
+            en: The secret key used to compute the HMAC.
+            </param>
+            <returns>
+            de: Gibt den berechneten HMAC-SHA256 als hexadezimalen String (Kleinbuchstaben) zurück.
+            en: Returns the computed HMAC-SHA256 as a lower-case hexadecimal string.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.DataLinqSecurityHelper.GetAgsImage(E.DataLinq.Web.Razor.AgsServiceType,System.String,System.String,System.Object,E.DataLinq.Web.Razor.AgsTokenObject,System.Object)">
+            <summary>
+            de: Ruft ein ArcGIS Server Bild ab und gibt es als HTML img-Element mit der angegebenen Größe zurück. Der Diensttyp bestimmt, ob ein MapServer- oder ImageServer-Endpunkt aufgerufen wird. Falls ein Token-Objekt mit Anmeldedaten übergeben wird, wird zunächst ein Token angefordert und die Anfrage abgesichert.
+            en: Retrieves an ArcGIS Server image and returns it as an HTML img element with the specified size. The service type determines whether a MapServer or ImageServer endpoint is called. If a token object with credentials is supplied, a token is requested first and the request is secured.
+            </summary>
+            <short>
+            de: Rendert ein Bild eines ArcGIS Server Dienstes als HTML img-Element.
+            en: Renders an image of an ArcGIS Server service as an HTML img element.
+            </short>
+            <param name="serviceType">
+            de: Der Diensttyp, der bestimmt, ob ein MapServer- oder ImageServer-Endpunkt in der URL verwendet wird.
+            en: The service type that determines whether a MapServer or ImageServer endpoint is used in the URL.
+            </param>
+            <param name="serverKey">
+            de: Die Basis-URL des ArcGIS Servers. Der Wert wird direkt verwendet und nicht mehr aufgelöst. Um die URL nicht direkt anzugeben, kann sie im Razor-Code über GetSecret oder GetConstant aufgelöst werden.
+            en: The base URL of the ArcGIS Server. The value is used directly and is no longer resolved. To avoid specifying the URL directly, resolve it in Razor code via GetSecret or GetConstant.
+            </param>
+            <param name="serviceName">
+            de: Der Name (Pfad) des ArcGIS Dienstes, der abgerufen werden soll.
+            en: The name (path) of the ArcGIS service to be retrieved.
+            </param>
+            <param name="parameters">
+            de: Ein dynamisches Objekt mit beliebigen Key-Value-Paaren, die an die URL angehängt werden. size wird für die Größe des img-Elements verwendet. Alle weiteren Parameter (z.B. bbox, format, transparent, layers, show) werden als Query-Parameter übergeben.
+            en: A dynamic object with arbitrary key-value pairs appended to the URL. size is used for the img element size. All other parameters (e.g., bbox, format, transparent, layers, show) are passed as query parameters.
+            </param>
+            <param name="token">
+            de: Das optionale Token-Objekt mit UsernameKey und PasswordKey. UsernameKey und PasswordKey müssen Schlüssel (Namen) von Secrets sein - Konstanten oder direkte Werte sind nicht erlaubt. Wird nur bei abgesicherten Diensten benötigt.
+            en: The optional token object containing UsernameKey and PasswordKey. UsernameKey and PasswordKey must be keys (names) of secrets - constants or direct values are not allowed. Only required for secured services.
+            </param>
+            <param name="htmlAttributes">
+            de: Ein optionales Objekt mit HTML-Attributen, die dem img-Element hinzugefügt werden.
+            en: An optional object containing HTML attributes to be added to the img element.
+            </param>
+            <returns>
+            de: Gibt das abgerufene Bild als HTML img-Element zurück.
+            en: Returns the retrieved image as an HTML img element.
+            </returns>
+        </member>
+        <member name="M:E.DataLinq.Web.Razor.Json.JsonPathResolver.Unwrap(System.Object)">
+            <summary>
+            Converts a System.Text.Json.JsonElement into a plain clr value / dictionary / list.
+            Values coming from the json api engine can still be boxed JsonElements.
+            Json null is converted to null, so JsonHas() and default values work as expected.
+            </summary>
+        </member>
+        <member name="T:E.DataLinq.Web.Services.VersionControl.DataLinqGitPaths">
+            <summary>
+            Maps repository paths to DataLinq items.
+            Layout:
+              _folders.json
+              _errorpages/{name}.razor
+              {endpoint}/endpoint.json | endpoint.css | endpoint.js
+              {endpoint}/queries/{query}/query.json | query.sql
+              {endpoint}/queries/{query}/views/{view}/view.json | view.razor | view.css | view.js
+            Everything else (README.md, .gitattributes, ...) is an unmanaged file.
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Services.VersionControl.DataLinqGitPaths.ItemPaths(System.String)">
+            <summary>
+            All repository paths that can belong to an item
+            </summary>
+        </member>
+        <member name="T:E.DataLinq.Web.Services.VersionControl.DataLinqGitMirror">
+            <summary>
+            Synchronizes the DataLinq storage with the readable working tree of the repository.
+            The DataLinq storage is always the source of truth for uncommitted changes (export),
+            after git operations (pull, checkout, merge, discard) the working tree is imported.
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Services.VersionControl.DataLinqGitMirror.SnapshotStorageAsync">
+            <summary>
+            The repository files (path => content) that represent the current DataLinq storage
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Services.VersionControl.DataLinqGitMirror.ReadWorkingTree(System.String)">
+            <summary>
+            All managed files of the working tree (path => content)
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Services.VersionControl.DataLinqGitMirror.DiffItems(System.Collections.Generic.Dictionary{System.String,System.String},System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            Item ids whose files differ between storage and working tree
+            </summary>
+        </member>
+        <member name="T:E.DataLinq.Web.Services.VersionControl.DataLinqGitService">
+            <summary>
+            Git version control for the DataLinq storage (one shared working copy per instance).
+            All operations are serialized by a process wide lock.
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Services.VersionControl.DataLinqGitService.ResolveImportErrorsAsync(System.String[],System.Boolean)">
+            <summary>
+            Items that could not be imported: retry the import, or (keepDataLinq) let the DataLinq content win
+            (the working copy files are overwritten and show up as changes)
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Services.VersionControl.DataLinqGitService.ExportAsync(LibGit2Sharp.Repository)">
+            <summary>
+            DataLinq storage => working tree (storage wins)
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Services.VersionControl.DataLinqGitService.ImportAsync(LibGit2Sharp.Repository,System.Collections.Generic.ICollection{System.String})">
+            <summary>
+            working tree => DataLinq storage (working tree wins)
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Services.VersionControl.DataLinqGitService.MainBaseCommit(LibGit2Sharp.Repository)">
+            <summary>
+            New branches are based on the newer of local and remote main
+            </summary>
+        </member>
+        <member name="M:E.DataLinq.Web.Services.VersionControl.DataLinqGitService.EditedSinceMergeStartAsync(LibGit2Sharp.Repository)">
+            <summary>
+            Items that were saved in DataLinq after the merge started
+            </summary>
+        </member>
+        <member name="T:E.DataLinq.Web.Services.VersionControl.DataLinqVersionControlOptions">
+            <summary>
+            Git version control for DataLinq content (configuration section "VersionControl").
+            One shared working copy per DataLinq instance; authentication with an API/access token only.
+            </summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Services.VersionControl.DataLinqVersionControlOptions.LocalRepositoryPath">
+            <summary>
+            Local working copy (readable mirror of the DataLinq storage).
+            Must be a dedicated folder - never the DataLinq storage path.
+            </summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Services.VersionControl.DataLinqVersionControlOptions.MainBranch">
+            <summary>
+            Branches can only be created from this branch and merged back into it.
+            </summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Services.VersionControl.DataLinqVersionControlOptions.AccessToken">
+            <summary>
+            API/access token (Gitea, GitHub, GitLab, Azure DevOps). Sent as HTTP basic auth password.
+            </summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Services.VersionControl.DataLinqVersionControlOptions.AccessTokenUserName">
+            <summary>
+            Basic auth user name sent together with the token. Most servers ignore it.
+            </summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Services.VersionControl.DataLinqVersionControlOptions.AuthorEmail">
+            <summary>
+            Commit author e-mail. The author name is the logged-in DataLinq Code user.
+            </summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Services.VersionControl.GitResult.Imported">
+            <summary>DataLinq ids that were written into (or deleted from) the DataLinq storage by this operation</summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Services.VersionControl.GitStatusInfo.ImportErrors">
+            <summary>items of the working copy that could not be imported into DataLinq (they are not overwritten by DataLinq content)</summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Services.VersionControl.GitMergeInfo.Kind">
+            <summary>"pull" or "merge-into-main"</summary>
+        </member>
+        <member name="P:E.DataLinq.Web.Services.VersionControl.GitMergeInfo.ReturnBranch">
+            <summary>branch that is checked out again if the merge is aborted</summary>
+        </member>
+        <member name="T:System.Collections.Generic.JsonApiRecordExtensions">
+            <summary>
+            de: Erweiterungsmethoden, um verschachtelte JSON-API-Antworten in Razor-Views einfach auszulesen.
+            de: Die Methoden können direkt auf Model.Records (alle Datensätze) oder auf einen einzelnen Datensatz
+            de: (z.B. Model.Records.FirstOrDefault() oder die Laufvariable einer foreach-Schleife) angewendet werden.
+            de: Adressiert wird immer über einen JSONPath-ähnlichen Pfad:
+            de: "owner.email" (Unterobjekt), "items[0].name" (Index), "items[*].name" (alle Elemente),
+            de: "headers['content-type']" (Schlüssel mit Sonderzeichen).
+            de: Beispiel: @Model.Records.JsonValue("items[0].owner.email")
+            de: Der interne Marker-Datensatz der JSON-API (IsJsonApiResponse) wird bei allen Model.Records-Methoden automatisch übersprungen.
+            de: JSON aus Datenbank-Spalten: JSON-Texte (z.B. nvarchar-Spalte "json") werden nicht automatisch ausgewertet.
+            de: Mit record.JsonParse("json") wird der Text in ein Objekt umgewandelt, auf dem alle Json...-Methoden funktionieren.
+            de: Mit Model.Records.JsonParseColumn("json") erhält man Kopien aller Datensätze mit umgewandelter Spalte und allen anderen Spalten (z.B. id).
+            de: Schlüssel, die mit $ beginnen (z.B. $type), können direkt angesprochen werden: data.JsonValue("$type").
+            de: Für die Ausgabe in PDF-Reports wird JsonText empfohlen (formatiert Zahlen, Datum und Ja/Nein-Werte), für unbekannte Strukturen JsonFlatten.
+            de: Beispiel: @foreach (var record in Model.Records) { var data = record.JsonParse("json"); @data.JsonText("vertragsleistungKw", "N0") }
+            en: Extension methods to easily read nested JSON API responses inside Razor views.
+            en: The methods can be used directly on Model.Records (all records) or on a single record
+            en: (e.g. Model.Records.FirstOrDefault() or the loop variable of a foreach loop).
+            en: Values are always addressed with a JSONPath-like path:
+            en: "owner.email" (sub object), "items[0].name" (index), "items[*].name" (all elements),
+            en: "headers['content-type']" (keys containing special characters).
+            en: Example: @Model.Records.JsonValue("items[0].owner.email")
+            en: The internal JSON API marker record (IsJsonApiResponse) is skipped automatically by all Model.Records methods.
+            en: JSON from database columns: JSON texts (e.g. nvarchar column "json") are not parsed automatically.
+            en: Use record.JsonParse("json") to turn the text into an object on which all Json... methods work.
+            en: Model.Records.JsonParseColumn("json") returns copies of all records with the parsed column and all other columns (e.g. id).
+            en: Keys starting with $ (e.g. $type) can be addressed directly: data.JsonValue("$type").
+            en: JsonText is the recommended way to print values in PDF reports (formats numbers, dates and booleans), JsonFlatten renders unknown structures.
+            en: Example: @foreach (var record in Model.Records) { var data = record.JsonParse("json"); @data.JsonText("vertragsleistungKw", "N0") }
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonValue(System.Collections.Generic.IDictionary{System.String,System.Object},System.String,System.Object)">
+            <summary>
+            de: Liefert den ersten Wert, der auf den angegebenen Pfad passt, aus einem einzelnen Datensatz.
+            de: Existiert der Pfad nicht, wird defaultValue geliefert - es wird also nie eine Exception geworfen.
+            de: Beispiel: @record.JsonValue("owner.email", "keine E-Mail")
+            de: Tipp: Für typsichere Werte die generische Variante JsonValue&lt;T&gt; verwenden.
+            en: Returns the first value matching the given path from a single record.
+            en: If the path does not exist, defaultValue is returned - so this never throws.
+            en: Example: @record.JsonValue("owner.email", "no email")
+            en: Hint: use the generic overload JsonValue&lt;T&gt; to get a typed value.
+            </summary>
+            <short>
+            de: Liefert den ersten Wert am angegebenen Pfad aus einem einzelnen Datensatz.
+            en: Returns the first value at the given path from a single record.
+            </short>
+            <param name="record">
+            de: Der JSON-API-Datensatz, z.B. Model.Records.FirstOrDefault() oder die Laufvariable einer foreach-Schleife.
+            en: The JSON API record, e.g. Model.Records.FirstOrDefault() or the loop variable of a foreach loop.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. items[0].owner.email.
+            en: The JSONPath-like path, e.g. items[0].owner.email.
+            </param>
+            <param name="defaultValue">
+            de: Wert, der zurückgegeben wird, wenn der Pfad nicht existiert. Ohne Angabe wird null geliefert.
+            en: Value returned if the path does not exist. If omitted, null is returned.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonValue``1(System.Collections.Generic.IDictionary{System.String,System.Object},System.String,``0)">
+            <summary>
+            de: Liefert den ersten Wert, der auf den angegebenen Pfad passt, konvertiert in den angegebenen Typ.
+            de: Schlägt die Konvertierung fehl oder existiert der Pfad nicht, wird defaultValue geliefert.
+            de: Beispiel: @record.JsonValue&lt;int&gt;("order.count", 0)
+            de: Unterstützt werden alle einfachen Typen (int, double, bool, DateTime, ...) sowie Enums.
+            en: Returns the first value matching the given path, converted to the given type.
+            en: If the conversion fails or the path does not exist, defaultValue is returned.
+            en: Example: @record.JsonValue&lt;int&gt;("order.count", 0)
+            en: All simple types (int, double, bool, DateTime, ...) and enums are supported.
+            </summary>
+            <short>
+            de: Liefert den ersten Wert am Pfad eines Datensatzes, konvertiert in den Typ T.
+            en: Returns the first value at the path of a single record, converted to type T.
+            </short>
+            <param name="record">
+            de: Der JSON-API-Datensatz.
+            en: The JSON API record.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. order.count.
+            en: The JSONPath-like path, e.g. order.count.
+            </param>
+            <param name="defaultValue">
+            de: Wert, der zurückgegeben wird, wenn der Pfad nicht existiert oder die Konvertierung fehlschlägt.
+            en: Value returned if the path does not exist or the conversion fails.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonValues(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            de: Liefert alle Werte, die auf den angegebenen Pfad passen (z.B. bei Wildcards).
+            de: Existiert der Pfad nicht, wird eine leere Liste geliefert.
+            de: Beispiel: @foreach (var name in record.JsonValues("items[*].name")) { ... }
+            en: Returns all values matching the given path (e.g. when using wildcards).
+            en: If the path does not exist, an empty list is returned.
+            en: Example: @foreach (var name in record.JsonValues("items[*].name")) { ... }
+            </summary>
+            <short>
+            de: Liefert alle Werte am angegebenen Pfad aus einem einzelnen Datensatz.
+            en: Returns all values at the given path from a single record.
+            </short>
+            <param name="record">
+            de: Der JSON-API-Datensatz.
+            en: The JSON API record.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. items[*].name.
+            en: The JSONPath-like path, e.g. items[*].name.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonValues``1(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            de: Liefert alle Werte, die auf den angegebenen Pfad passen, konvertiert in den angegebenen Typ.
+            de: Nicht konvertierbare Werte werden als Standardwert des Typs geliefert.
+            de: Beispiel: @foreach (var price in record.JsonValues&lt;double&gt;("items[*].price")) { ... }
+            en: Returns all values matching the given path, converted to the given type.
+            en: Values that cannot be converted are returned as the default value of the type.
+            en: Example: @foreach (var price in record.JsonValues&lt;double&gt;("items[*].price")) { ... }
+            </summary>
+            <short>
+            de: Liefert alle Werte am Pfad eines Datensatzes, konvertiert in den Typ T.
+            en: Returns all values at the path of a single record, converted to type T.
+            </short>
+            <param name="record">
+            de: Der JSON-API-Datensatz.
+            en: The JSON API record.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. items[*].price.
+            en: The JSONPath-like path, e.g. items[*].price.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonObject(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            de: Liefert das erste Unterobjekt, das auf den angegebenen Pfad passt, als Dictionary.
+            de: Auf dem Ergebnis können alle Json...-Methoden erneut aufgerufen werden (verschachtelte Objekte).
+            de: Existiert der Pfad nicht, wird null geliefert - daher vorher am besten mit JsonHas prüfen.
+            de: Beispiel: @{ var owner = record.JsonObject("items[0].owner"); } @owner.JsonValue("email")
+            en: Returns the first sub object matching the given path as a dictionary.
+            en: All Json... methods can be called again on the result (nested objects).
+            en: If the path does not exist, null is returned - check with JsonHas beforehand.
+            en: Example: @{ var owner = record.JsonObject("items[0].owner"); } @owner.JsonValue("email")
+            </summary>
+            <short>
+            de: Liefert das erste Unterobjekt am angegebenen Pfad eines einzelnen Datensatzes.
+            en: Returns the first sub object at the given path of a single record.
+            </short>
+            <param name="record">
+            de: Der JSON-API-Datensatz.
+            en: The JSON API record.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. headers.
+            en: The JSONPath-like path, e.g. headers.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonObjects(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            de: Liefert alle Unterobjekte, die auf den angegebenen Pfad passen, als Dictionaries. Ideal für foreach-Schleifen.
+            de: Arrays werden dabei automatisch aufgelöst, "items" liefert also alle Elemente des Arrays.
+            de: Beispiel: @foreach (var item in record.JsonObjects("items")) { @item.JsonValue("name") }
+            en: Returns all sub objects matching the given path as dictionaries. Ideal for foreach loops.
+            en: Arrays are flattened automatically, so "items" returns all elements of the array.
+            en: Example: @foreach (var item in record.JsonObjects("items")) { @item.JsonValue("name") }
+            </summary>
+            <short>
+            de: Liefert alle Unterobjekte am angegebenen Pfad eines einzelnen Datensatzes.
+            en: Returns all sub objects at the given path of a single record.
+            </short>
+            <param name="record">
+            de: Der JSON-API-Datensatz.
+            en: The JSON API record.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. items.
+            en: The JSONPath-like path, e.g. items.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonEntries(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            de: Liefert die Schlüssel/Wert-Paare des Objekts am angegebenen Pfad. Ohne Pfad werden die Paare des Datensatzes selbst geliefert.
+            de: Damit lassen sich unbekannte Strukturen ausgeben, ohne die Feldnamen zu kennen.
+            de: Beispiel: @foreach (var entry in record.JsonEntries("headers")) { @entry.Key : @entry.Value }
+            en: Returns the key/value pairs of the object at the given path. Without a path the pairs of the record itself are returned.
+            en: Use this to render unknown structures without knowing the field names.
+            en: Example: @foreach (var entry in record.JsonEntries("headers")) { @entry.Key : @entry.Value }
+            </summary>
+            <short>
+            de: Liefert die Schlüssel/Wert-Paare eines Objekts in einem einzelnen Datensatz.
+            en: Returns the key/value pairs of an object within a single record.
+            </short>
+            <param name="record">
+            de: Der JSON-API-Datensatz.
+            en: The JSON API record.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. headers. Optional - ohne Pfad wird der Datensatz selbst verwendet.
+            en: The JSONPath-like path, e.g. headers. Optional - without a path the record itself is used.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonHas(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            de: Prüft, ob der angegebene Pfad im Datensatz existiert.
+            de: Ideal, um optionale Bereiche einer View nur bei vorhandenen Daten zu rendern.
+            de: Beispiel: @if (record.JsonHas("owner.email")) { @record.JsonValue("owner.email") }
+            en: Checks whether the given path exists in the record.
+            en: Ideal to render optional parts of a view only if the data is available.
+            en: Example: @if (record.JsonHas("owner.email")) { @record.JsonValue("owner.email") }
+            </summary>
+            <short>
+            de: Prüft, ob der angegebene Pfad in einem einzelnen Datensatz existiert.
+            en: Checks whether the given path exists in a single record.
+            </short>
+            <param name="record">
+            de: Der JSON-API-Datensatz.
+            en: The JSON API record.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. owner.email.
+            en: The JSONPath-like path, e.g. owner.email.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonParse(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            de: Wandelt einen JSON-Text aus einer Datenbank-Spalte (z.B. nvarchar-Spalte "json") in ein Objekt um,
+            de: auf dem alle Json...-Methoden (JsonValue, JsonHas, JsonObject, JsonEntries, ...) verwendet werden können.
+            de: Liefert null, wenn der Wert fehlt, leer oder kein gültiges JSON-Objekt ist (z.B. Array oder Einzelwert) - es wird nie eine Exception geworfen.
+            de: Der Datensatz selbst wird nicht verändert. Ist der Wert bereits ein Objekt (JSON-API), wird er unverändert geliefert.
+            de: Schlüssel mit Sonderzeichen (z.B. $type) über die Klammer-Schreibweise ansprechen:
+            de: Beispiel: @data.JsonValue("['$type']")
+            de: Beispiel: @{ var data = record.JsonParse("json"); } @data.JsonValue("regelung.vorgabeDynamischeNetzstuetzung")
+            de: Beispiel: @foreach (var entry in record.JsonParse("json").JsonEntries()) { @entry.Key: @entry.Value }
+            en: Parses a JSON text stored in a database column (e.g. nvarchar column "json") into an object
+            en: on which all Json... methods (JsonValue, JsonHas, JsonObject, JsonEntries, ...) can be used.
+            en: Returns null if the value is missing, empty or not a valid JSON object (e.g. an array or a scalar) - this never throws.
+            en: The record itself is not modified. If the value is already an object (JSON API), it is returned unchanged.
+            en: Use bracket syntax for keys containing special characters (e.g. $type):
+            en: Example: @data.JsonValue("['$type']")
+            en: Example: @{ var data = record.JsonParse("json"); } @data.JsonValue("regelung.vorgabeDynamischeNetzstuetzung")
+            en: Example: @foreach (var entry in record.JsonParse("json").JsonEntries()) { @entry.Key: @entry.Value }
+            </summary>
+            <short>
+            de: Wandelt einen JSON-Text aus einer Spalte in ein auswertbares Objekt um.
+            en: Parses a JSON text from a column into an object usable with Json... methods.
+            </short>
+            <param name="record">
+            de: Der Datensatz, z.B. die Laufvariable einer foreach-Schleife über Model.Records.
+            en: The record, e.g. the loop variable of a foreach loop over Model.Records.
+            </param>
+            <param name="path">
+            de: Der Spaltenname (z.B. json) oder ein JSONPath-ähnlicher Pfad zum Wert, der den JSON-Text enthält.
+            en: The column name (e.g. json) or a JSONPath-like path to the value containing the JSON text.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonParseArray(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            de: Wandelt einen JSON-Text aus einer Datenbank-Spalte, der ein JSON-Array enthält, in eine Liste um.
+            de: Elemente, die Objekte sind, können mit allen Json...-Methoden weiterverarbeitet werden.
+            de: Liefert eine leere Liste, wenn der Wert fehlt, leer oder kein gültiges JSON-Array ist - es wird nie eine Exception geworfen.
+            de: Beispiel: @foreach (var item in record.JsonParseArray("positionen").OfType&lt;IDictionary&lt;string, object&gt;&gt;()) { @item.JsonValue("name") }
+            en: Parses a JSON text stored in a database column that contains a JSON array into a list.
+            en: Elements that are objects can be processed further with all Json... methods.
+            en: Returns an empty list if the value is missing, empty or not a valid JSON array - this never throws.
+            en: Example: @foreach (var item in record.JsonParseArray("positionen").OfType&lt;IDictionary&lt;string, object&gt;&gt;()) { @item.JsonValue("name") }
+            </summary>
+            <short>
+            de: Wandelt einen JSON-Array-Text aus einer Spalte in eine Liste um.
+            en: Parses a JSON array text from a column into a list.
+            </short>
+            <param name="record">
+            de: Der Datensatz, z.B. die Laufvariable einer foreach-Schleife über Model.Records.
+            en: The record, e.g. the loop variable of a foreach loop over Model.Records.
+            </param>
+            <param name="path">
+            de: Der Spaltenname (z.B. positionen) oder ein JSONPath-ähnlicher Pfad zum Wert, der den JSON-Text enthält.
+            en: The column name (e.g. positionen) or a JSONPath-like path to the value containing the JSON text.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonText(System.Collections.Generic.IDictionary{System.String,System.Object},System.String,System.String,System.String,System.String)">
+            <summary>
+            de: Liefert den Wert am angegebenen Pfad als fertig formatierten Text - die empfohlene Art, Werte in PDF-Reports und Dashboards auszugeben.
+            de: Zahlen ohne Format werden ohne überflüssige Nachkommastellen mit Tausender-Trennzeichen der Kultur ausgegeben (170.000 aus JSON wird zu 170).
+            de: Mit Format: Zahlen z.B. "N2", ISO-Datums-Texte z.B. "dd.MM.yyyy HH:mm", Ja/Nein-Werte z.B. "✓|–" (Text für true|false).
+            de: Ja/Nein-Werte ohne Format: "ja"/"nein" bei deutscher Kultur, sonst "true"/"false". Texte werden ohne Format unverändert geliefert.
+            de: Arrays aus Einzelwerten werden mit ", " verbunden. Fehlt der Wert, ist er null oder ein Objekt, wird defaultValue geliefert. Es wird nie eine Exception geworfen.
+            de: Beispiel: @data.JsonText("eigenverbrauchKw", "N0")
+            de: Beispiel: @data.JsonText("technik_sqlps_upd_dat", "dd.MM.yyyy HH:mm")
+            de: Beispiel: @data.JsonText("inselbetriebsfaehig")
+            de: Beispiel: @data.JsonText("bemerkung_anl", defaultValue: "–")
+            en: Returns the value at the given path as a formatted display text - the recommended way to print values in PDF reports and dashboards.
+            en: Numbers without format are printed without superfluous decimals using the group separators of the culture (170.000 from JSON becomes 170).
+            en: With format: numbers e.g. "N2", ISO date strings e.g. "dd.MM.yyyy HH:mm", booleans e.g. "✓|–" (text for true|false).
+            en: Booleans without format: "ja"/"nein" for German cultures, otherwise "true"/"false". Strings without format are returned unchanged.
+            en: Arrays of scalar values are joined with ", ". If the value is missing, null or an object, defaultValue is returned. This never throws.
+            en: Example: @data.JsonText("eigenverbrauchKw", "N0")
+            en: Example: @data.JsonText("technik_sqlps_upd_dat", "dd.MM.yyyy HH:mm")
+            en: Example: @data.JsonText("inselbetriebsfaehig")
+            en: Example: @data.JsonText("bemerkung_anl", defaultValue: "–")
+            </summary>
+            <short>
+            de: Liefert den Wert am Pfad eines Datensatzes als formatierten Text.
+            en: Returns the value at the path of a single record as formatted text.
+            </short>
+            <param name="record">
+            de: Der Datensatz, z.B. das Ergebnis von JsonParse oder die Laufvariable einer foreach-Schleife.
+            en: The record, e.g. the result of JsonParse or the loop variable of a foreach loop.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. regelung.vorgabeDynamischeNetzstuetzung.
+            en: The JSONPath-like path, e.g. regelung.vorgabeDynamischeNetzstuetzung.
+            </param>
+            <param name="format">
+            de: Optionales Format: .NET-Zahlenformat (N0, N2, #,##0.0), Datumsformat (dd.MM.yyyy) oder "TextTrue|TextFalse" für Ja/Nein-Werte.
+            en: Optional format: .NET number format (N0, N2, #,##0.0), date format (dd.MM.yyyy) or "TextTrue|TextFalse" for booleans.
+            </param>
+            <param name="defaultValue">
+            de: Text, der geliefert wird, wenn der Wert fehlt, null oder nicht als Text darstellbar ist (Objekt). Standard: leerer Text.
+            en: Text returned if the value is missing, null or cannot be displayed as text (object). Default: empty text.
+            </param>
+            <param name="culture">
+            de: Kultur für Zahlen- und Datumsformate, z.B. de-AT oder en-US. Ungültige Werte werden durch de-AT ersetzt.
+            en: Culture for number and date formats, e.g. de-AT or en-US. Invalid values fall back to de-AT.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonFlatten(System.Collections.Generic.IDictionary{System.String,System.Object},System.String,System.String)">
+            <summary>
+            de: Liefert alle Einzelwerte eines (verschachtelten) Objekts als flache Liste von Schlüssel/Wert-Paaren - in der Reihenfolge der Daten.
+            de: Ideal, um unbekannte oder je Datensatz unterschiedliche JSON-Strukturen mit einer einzigen foreach-Schleife als Tabelle auszugeben.
+            de: Schlüssel sind die verbundenen Namen, z.B. regelung.regelungPuQu oder items[0].price. Leere Objekte/Arrays werden mit Wert null geliefert.
+            de: Achtung: Die Schlüssel sind Beschriftungen und nicht immer gültige Pfade (Namen können . oder $ enthalten) - zum Formatieren daher field.JsonText(...) verwenden.
+            de: Beispiel: @foreach (var field in data.JsonFlatten()) { &lt;tr&gt;&lt;th&gt;@field.Key&lt;/th&gt;&lt;td&gt;@field.JsonText("N2")&lt;/td&gt;&lt;/tr&gt; }
+            en: Returns all leaf values of a (nested) object as a flat list of key/value pairs - in source order.
+            en: Ideal to render unknown JSON structures, or structures that differ per record, as a table with a single foreach loop.
+            en: Keys are the joined names, e.g. regelung.regelungPuQu or items[0].price. Empty objects/arrays are returned with value null.
+            en: Note: keys are labels and not always valid paths (names may contain . or $) - use field.JsonText(...) to format the values.
+            en: Example: @foreach (var field in data.JsonFlatten()) { &lt;tr&gt;&lt;th&gt;@field.Key&lt;/th&gt;&lt;td&gt;@field.JsonText("N2")&lt;/td&gt;&lt;/tr&gt; }
+            </summary>
+            <short>
+            de: Liefert alle Einzelwerte eines verschachtelten Objekts als flache Liste.
+            en: Returns all leaf values of a nested object as a flat key/value list.
+            </short>
+            <param name="record">
+            de: Der Datensatz, z.B. das Ergebnis von JsonParse.
+            en: The record, e.g. the result of JsonParse.
+            </param>
+            <param name="path">
+            de: Optionaler JSONPath-ähnlicher Pfad zum Objekt/Array, das aufgelöst werden soll, z.B. json. Ohne Pfad wird der Datensatz selbst verwendet.
+            en: Optional JSONPath-like path to the object/array to flatten, e.g. json. Without a path the record itself is used.
+            </param>
+            <param name="separator">
+            de: Trennzeichen zwischen den Namen im Schlüssel. Standard: ".".
+            en: Separator between the names in the key. Default: ".".
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonType(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            de: Liefert den Typ des Werts am angegebenen Pfad als Text: "missing", "null", "object", "array", "string", "number" oder "bool".
+            de: "missing" bedeutet, der Pfad existiert nicht; "null" bedeutet, der Wert ist vorhanden, aber leer (JSON null).
+            de: Damit lassen sich gemischte Daten in Views unterscheiden, ohne C#-Typprüfungen zu schreiben.
+            de: Beispiel: @if (data.JsonType("regelung") == "object") { foreach (var e in data.JsonEntries("regelung")) { ... } }
+            en: Returns the type of the value at the given path as text: "missing", "null", "object", "array", "string", "number" or "bool".
+            en: "missing" means the path does not exist; "null" means the value is present but empty (JSON null).
+            en: Use this to handle mixed data in views without writing C# type checks.
+            en: Example: @if (data.JsonType("regelung") == "object") { foreach (var e in data.JsonEntries("regelung")) { ... } }
+            </summary>
+            <short>
+            de: Liefert den JSON-Typ des Werts am angegebenen Pfad als Text.
+            en: Returns the JSON type of the value at the given path as text.
+            </short>
+            <param name="record">
+            de: Der Datensatz, z.B. das Ergebnis von JsonParse.
+            en: The record, e.g. the result of JsonParse.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. regelung.regelungPuQu.
+            en: The JSONPath-like path, e.g. regelung.regelungPuQu.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonText(System.Collections.Generic.KeyValuePair{System.String,System.Object},System.String,System.String,System.String)">
+            <summary>
+            de: Formatiert den Wert eines Schlüssel/Wert-Paars (z.B. aus JsonFlatten oder JsonEntries) mit denselben Regeln wie record.JsonText(path, ...).
+            de: Beispiel: @foreach (var field in data.JsonFlatten()) { &lt;tr&gt;&lt;th&gt;@field.Key&lt;/th&gt;&lt;td&gt;@field.JsonText("N2", "–")&lt;/td&gt;&lt;/tr&gt; }
+            en: Formats the value of a key/value pair (e.g. from JsonFlatten or JsonEntries) with the same rules as record.JsonText(path, ...).
+            en: Example: @foreach (var field in data.JsonFlatten()) { &lt;tr&gt;&lt;th&gt;@field.Key&lt;/th&gt;&lt;td&gt;@field.JsonText("N2", "–")&lt;/td&gt;&lt;/tr&gt; }
+            </summary>
+            <short>
+            de: Liefert den Wert eines Schlüssel/Wert-Eintrags als formatierten Text.
+            en: Returns the value of a key/value entry as formatted text.
+            </short>
+            <param name="entry">
+            de: Das Schlüssel/Wert-Paar, z.B. die Laufvariable einer foreach-Schleife über JsonFlatten().
+            en: The key/value pair, e.g. the loop variable of a foreach loop over JsonFlatten().
+            </param>
+            <param name="format">
+            de: Optionales Format: .NET-Zahlenformat (N0, N2), Datumsformat (dd.MM.yyyy) oder "TextTrue|TextFalse" für Ja/Nein-Werte.
+            en: Optional format: .NET number format (N0, N2), date format (dd.MM.yyyy) or "TextTrue|TextFalse" for booleans.
+            </param>
+            <param name="defaultValue">
+            de: Text, der geliefert wird, wenn der Wert null oder nicht als Text darstellbar ist. Standard: leerer Text.
+            en: Text returned if the value is null or cannot be displayed as text. Default: empty text.
+            </param>
+            <param name="culture">
+            de: Kultur für Zahlen- und Datumsformate, z.B. de-AT oder en-US. Ungültige Werte werden durch de-AT ersetzt.
+            en: Culture for number and date formats, e.g. de-AT or en-US. Invalid values fall back to de-AT.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonValue(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String,System.Object)">
+            <summary>
+            de: Liefert den ersten Wert, der auf den angegebenen Pfad passt. Der interne Marker-Datensatz des JSON-API wird dabei übersprungen.
+            de: Das ist der schnellste Weg, um einen einzelnen Wert aus einer JSON-API-Antwort in die View zu schreiben.
+            de: Existiert der Pfad nicht, wird defaultValue geliefert.
+            de: Beispiel: @Model.Records.JsonValue("items[0].owner.email", "keine E-Mail")
+            en: Returns the first value matching the given path. The internal JSON API marker record is skipped.
+            en: This is the fastest way to write a single value of a JSON API response into the view.
+            en: If the path does not exist, defaultValue is returned.
+            en: Example: @Model.Records.JsonValue("items[0].owner.email", "no email")
+            </summary>
+            <short>
+            de: Liefert den ersten Wert am angegebenen Pfad aus Model.Records.
+            en: Returns the first value at the given path from Model.Records.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. headers['content-type'].
+            en: The JSONPath-like path, e.g. headers['content-type'].
+            </param>
+            <param name="defaultValue">
+            de: Wert, der zurückgegeben wird, wenn der Pfad nicht existiert. Ohne Angabe wird null geliefert.
+            en: Value returned if the path does not exist. If omitted, null is returned.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonValue``1(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String,``0)">
+            <summary>
+            de: Liefert den ersten Wert, der auf den angegebenen Pfad passt, konvertiert in den angegebenen Typ.
+            de: Schlägt die Konvertierung fehl oder existiert der Pfad nicht, wird defaultValue geliefert.
+            de: Beispiel: @Model.Records.JsonValue&lt;int&gt;("paging.total", 0)
+            en: Returns the first value matching the given path, converted to the given type.
+            en: If the conversion fails or the path does not exist, defaultValue is returned.
+            en: Example: @Model.Records.JsonValue&lt;int&gt;("paging.total", 0)
+            </summary>
+            <short>
+            de: Liefert den ersten Wert am Pfad aus Model.Records, konvertiert in den Typ T.
+            en: Returns the first value at the path from Model.Records, converted to type T.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. paging.total.
+            en: The JSONPath-like path, e.g. paging.total.
+            </param>
+            <param name="defaultValue">
+            de: Wert, der zurückgegeben wird, wenn der Pfad nicht existiert oder die Konvertierung fehlschlägt.
+            en: Value returned if the path does not exist or the conversion fails.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonValues(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String)">
+            <summary>
+            de: Liefert alle Werte aller Datensätze, die auf den angegebenen Pfad passen.
+            de: Mit Wildcards (items[*]) lassen sich damit ganze Spalten einer JSON-Antwort auslesen.
+            de: Beispiel: @foreach (var name in Model.Records.JsonValues("items[*].name")) { &lt;li&gt;@name&lt;/li&gt; }
+            en: Returns all values of all records matching the given path.
+            en: With wildcards (items[*]) you can read whole columns of a JSON response.
+            en: Example: @foreach (var name in Model.Records.JsonValues("items[*].name")) { &lt;li&gt;@name&lt;/li&gt; }
+            </summary>
+            <short>
+            de: Liefert alle Werte am angegebenen Pfad aus allen Datensätzen von Model.Records.
+            en: Returns all values at the given path from all records of Model.Records.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. items[*].name.
+            en: The JSONPath-like path, e.g. items[*].name.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonValues``1(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String)">
+            <summary>
+            de: Liefert alle Werte aller Datensätze, die auf den angegebenen Pfad passen, konvertiert in den angegebenen Typ.
+            de: Nicht konvertierbare Werte werden als Standardwert des Typs geliefert - dadurch bleibt die Anzahl der Werte gleich.
+            de: Beispiel: @Model.Records.JsonValues&lt;double&gt;("items[*].price").Sum()
+            en: Returns all values of all records matching the given path, converted to the given type.
+            en: Values that cannot be converted are returned as the default value of the type, so the number of values stays the same.
+            en: Example: @Model.Records.JsonValues&lt;double&gt;("items[*].price").Sum()
+            </summary>
+            <short>
+            de: Liefert alle Werte am Pfad aus Model.Records, konvertiert in den Typ T.
+            en: Returns all values at the path from Model.Records, converted to type T.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. items[*].price.
+            en: The JSONPath-like path, e.g. items[*].price.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonObject(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String)">
+            <summary>
+            de: Liefert das erste Unterobjekt, das auf den angegebenen Pfad passt, als Dictionary.
+            de: Auf dem Ergebnis können alle Json...-Methoden erneut aufgerufen werden.
+            de: Existiert der Pfad nicht, wird null geliefert.
+            de: Beispiel: @{ var first = Model.Records.JsonObject("items[0]"); } @first.JsonValue("name")
+            en: Returns the first sub object matching the given path as a dictionary.
+            en: All Json... methods can be called again on the result.
+            en: If the path does not exist, null is returned.
+            en: Example: @{ var first = Model.Records.JsonObject("items[0]"); } @first.JsonValue("name")
+            </summary>
+            <short>
+            de: Liefert das erste Unterobjekt am angegebenen Pfad aus Model.Records.
+            en: Returns the first sub object at the given path from Model.Records.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. headers.
+            en: The JSONPath-like path, e.g. headers.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonObjects(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String)">
+            <summary>
+            de: Liefert alle Unterobjekte aller Datensätze, die auf den angegebenen Pfad passen, als Dictionaries.
+            de: Die wichtigste Methode, um eine Liste aus einer JSON-Antwort zu rendern - Arrays werden automatisch aufgelöst.
+            de: Beispiel: @foreach (var item in Model.Records.JsonObjects("items")) { @item.JsonValue("name") }
+            de: Tipp: In Kombination mit DLH-Methoden kann das Ergebnis auch als Tabelle ausgegeben werden.
+            en: Returns all sub objects of all records matching the given path as dictionaries.
+            en: The most important method to render a list from a JSON response - arrays are flattened automatically.
+            en: Example: @foreach (var item in Model.Records.JsonObjects("items")) { @item.JsonValue("name") }
+            en: Hint: combined with DLH methods the result can also be rendered as a table.
+            </summary>
+            <short>
+            de: Liefert alle Unterobjekte am angegebenen Pfad aus allen Datensätzen von Model.Records.
+            en: Returns all sub objects at the given path from all records of Model.Records.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. items.
+            en: The JSONPath-like path, e.g. items.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonEntries(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String)">
+            <summary>
+            de: Liefert die Schlüssel/Wert-Paare des Objekts am angegebenen Pfad. Ohne Pfad werden die Paare des ersten Datensatzes geliefert.
+            de: Damit lassen sich unbekannte Strukturen ausgeben, ohne die Feldnamen zu kennen.
+            de: Beispiel: @foreach (var entry in Model.Records.JsonEntries("headers")) { @entry.Key : @entry.Value }
+            en: Returns the key/value pairs of the object at the given path. Without a path the pairs of the first record are returned.
+            en: Use this to render unknown structures without knowing the field names.
+            en: Example: @foreach (var entry in Model.Records.JsonEntries("headers")) { @entry.Key : @entry.Value }
+            </summary>
+            <short>
+            de: Liefert die Schlüssel/Wert-Paare eines Objekts aus Model.Records.
+            en: Returns the key/value pairs of an object from Model.Records.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. headers. Optional - ohne Pfad wird der erste Datensatz verwendet.
+            en: The JSONPath-like path, e.g. headers. Optional - without a path the first record is used.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonHas(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String)">
+            <summary>
+            de: Prüft, ob der angegebene Pfad in einem der Datensätze existiert.
+            de: Ideal, um optionale Bereiche einer View nur bei vorhandenen Daten zu rendern.
+            de: Beispiel: @if (Model.Records.JsonHas("error")) { @Model.Records.JsonValue("error.message") }
+            en: Checks whether the given path exists in any of the records.
+            en: Ideal to render optional parts of a view only if the data is available.
+            en: Example: @if (Model.Records.JsonHas("error")) { @Model.Records.JsonValue("error.message") }
+            </summary>
+            <short>
+            de: Prüft, ob der angegebene Pfad in einem der Datensätze von Model.Records existiert.
+            en: Checks whether the given path exists in any record of Model.Records.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. error.message.
+            en: The JSONPath-like path, e.g. error.message.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonText(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String,System.String,System.String,System.String)">
+            <summary>
+            de: Liefert den ersten Wert, der auf den angegebenen Pfad passt, als fertig formatierten Text (Regeln wie record.JsonText).
+            de: Der interne Marker-Datensatz des JSON-API wird dabei übersprungen. Es wird nie eine Exception geworfen.
+            de: Beispiel: @Model.Records.JsonText("paging.total", "N0", "–")
+            en: Returns the first value matching the given path as a formatted display text (same rules as record.JsonText).
+            en: The internal JSON API marker record is skipped. This never throws.
+            en: Example: @Model.Records.JsonText("paging.total", "N0", "–")
+            </summary>
+            <short>
+            de: Liefert den ersten Wert am Pfad aus Model.Records als formatierten Text.
+            en: Returns the first value at the path from Model.Records as formatted text.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="path">
+            de: Der JSONPath-ähnliche Pfad, z.B. paging.total.
+            en: The JSONPath-like path, e.g. paging.total.
+            </param>
+            <param name="format">
+            de: Optionales Format: .NET-Zahlenformat (N0, N2), Datumsformat (dd.MM.yyyy) oder "TextTrue|TextFalse" für Ja/Nein-Werte.
+            en: Optional format: .NET number format (N0, N2), date format (dd.MM.yyyy) or "TextTrue|TextFalse" for booleans.
+            </param>
+            <param name="defaultValue">
+            de: Text, der geliefert wird, wenn der Wert fehlt, null oder nicht als Text darstellbar ist. Standard: leerer Text.
+            en: Text returned if the value is missing, null or cannot be displayed as text. Default: empty text.
+            </param>
+            <param name="culture">
+            de: Kultur für Zahlen- und Datumsformate, z.B. de-AT oder en-US. Ungültige Werte werden durch de-AT ersetzt.
+            en: Culture for number and date formats, e.g. de-AT or en-US. Invalid values fall back to de-AT.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonParseColumn(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}},System.String)">
+            <summary>
+            de: Wandelt die JSON-Texte einer Spalte für alle Datensätze um und liefert Kopien der Datensätze, in denen die Spalte das umgewandelte Objekt enthält.
+            de: Alle anderen Spalten (z.B. id, bezeichnung) bleiben erhalten - ideal für Listen und PDF-Schleifen, die beides brauchen.
+            de: Model.Records selbst wird nicht verändert. Ungültiges oder leeres JSON ergibt null in der Spalte, der Datensatz bleibt erhalten.
+            de: Beispiel: @foreach (var r in Model.Records.JsonParseColumn("json")) { @r.JsonText("id") @r.JsonText("json.vertragsleistungKw", "N0") }
+            en: Parses the JSON texts of a column for all records and returns copies of the records in which the column contains the parsed object.
+            en: All other columns (e.g. id, bezeichnung) are kept - ideal for lists and PDF loops that need both.
+            en: Model.Records itself is not modified. Invalid or empty JSON results in null in the column, the record is kept.
+            en: Example: @foreach (var r in Model.Records.JsonParseColumn("json")) { @r.JsonText("id") @r.JsonText("json.vertragsleistungKw", "N0") }
+            </summary>
+            <short>
+            de: Wandelt die JSON-Spalte aller Datensätze von Model.Records in Objekte um.
+            en: Parses the JSON column of all records of Model.Records into objects.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+            <param name="column">
+            de: Der Name der Spalte mit dem JSON-Text, z.B. json (Groß-/Kleinschreibung egal).
+            en: The name of the column containing the JSON text, e.g. json (case insensitive).
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.JsonRecords(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})">
+            <summary>
+            de: Liefert die Datensätze ohne den internen Marker-Datensatz des JSON-API.
+            de: Immer dann verwenden, wenn direkt über Model.Records iteriert wird - sonst wird der Marker-Datensatz mit ausgegeben.
+            de: Beispiel: @foreach (var record in Model.Records.JsonRecords()) { @record.JsonValue("name") }
+            en: Returns the records without the internal JSON API marker record.
+            en: Always use this when iterating over Model.Records directly, otherwise the marker record is rendered as well.
+            en: Example: @foreach (var record in Model.Records.JsonRecords()) { @record.JsonValue("name") }
+            </summary>
+            <short>
+            de: Liefert die Datensätze von Model.Records ohne den internen Marker-Datensatz.
+            en: Returns the records of Model.Records without the internal marker record.
+            </short>
+            <param name="records">
+            de: Die Datensätze, üblicherweise Model.Records.
+            en: The records, usually Model.Records.
+            </param>
+        </member>
+        <member name="M:System.Collections.Generic.JsonApiRecordExtensions.ParseJsonValue(System.Collections.Generic.IDictionary{System.String,System.Object},System.String)">
+            <summary>
+            Returns the value at path as plain clr structure (dictionary / list / scalar).
+            JSON strings are parsed, already structured values (json api) are only unwrapped.
+            Never throws; returns null for missing, empty or invalid values.
+            </summary>
         </member>
     </members>
 </doc>

@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Packed into build/ and buildTransitive/ of the E.DataLinq.Web NuGet package.
+    The DataLinq help (/datalinq/help, MCP helper reference) reads E.DataLinq.Web.xml next to E.DataLinq.Web.dll.
+    The SDK does not copy XML documentation files from packages to the build/publish output by default,
+    so copy it explicitly for every consuming project.
+  -->
+  <ItemGroup>
+    <_DataLinqWebDocumentationFile Include="$(MSBuildThisFileDirectory)..\lib\*\E.DataLinq.Web.xml" />
+    <None Include="@(_DataLinqWebDocumentationFile)"
+          Link="E.DataLinq.Web.xml"
+          Visible="false"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
