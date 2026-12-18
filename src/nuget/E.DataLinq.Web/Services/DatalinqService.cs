@@ -1,4 +1,4 @@
-﻿using E.DataLinq.Core;
+using E.DataLinq.Core;
 using E.DataLinq.Core.Engines.Abstraction;
 using E.DataLinq.Core.Extensions;
 using E.DataLinq.Core.Models;
@@ -358,7 +358,15 @@ public class DataLinqService
 
             if (dataLinqRoute.HasView)
             {
-                var errorModel = new DataLinqErrorPageModel(ex)
+                var displayEx = ex;
+#if !DEBUG
+                if (ex is System.IO.IOException)
+                {
+                    displayEx = new Exception("Error while querying data. Please try again.");  // don't expose server file paths
+                }
+#endif
+
+                var errorModel = new DataLinqErrorPageModel(displayEx)
                 {
                     Route = routeString,
                     EndpointId = dataLinqRoute.EndpointId,
@@ -388,11 +396,11 @@ public class DataLinqService
                         _logger.LogWarning(viewEx, "Could not determine the error page of the view, using the global one");
                     }
 
-                    errorHtml = await _errorPage.RenderAsync(ex, errorModel, errorPageName);
+                    errorHtml = await _errorPage.RenderAsync(displayEx, errorModel, errorPageName);
                 }
                 else
                 {
-                    errorHtml = LegacyErrorHtml(ex);
+                    errorHtml = LegacyErrorHtml(displayEx);
                 }
 
                 contentType = "text/html";
